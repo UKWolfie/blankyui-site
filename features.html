@@ -477,18 +477,18 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
   <div class="wrap chap-head">
     <span class="chap-n">01</span>
     <h2>Make it. <span>Type it, get it.</span></h2>
-    <p class="chap-sub">Say what you want in plain words and press Generate. The extras are there when you want them, and tucked away when you don&#8217;t.<span class="where">In the app: Create.</span></p>
+    <p class="chap-sub">Say what you want to see, then press Generate.<span class="where">In the app: Create.</span></p>
   </div>
   <figure class="wrap stage-hero" data-show="create"><div class="cmedia"><img class="poster" src="media/wall/watch.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div>
-    <figcaption><p><b>Type it, get it.</b> Describe anything. <b>Enhance</b> turns a short idea into a detailed prompt that suits the model you picked, so even &#8220;a cozy cabin&#8221; comes out rich.</p></figcaption>
+    <figcaption><p><b>Type it, get it.</b> Even a few words are enough. <b>Enhance</b> adds the details for you.</p></figcaption>
   </figure>
   <div class="rail-wrap">
     <div class="wrap rail-top"><h3 class="rail-h">Four more ways to make.</h3><div class="rail-nav"><button type="button" class="prev" aria-label="Previous">&#8249;</button><button type="button" class="next" aria-label="Next">&#8250;</button></div></div>
     <ul class="rail">
-      <li class="ccard" data-show="styles"><div class="cmedia amb" style="--bg:url('media/blankys/big/b029.webp')"><img class="poster fitd" src="media/blankys/big/b029.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Styles.</b> Add looks, characters and ideas made by the community. Drop the file on the window and it&#8217;s ready, magic words and all.</p></li>
-      <li class="ccard" data-show="anysize"><div class="cmedia"><img class="poster" src="media/lens/photo.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Any size and shape.</b> Square to ultra-wide, your own shape, or the exact size of your screen for wallpapers.</p></li>
-      <li class="ccard" data-show="shootout"><div class="cmedia amb" style="--bg:url('media/blankys/big/b056.webp')"><img class="poster fitd" src="media/blankys/big/b056.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Shoot-out.</b> Run one prompt on several models side by side, then keep the one you like best.</p></li>
-      <li class="ccard" data-show="ten"><div class="cmedia amb" style="--bg:url('media/blankys/big/b006.webp')"><img class="poster fitd" src="media/blankys/big/b006.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Up to 10 at once.</b> Make up to ten pictures a go, as PNG, JPEG or WebP, and lock the seed to repeat a result.</p></li>
+      <li class="ccard" data-show="styles"><div class="cmedia amb" style="--bg:url('media/blankys/big/b029.webp')"><img class="poster fitd" src="media/blankys/big/b029.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Styles.</b> Add a style you like. Drop the file on the window, and it’s ready.</p></li>
+      <li class="ccard" data-show="anysize"><div class="cmedia"><img class="poster" src="media/lens/photo.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Any size and shape.</b> Square, tall, wide, or the size of your screen.</p></li>
+      <li class="ccard" data-show="shootout"><div class="cmedia amb" style="--bg:url('media/blankys/big/b056.webp')"><img class="poster fitd" src="media/blankys/big/b056.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Shoot-out.</b> Try the same words on several models. Keep the best picture.</p></li>
+      <li class="ccard" data-show="ten"><div class="cmedia amb" style="--bg:url('media/blankys/big/b006.webp')"><img class="poster fitd" src="media/blankys/big/b006.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Up to 10 at once.</b> Make up to 10 pictures at a time. Save them as PNG, JPEG or WebP.</p></li>
     </ul>
   </div>
 </section>
@@ -497,7 +497,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
   <div class="wrap chap-head">
     <span class="chap-n">02</span>
     <h2>Change it. <span>Say what changes.</span></h2>
-    <p class="chap-sub">Use words, a brush or a wider frame, and only that part changes. Every edit is a step you can go back to.<span class="where">In the app: Edit, and the Mask and Frame tools.</span></p>
+    <p class="chap-sub">Use words or a brush. Only that part changes, and you can always go back.<span class="where">In the app: Edit, and the Mask and Frame tools.</span></p>
   </div>
   <figure class="wrap lens-hero">
     <div class="lens" id="lensBox">
@@ -506,7 +506,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
         <span class="ring" aria-hidden="true"></span>
         <p class="said" id="lensSaid" aria-live="polite"></p>
       </div>
-    <figcaption><p><b>Point at it. Change it.</b> One picture made in <span class="bu">BlankyUI</span>, and four requests typed about it. Move over the picture (or tap it) to look through the lens, or pick a request.</p>
+    <figcaption><p><b>Point at it. Change it.</b> Pick a style below. Then move over the picture, or tap it.</p>
     <div class="lens-asks" id="lensAsks" role="group" aria-label="Requests">
         <button data-src="media/lens/clay.webp" data-alt="The same harbor as a claymation set, every house and boat made of colorful clay" aria-pressed="true">Make it claymation</button>
         <button data-src="media/lens/sketch.webp" data-alt="The same harbor as a detailed pencil sketch on cream paper" aria-pressed="false">A pencil sketch</button>
@@ -518,11 +518,11 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
   <div class="rail-wrap">
     <div class="wrap rail-top"><h3 class="rail-h">Five ways to change a picture.</h3><div class="rail-nav"><button type="button" class="prev" aria-label="Previous">&#8249;</button><button type="button" class="next" aria-label="Next">&#8250;</button></div></div>
     <ul class="rail">
-      <li class="ccard" data-show="edit"><div class="cmedia"><img class="poster" src="media/show-before-800.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Edit in plain words.</b> &#8220;Make it a hundred years later.&#8221; &#8220;Put the jacket from Picture 2 on him.&#8221; Use up to 16 reference pictures, step back and forth through your edits, and keep a person&#8217;s face the same.</p></li>
-      <li class="ccard" data-show="mask"><div class="cmedia"><img class="poster" src="media/show-1-800.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Mask.</b> Brush over the part to change, or protect the part to keep. Select the subject in one click, or fill a spot from its surroundings with no AI at all.</p></li>
-      <li class="ccard" data-show="extend"><div class="cmedia"><img class="poster" src="media/lens/photo.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Frame and Extend.</b> Crop, turn, flip and straighten, or Extend to let the AI paint past the edges of your picture.</p></li>
-      <li class="ccard" data-show="cutout"><div class="cmedia"><img class="poster fit" src="media/any/real.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Cut out and layers.</b> Lift the subject off its background, or split a picture into separate layers.</p></li>
-      <li class="ccard" data-show="upscale"><div class="cmedia"><img class="poster" src="media/wall/turtle.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Upscale.</b> Make pictures bigger and sharper, with fine detail added.</p></li>
+      <li class="ccard" data-show="edit"><div class="cmedia"><img class="poster" src="media/show-before-800.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Edit in plain words.</b> “Make it a hundred years later.” “Put the jacket from Picture 2 on him.” You can use up to 16 pictures as examples.</p></li>
+      <li class="ccard" data-show="mask"><div class="cmedia"><img class="poster" src="media/show-1-800.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Mask.</b> Brush over the part you want to change. The rest stays the same.</p></li>
+      <li class="ccard" data-show="extend"><div class="cmedia"><img class="poster" src="media/lens/photo.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Frame and Extend.</b> Crop, turn or flip a picture. Or make it bigger on any side, and AI paints the new part.</p></li>
+      <li class="ccard" data-show="cutout"><div class="cmedia"><img class="poster fit" src="media/any/real.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Cut out and layers.</b> Remove the background, or split a picture into layers.</p></li>
+      <li class="ccard" data-show="upscale"><div class="cmedia"><img class="poster" src="media/wall/turtle.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Upscale.</b> Make pictures bigger and sharper.</p></li>
     </ul>
   </div>
   <!-- A real sketch from Compose and the picture BlankyUI made from it. It draws itself, wipes across, then rests half way for you to drag. -->
@@ -540,13 +540,13 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
       <span class="sk-line" aria-hidden="true"><i><svg viewBox="0 0 44 28"><path d="M13 5L4 14L13 23M31 5L40 14L31 23" /></svg></i></span>
       <input type="range" id="skr" min="0" max="100" step="1" value="50" aria-label="Slide between the sketch and the finished picture" />
     </div>
-    <figcaption><p><b>Sketch a scene.</b> Draw a few rough shapes, say what each one is, and <span class="bu">BlankyUI</span> paints the picture with everything where you put it. Drag the line to see for yourself.</p></figcaption>
+    <figcaption><p><b>Sketch a scene.</b> Draw simple shapes and say what they are. <span class="bu">BlankyUI</span> turns them into a picture. Drag the line to see.</p></figcaption>
   </figure>
   <div class="wrap">
     <p class="also-k">Also inside</p>
     <ul class="also">
-      <li><h3>Pose wooden figures</h3><p>Bend little wooden figures into the pose you want and add your own pictures and notes. Compose turns the whole layout into one picture.</p></li>
-      <li><h3>Right-click any picture</h3><p>Edit it, mask it, extend it, try a new angle or turn it into a video, straight from the picture. Works on your own pictures too.</p></li>
+      <li><h3>Pose wooden figures</h3><p>Move small wooden figures into a pose. Add your own pictures and notes. Compose turns it all into one picture.</p></li>
+      <li><h3>Right-click any picture</h3><p>Edit it, see it from a new angle, or turn it into a video. It works on your own pictures too.</p></li>
     </ul>
   </div>
 </section>
@@ -555,17 +555,17 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
   <div class="wrap chap-head">
     <span class="chap-n">03</span>
     <h2>Turn it. <span>Any angle, the same face.</span></h2>
-    <p class="chap-sub">Turn the camera around something you&#8217;ve made, and keep the same character in picture after picture.<span class="where">In the app: the Camera tool, and Characters.</span></p>
+    <p class="chap-sub">See it from any side. Keep the same character in every picture.<span class="where">In the app: the Camera tool, and Characters.</span></p>
   </div>
   <div class="wrap">
     <h3 class="rail-h">Every side, every time.</h3>
     <div class="trio">
       <ul class="pair-cards one big">
-      <li class="ccard" data-show="characters"><div class="cmedia amb" style="--bg:url('media/blankys/big/b011.webp')"><img class="poster fitd" src="media/blankys/big/b011.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Characters.</b> Save a person, pet or product once, then bring them back by typing @Name. Each one gets a character sheet with turnaround views, 30 expressions, outfits and items, ready to save or print.</p></li>
+      <li class="ccard" data-show="characters"><div class="cmedia amb" style="--bg:url('media/blankys/big/b011.webp')"><img class="poster fitd" src="media/blankys/big/b011.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Characters.</b> Save a person, pet or product once. Type @Name to use them again. You can also make a character sheet with 30 expressions, outfits and items.</p></li>
       </ul>
       <ul class="pair-cards one">
-      <li class="ccard" data-show="face"><div class="cmedia amb" style="--bg:url('media/blankys/big/b015.webp')"><img class="poster fitd" src="media/blankys/big/b015.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>The same face, every time.</b> Characters and the app&#8217;s Maintain face switch work together, so your hero looks like themselves whether they&#8217;re on the moon or on a wave.</p></li>
-      <li class="ccard"><div class="cmedia"><img class="poster" src="media/blanky-armchair.webp" alt="" loading="lazy" decoding="async" /></div><p><b>Camera: any angle.</b> Re-shoot your subject from any side with ready-made shots or by dragging a sphere. Turnaround makes eight views you can spin. <span class="k">Needs a 31 GB download the first time.</span></p></li>
+      <li class="ccard" data-show="face"><div class="cmedia amb" style="--bg:url('media/blankys/big/b015.webp')"><img class="poster fitd" src="media/blankys/big/b015.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>The same face, every time.</b> Turn on Maintain face, and your character looks the same in each new picture.</p></li>
+      <li class="ccard"><div class="cmedia"><img class="poster" src="media/blanky-armchair.webp" alt="" loading="lazy" decoding="async" /></div><p><b>Camera: any angle.</b> Choose a side, or drag a ball to turn the camera. Turnaround makes eight views you can spin. <span class="k">Needs a 31 GB download the first time.</span></p></li>
       </ul>
     </div>
   </div>
@@ -575,16 +575,16 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
   <div class="wrap chap-head">
     <span class="chap-n">04<span class="tag">Beta</span></span>
     <h2>Move it. <span>From a picture to a finished video.</span></h2>
-    <p class="chap-sub">Start from a sentence or a picture, then cut it together with music, without leaving the app.<span class="where">In the app: Video, and the video editor.</span></p>
+    <p class="chap-sub">Start with words or a picture. Then put your clips together and add music.<span class="where">In the app: Video, and the video editor.</span></p>
   </div>
   <figure class="wrap stage-hero" data-show="video"><div class="cmedia"><img class="poster" src="media/blanky-balloon.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div>
-    <figcaption><p><b>Make a video.</b> Write what happens, or give it a start, middle and end picture. Pick from 33 camera moves, add sound on models that make it, and Continue from the last frame to keep going.</p></figcaption>
+    <figcaption><p><b>Make a video.</b> Say what happens. Pick from 33 camera moves. Some models add sound too. Press Continue to make it longer.</p></figcaption>
   </figure>
   <div class="wrap duo">
     <ul class="pair-cards one">
-      <li class="ccard" data-show="editor"><div class="cmedia"><img class="poster" src="media/wall/turtle.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>A video editor, built in.</b> Join your clips on a timeline. Trim, split, change the speed, cut or crossfade, add music and sounds, drag volume lines and fades, then save it as an MP4.</p></li>
+      <li class="ccard" data-show="editor"><div class="cmedia"><img class="poster" src="media/wall/turtle.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>A video editor, built in.</b> Cut your clips, put them in order, and add music and sounds. Then save your video as an MP4.</p></li>
     </ul>
-    <div><p class="also-k">Also inside</p><ul class="also col"><li><h3>Swap person</h3><p>Turn someone in your own clip into another person or character, with the same moves and sound, up to 14 seconds.</p><span class="k">A big download, and it needs a strong graphics card.</span></li><li><h3>Change scene</h3><p>Keep the person from your own clip and put them somewhere else: a beach, a snowy street, anywhere you can describe. The light on them changes to match.</p><span class="k">Uses the same download as Swap person.</span></li><li><h3>Video upscale, up to 4&#215;</h3><p>Make your clips bigger and sharper.</p></li></ul></div>
+    <div><p class="also-k">Also inside</p><ul class="also col"><li><h3>Swap person</h3><p>Change a person in your clip into someone else. The moves and sound stay the same. Up to 14 seconds.</p><span class="k">A big download, and it needs a strong graphics card.</span></li><li><h3>Change scene</h3><p>Keep the person, and change the place: a beach, a snowy street, anywhere. The light changes to match.</p><span class="k">Uses the same download as Swap person.</span></li><li><h3>Video upscale, up to 4&#215;</h3><p>Make your clips bigger and sharper.</p></li></ul></div>
   </div>
 </section>
 
@@ -592,19 +592,19 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
   <div class="wrap chap-head">
     <span class="chap-n">05</span>
     <h2>Keep it. <span>Find anything again.</span></h2>
-    <p class="chap-sub">Every picture and video you make, sorted by day and easy to find.<span class="where">In the app: Gallery.</span></p>
+    <p class="chap-sub">All your pictures and videos, sorted by day.<span class="where">In the app: Gallery.</span></p>
   </div>
   <ul class="wrap pair-cards">
-      <li class="ccard" data-show="gallery"><div class="cmedia"><img class="poster" src="media/wall/fox.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>A gallery that keeps up.</b> Search the words every picture was made from, star the best ones, show just pictures or videos, and set aside the ones you don&#8217;t want.</p></li>
-      <li class="ccard" data-show="compare"><div class="cmedia"><img class="poster" src="media/lens/snow.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Compare and Peek.</b> Drag a line between before and after, or peek back at the original.</p></li>
+      <li class="ccard" data-show="gallery"><div class="cmedia"><img class="poster" src="media/wall/fox.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>A gallery that’s easy to search.</b> Search by the words you typed. Give your favorites a star.</p></li>
+      <li class="ccard" data-show="compare"><div class="cmedia"><img class="poster" src="media/lens/snow.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Compare and Peek.</b> See before and after, side by side.</p></li>
   </ul>
   <div class="wrap">
     <p class="also-k">Also inside</p>
     <ul class="also four">
-      <li><h3>A space for each project</h3><p>Keep projects apart in their own spaces, and move pictures between them.</p></li>
-      <li><h3>Drop a picture back in to redo it</h3><p>Every picture remembers its words, model and size, so you pick up right where you left off, even with pictures from other ComfyUI apps.</p></li>
-      <li><h3>Your favorite bits, one click away</h3><p>The Inventory keeps your references, prompt snippets and style presets, plus one-click prompt starters to try.</p></li>
-      <li><h3>Deleted by mistake? Undo.</h3><p>Deleted pictures go to the Recycle Bin, and Undo brings them right back.</p></li>
+      <li><h3>A space for each project</h3><p>Keep each project in its own space.</p></li>
+      <li><h3>Make a picture again</h3><p>Every picture remembers its words, model and size. Drop it in, and make it again. It works with pictures from other ComfyUI apps too.</p></li>
+      <li><h3>Keep your favorites</h3><p>The Inventory keeps your favorite pictures, words and styles.</p></li>
+      <li><h3>Deleted by mistake? Undo.</h3><p>Deleted pictures go to the Recycle Bin. Undo brings them back.</p></li>
     </ul>
   </div>
 </section>
@@ -613,19 +613,19 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
   <div class="wrap chap-head">
     <span class="chap-n">Under the hood</span>
     <h2>Made for your computer. <span>Only download what runs well.</span></h2>
-    <p class="chap-sub">The newest open picture and video models, each labeled for your computer before you download it.</p>
+    <p class="chap-sub">New picture and video models. The app shows which ones run well on your computer.</p>
   </div>
   <figure class="wrap stage-hero" data-show="models"><div class="cmedia"><img class="poster" src="media/real.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div>
-    <figcaption><p><b>Browse, check, download.</b> The Models window shows every model with sample pictures, what it does, its size and how it will run on your computer. One click adds it, and the download picks up again after a restart.</p></figcaption>
+    <figcaption><p><b>Browse, check, download.</b> See what each model makes, how big it is, and how well it runs on your computer. One click adds it.</p></figcaption>
   </figure>
   <div class="wrap">
     <ul class="also roomy">
-    <li><h3>Labeled for your computer</h3><p>Every model says how it will run on your computer before you download it.</p><span class="fit"><b class="ok">Runs well</b><b class="slow">Runs slowly</b><b class="no">Needs a stronger graphics card</b></span></li>
-    <li><h3>New models in one click</h3><p>Browse ComfyUI&#8217;s official catalog, with sample pictures, and add a model in a click. Downloads pick up again after a restart.</p></li>
-    <li><h3>Nothing downloads twice</h3><p>Already got models from another ComfyUI or AI app? Point <span class="bu">BlankyUI</span> at them and it uses them as they are.</p></li>
-    <li><h3>Your own ComfyUI workflows</h3><p>Import a ComfyUI workflow and use it like any other model. Missing add-ons install by themselves.</p></li>
-    <li><h3>Peek under the blanket</h3><p>Open any picture&#8217;s workflow in ComfyUI when you want to tinker. It&#8217;s all still there.</p></li>
-    <li><h3>Updates only when you click</h3><p>The engine never updates by itself, and it makes a restore point first.</p></li>
+    <li><h3>Labeled for your computer</h3><p>You see how well it runs before you download it.</p><span class="fit"><b class="ok">Runs well</b><b class="slow">Runs slowly</b><b class="no">Needs a stronger graphics card</b></span></li>
+    <li><h3>New models in one click</h3><p>Find new models in ComfyUI’s own list, and add them with one click.</p></li>
+    <li><h3>Use the models you have</h3><p>Do you already have models? Show <span class="bu">BlankyUI</span> the folder, and it uses them.</p></li>
+    <li><h3>Your own ComfyUI workflows</h3><p>Bring your own ComfyUI workflow, and use it like any other model. Missing add-ons install by themselves.</p></li>
+    <li><h3>Look inside</h3><p>Open any picture in ComfyUI to see how it was made.</p></li>
+    <li><h3>Updates only when you click</h3><p>Nothing updates by itself. The app makes a restore point first, so you can go back.</p></li>
   </ul>
   </div>
 </section>
@@ -633,53 +633,53 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
 <section class="cat chap band" id="extras" style="--c:#F6AE2D;--c2:#c0283f;--bg2:#160807" data-scheme="Blood Orange">
   <div class="wrap chap-head">
     <span class="chap-n">Comfy extras</span>
-    <h2>Little things. <span>They make it feel like home.</span></h2>
-    <p class="chap-sub">An AI assistant that can drive it, help when you need it, and colors and words that suit you.</p>
+    <h2>Little things. <span>They make it yours.</span></h2>
+    <p class="chap-sub">Help when you need it, and your own colors and language.</p>
   </div>
   <div class="wrap">
   <div class="mcp-box" data-show="mcp">
-    <div><span class="badge">MCP</span><h3>Works with your AI assistant</h3><p><span class="bu">BlankyUI</span> speaks MCP, the open way AI assistants plug into apps. Connect one and just ask it in chat to make, edit or fix pictures. They&#8217;re made right here, on your computer.</p><p>It&#8217;s off until you turn it on. An assistant can&#8217;t download, install or delete anything, and everything it does shows in the window.</p>
+    <div><span class="badge">MCP</span><h3>Works with your AI assistant</h3><p>Connect your own AI assistant (it uses MCP). Ask it in chat to make or edit pictures. <span class="bu">BlankyUI</span> makes them on your computer.</p><p>It’s off until you turn it on. It can’t download, install or delete anything, and you see everything it does.</p>
       <p class="can"><b>What an assistant can do:</b></p><ul><li>Make pictures</li><li>Edit them</li><li>Upscale</li><li>Cut out</li><li>New angle</li><li>Describe a picture</li><li>Pick styles</li><li>Import a workflow</li><li>Browse your gallery</li></ul></div>
     <figure class="screen light"><div class="dstage" aria-hidden="true"></div><button class="big" type="button" data-demo="mcp" aria-label="Watch this demo bigger">&#10530;</button></figure>
   </div>
   </div>
   <ul class="wrap pair-cards spaced">
-      <li class="ccard" data-show="colors"><div class="cmedia amb" style="--bg:url('media/mascot.svg')"><img class="poster fitd" src="media/mascot.svg" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>8 fruity color schemes.</b> From Original Apricot to Blueberry Sue, Dragon Fruit and Watermelon, in light or dark. Blanky changes with them.</p></li>
+      <li class="ccard" data-show="colors"><div class="cmedia amb" style="--bg:url('media/mascot.svg')"><img class="poster fitd" src="media/mascot.svg" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>8 colors.</b> Pick one you like, in light or dark. Blanky changes color too.</p></li>
       <li class="ccard" data-show="languages"><div class="cmedia amb" style="--bg:url('media/mascot.svg')"><img class="poster fitd" src="media/mascot.svg" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>8 languages.</b> English, German, Spanish, French, Brazilian Portuguese, Japanese, Korean and Simplified Chinese.</p></li>
   </ul>
   <div class="wrap">
     <p class="also-k">And so much more</p>
     <ul class="also">
-      <li><h3>Ask Blanky</h3><p>Ask &#8220;how do I&#8230;?&#8221; in your own words, and he lights up the button to press. <a href="index.html#help">See him on the home page</a>.</p></li>
-      <li><h3>Ready on the first start</h3><p>It checks your computer, suggests a first model and gets everything set up.</p></li>
-      <li><h3>A tip the first time you open each tool</h3><p>Plus a short guided tour, help icons everywhere and a shortcut card.</p></li>
-      <li><h3>Bug reports that write themselves</h3><p>One button writes the report for you, ready to send.</p></li>
-      <li><h3>One switch hides the extras</h3><p>Simple mode hides every extra setting, for when you just want to type and go.</p></li>
-      <li><h3>Jelly buttons that wobble</h3><p>Point at a button and it wobbles. Plus 20 animated start screens to pick from.</p></li>
-      <li><h3>Hide, resize or reorder any panel</h3><p>Set the window up to fit how you work.</p></li>
-      <li><h3>Models on any drive</h3><p>Keep models and the engine on whichever drive has room, and move them later.</p></li>
-      <li><h3>Already have ComfyUI? Use it.</h3><p>Use the engine <span class="bu">BlankyUI</span> sets up, your own ComfyUI folder, or a ComfyUI that&#8217;s already running.</p></li>
+      <li><h3>Ask Blanky</h3><p>Ask a question, and he shows you which button to press. <a href="index.html#help">See him on the home page</a>.</p></li>
+      <li><h3>Ready on the first start</h3><p>It checks your computer, picks a first model for you, and sets everything up.</p></li>
+      <li><h3>Tips when you need them</h3><p>There is a short tour too, and help in every tool.</p></li>
+      <li><h3>Easy bug reports</h3><p>One button writes the report for you. You just send it.</p></li>
+      <li><h3>A simple mode</h3><p>Simple mode hides the extra settings. You just type and go.</p></li>
+      <li><h3>Buttons that wobble</h3><p>Point at a button, and it wobbles. There are 20 moving start screens too.</p></li>
+      <li><h3>Move, resize or hide any panel</h3><p>Put everything where you like it.</p></li>
+      <li><h3>Models on any drive</h3><p>Keep your models on any drive with space. You can move them later.</p></li>
+      <li><h3>Already have ComfyUI? Use it.</h3><p>You can use the ComfyUI you already have.</p></li>
     </ul>
   </div>
   <div class="wrap">
   <div class="know rv">
     <h2>Good to know</h2>
     <ul>
-      <li>For Windows 10 and 11, with a graphics card that has 8 GB of its own memory or more, and 16 GB of computer memory.</li>
+      <li>You need Windows 10 or 11, a graphics card with 8 GB of its own memory, and 16 GB of computer memory.</li>
       <li>No <span class="bu">BlankyUI</span> account, and no paying per picture.</li>
       <li>Some tools need a big download the first time, like Camera (31 GB) and Swap person.</li>
-      <li>A few models ask for a free sign-up with their makers, and each model&#8217;s license is shown before you download it.</li>
-      <li>Video is still in beta, so expect a few rough edges.</li>
-      <li>Most graphics cards with 8 GB should work, but only some kinds have been tested so far.</li>
-      <li>Windows may warn you the first time: choose More info, then Run anyway.</li>
+      <li>Some models need a free account with the company that made them. You see each model’s license before you download it.</li>
+      <li>Video is still in beta, so some things may not work perfectly yet.</li>
+      <li>Most graphics cards with 8 GB should work, but we have not tested every kind.</li>
+      <li>If Windows shows a warning, click More info, then Run anyway.</li>
     </ul>
   </div>
   </div>
 </section>
 
 <section class="end"><div class="wrap">
-  <h2>Come and get comfy.</h2>
-  <p><span class="bu">BlankyUI</span> is free, and made for the fun of it.</p>
+  <h2>Get <span class="bu">BlankyUI</span> for free</h2>
+  <p><span class="bu">BlankyUI</span> is free.</p>
   <a class="go" href="index.html#join">Coming soon</a>
   <span class="sub">Or <a href="index.html">take the tour</a> first.</span>
 </div>
@@ -799,7 +799,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
 
   const CITY = "media/show-before-1600.webp";
   const D = {
-    create: { k: "Make pictures", t: "Type it, get it", p: "Describe it in your own words and press Generate. These are the real prompts behind pictures made in BlankyUI.",
+    create: { k: "Make pictures", t: "Type it, get it", p: "Type what you want and press Generate. These are the real words behind these pictures.",
       async run(ok) {
         const list = [["media/wall/watch.webp", "A whole tiny city built inside an open antique pocket watch, tilt-shift macro photograph"], ["media/wall/fox.webp", "A tiny red fox cub curled up asleep inside an old porcelain teacup on a mossy forest floor"], ["media/wall/turtle.webp", "A lighthouse built on the shell of a gigantic ancient sea turtle swimming through a stormy ocean at night"]];
         stage.style.background = "#0b0b10"; const pic = img(list[list.length - 1][0]); pic.style.filter = "brightness(.45)"; const B = bar();
@@ -810,7 +810,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           await wait(60); pic.style.transition = "filter 1.8s cubic-bezier(.3,0,.2,1)"; pic.style.filter = "none"; await wait(3600);
         }
       } },
-    edit: { k: "Change pictures", t: "Edit in plain words", p: "Say what should change and press Apply. The rest of the picture stays put: the river, the person and the dog.",
+    edit: { k: "Change pictures", t: "Edit in plain words", p: "Say what to change and press Apply. The rest stays the same.",
       async run(ok) {
         const reqs = [["Make it a hundred years after the end of the world. Nature has taken the city back.", "media/show-2-1600.webp"], ["Put a giant ringed planet rising behind the skyline.", "media/show-1-1600.webp"], ["Turn it into a hand-painted anime film scene on a summer evening.", "media/show-3-1600.webp"]];
         img(CITY); const top = img(reqs[0][1]); unwipe(top); const work = el("i", "ds-work"); const B = bar("Apply edit"); el("span", "ds-tag", "Before");
@@ -820,7 +820,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           work.classList.add("on"); await wait(1300); work.classList.remove("on"); wipe(top, 1300); await wait(4000);
         }
       } },
-    mask: { k: "Change pictures", t: "Mask", p: "Brush over the part to change, say what goes there, and only that part changes.",
+    mask: { k: "Change pictures", t: "Mask", p: "Brush over a part and say what goes there. Only that part changes.",
       async run(ok) {
         img(CITY); const after = img("media/show-1-1600.webp"); after.style.opacity = 0;
         const cv = el("canvas", "ds-img"); const W = (cv.width = 960), H = (cv.height = 540), c = cv.getContext("2d");
@@ -839,7 +839,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           fade(cv, 0, 500); fade(after, 1, 1200); await wait(3800);
         }
       } },
-    extend: { k: "Change pictures", t: "Frame and Extend", p: "Make a picture wider or taller, and the AI paints what lies past its edges.",
+    extend: { k: "Change pictures", t: "Frame and Extend", p: "Make a picture wider or taller. AI paints the new part.",
       async run(ok) {
         const blur = img("media/lens/photo.webp"); blur.style.filter = "blur(2.4cqw) brightness(.55) saturate(.6)"; const full = img("media/lens/photo.webp");
         const frame = el("i", ""); Object.assign(frame.style, { position: "absolute", zIndex: 2, border: ".3cqw dashed #fdbf68", borderRadius: ".6cqw", boxShadow: "0 0 0 200cqw #0a0a0ee6", transition: "all 1.6s cubic-bezier(.65,0,.25,1)" });
@@ -851,7 +851,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           full.style.transition = "clip-path 1.6s cubic-bezier(.65,0,.25,1) .5s"; full.style.clipPath = "inset(0 0 0 0)"; await wait(1700); frame.style.opacity = 0; tag.textContent = "Extended"; await wait(3200);
         }
       } },
-    cutout: { k: "Change pictures", t: "Cut out", p: "Lift the subject off its background in one click, ready to drop onto anything.",
+    cutout: { k: "Change pictures", t: "Cut out", p: "Remove the background in one click.",
       async run(ok) {
         const bg = el("div", "ds-img ds-paper"), chk = el("div", "ds-img ds-check"); chk.style.opacity = 0;
         const art = img("media/any/real.webp", "ds-img"); art.style.objectFit = "contain"; art.style.padding = "12cqw 10cqw 16cqw";
@@ -861,7 +861,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           fade(bg, 0, 900); fade(chk, 1, 900); await wait(3000);
         }
       } },
-    upscale: { k: "Change pictures", t: "Upscale", p: "Make a picture bigger and sharper, with fine detail added.",
+    upscale: { k: "Change pictures", t: "Upscale", p: "Make a picture bigger and sharper.",
       async run(ok) {
         const cv = el("canvas", "ds-img"); cv.width = 160; cv.height = 90; cv.style.imageRendering = "pixelated";
         const src = "media/wall/turtle.webp"; await load(src); const im = new Image(); im.src = src; await im.decode().catch(() => {});
@@ -876,7 +876,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           await wait(1650); line.style.opacity = 0; tag.textContent = "Upscaled"; B.t.textContent = "2368 × 1792"; await wait(3000);
         }
       } },
-    styles: { k: "Make pictures", t: "Styles", p: "Add a style and the same idea comes out a whole new way. These Blankys were all made in BlankyUI.",
+    styles: { k: "Make pictures", t: "Styles", p: "Add a style, and the same idea looks new.",
       async run(ok) {
         const list = [["002", "a 1930s cartoon"], ["029", "a knitted toy by the fire"], ["070", "folded origami"], ["064", "a woodblock print"], ["092", "a marble statue"], ["056", "a neon sign"], ["065", "crochet"], ["084", "a comic book hero"]];
         stage.style.background = "#14141c"; const a = img(bk(list[0][0])), b = img(bk(list[1][0]));
@@ -886,7 +886,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           back.src = bk(id); await load(back.src); fade(back, 1, 700); fade(front, 0, 700); [front, back] = [back, front]; await wait(2200);
         }
       } },
-    camera: { k: "Any angle", t: "Camera: any angle", p: "Turn the camera around something you&#8217;ve made: drag the sphere or pick a ready-made shot.",
+    camera: { k: "Any angle", t: "Camera: any angle", p: "See it from any side. Drag the ball, or pick a side.",
       async run(ok) {
         stage.style.background = "#14141c";
         const ids = ["046", "092", "064"], views = [["-l", "Left side", -1], ["", "Front", 0], ["-r", "Right side", 1]];
@@ -901,7 +901,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           pic.style.transition = "opacity .25s"; pic.style.opacity = 0; await wait(250); pic.src = src; pic.style.opacity = 1; tag.textContent = name; await wait(1500);
         }
       } },
-    characters: { k: "Characters", t: "Characters", p: "Save someone once, then bring them back anywhere by typing @ and their name.",
+    characters: { k: "Characters", t: "Characters", p: "Save someone once. Type @ and their name to use them again.",
       async run(ok) {
         stage.style.background = "#14141c";
         const card = el("div", ""); Object.assign(card.style, { position: "absolute", left: "4cqw", top: "4cqw", zIndex: 3, display: "flex", alignItems: "center", gap: "1.2cqw", padding: "1cqw 1.6cqw 1cqw 1cqw", borderRadius: "1.4cqw", background: "#12121ae6", boxShadow: "0 0 0 1px #ffffff24", font: "700 1.8cqw/1.2 Figtree,sans-serif", color: "#fff" });
@@ -913,7 +913,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           const src = bk(id); await load(src); fade(pic, 0, 250); await wait(250); pic.src = src; fade(pic, 1, 600); await wait(2600);
         }
       } },
-    video: { k: "Video", t: "Make a video", p: "Start from a picture and say what happens next. This clip was made in BlankyUI from the picture you see first.",
+    video: { k: "Video", t: "Make a video", p: "Start with a picture and say what happens next.",
       async run(ok) {
         const v = el("video", "ds-img"); Object.assign(v, { src: "media/blanky-balloon.mp4", poster: "media/blanky-balloon.webp", muted: true, playsInline: true, loop: true }); v.style.objectPosition = "50% 35%";
         const B = bar("Make video");
@@ -922,7 +922,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           B.b.style.opacity = 0; v.play().catch(() => {}); await wait(9000); B.b.style.opacity = 1;
         }
       } },
-    editor: { k: "Video", t: "A video editor, built in", p: "Line up clips, trim them, fade to black, add music and shape its volume, then save an MP4.",
+    editor: { k: "Video", t: "A video editor, built in", p: "Cut your clips, put them in order, and add music. Then save an MP4.",
       async run(ok) {
         stage.style.background = "#101015";
         const view = el("div", ""); Object.assign(view.style, { position: "absolute", left: "3cqw", right: "3cqw", top: "3cqw", height: "34cqw", borderRadius: "1.2cqw", overflow: "hidden", background: "#000" });
@@ -941,14 +941,14 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           await new Promise((r) => requestAnimationFrame(r));
         }
       } },
-    compare: { k: "Gallery", t: "Compare and Peek", p: "Drag a line between before and after, or peek back at the original.",
+    compare: { k: "Gallery", t: "Compare and Peek", p: "See before and after, side by side.",
       async run(ok) {
         // The harbor photo and its snowy-night edit (the skyline already shows in 02 Change it).
         img("media/lens/photo.webp"); const top = img("media/lens/snow.webp"); const line = el("i", "ds-line"); el("span", "ds-tag", "Before"); el("span", "ds-tag r", "After");
         const t0 = performance.now();
         while (ok()) { const x = 50 + 34 * Math.sin((performance.now() - t0) / 1300); top.style.clipPath = `inset(0 0 0 ${x}%)`; line.style.left = x + "%"; await new Promise((r) => requestAnimationFrame(r)); }
       } },
-    languages: { k: "Make it yours", t: "8 languages", p: "BlankyUI speaks your language. These are the app&#8217;s own words for its main box and button.",
+    languages: { k: "Make it yours", t: "8 languages", p: "Use the app in your own language.",
       async run(ok) {
         stage.style.background = "radial-gradient(circle at 50% 40%,#1d2448,#0b0f22)";
         const L = [["English", "What do you want to see?", "Generate"], ["Deutsch", "Was möchtest du sehen?", "Generieren"], ["Español", "¿Qué quieres ver?", "Generar"], ["Français", "Que voulez-vous voir ?", "Générer"], ["Português (Brasil)", "O que você quer ver?", "Gerar"], ["日本語", "何が見たいですか？", "生成"], ["한국어", "무엇을 그릴까요?", "생성"], ["简体中文", "你想看到什么？", "生成"]];
@@ -957,7 +957,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
         const tag = el("span", "ds-tag"); const q = box.querySelector(".lq"), b = box.querySelector(".lb");
         for (let i = 0; ok(); i++) { const [n, a, g] = L[i % L.length]; q.style.opacity = b.style.opacity = 0; await wait(300); q.textContent = a; b.textContent = g; tag.textContent = n; q.style.opacity = b.style.opacity = 1; await wait(1700); }
       } },
-    colors: { k: "Make it yours", t: "8 fruity color schemes", p: "Pick the colors you like and the whole app follows, Blanky included. These are its own eight schemes.",
+    colors: { k: "Make it yours", t: "8 colors", p: "Pick a color. Blanky changes too.",
       async run(ok) {
         const T = [["Original Apricot", "#e8a054", "#1b1206", "#f0b46f", "#8a6a4a"], ["Blueberry Sue", "#5f61ce", "#ffffff", "#a5a6e9", "#5f61ce"], ["Dragon Fruit", "#E61C5D", "#ffffff", "#F9F9FB", "#E61C5D"], ["Blood Orange", "#F26419", "#1d0a02", "#F6AE2D", "#c0283f"], ["Fig", "#B84A62", "#fff5ec", "#E8D8C4", "#B84A62"], ["Passion Fruit", "#F4A200", "#2a1500", "#FFD166", "#7a3b7a"], ["Kiwi", "#84BD00", "#132000", "#D9ED92", "#84BD00"], ["Watermelon", "#FC5168", "#1B201E", "#ff7386", "#74C69D"]];
         const box = el("div", "fz");
@@ -971,7 +971,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           await wait(1900);
         }
       } },
-    models: { k: "Under the hood", t: "Browse new models", p: "The Models window: sample pictures, what each model does, its size, and how it will run on your computer, before you download anything.",
+    models: { k: "Models", t: "Browse new models", p: "See what each model makes, how big it is, and how well it runs on your computer.",
       async run(ok) {
         const M = [
           ["media/vice.webp", "Ideogram 4.6 Dev", "2026-12-09", "Generate an image from a text prompt with Ideogram 4.6 open weights (int8). A magic-prompt pass rewrites your caption before sampling, and the model renders long, well-kerned typography.", ["Create", "Edit", "Best for Mask", "Int8", "20.1 GB"], "ok", 1],
@@ -1017,7 +1017,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           await scrollTo(0, 5000); await wait(600);
         }
       } },
-    anysize: { k: "Make pictures", t: "Any size and shape", p: "Pick a shape before you make it: square, wide, tall for a phone, ultra-wide, or the exact size of your screen.",
+    anysize: { k: "Make pictures", t: "Any size and shape", p: "Square, wide, tall, or the size of your screen.",
       async run(ok) {
         const blur = img("media/lens/photo.webp"); blur.style.filter = "blur(2.6cqw) brightness(.45) saturate(.6)";
         const box = el("div", ""); Object.assign(box.style, { position: "absolute", left: "50%", top: "53%", zIndex: 2, overflow: "hidden", borderRadius: "1cqw", boxShadow: "0 0 0 .3cqw #fdbf68, 0 2cqw 5cqw #000a", transform: "translate(-50%,-50%)", transition: "width 1s cubic-bezier(.65,0,.25,1), height 1s cubic-bezier(.65,0,.25,1)" });
@@ -1025,7 +1025,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
         const S = [["Square", "1:1", 1], ["Wide", "16:9", 16 / 9], ["Phone wallpaper", "9:16", 9 / 16], ["Ultra-wide", "21:9", 21 / 9], ["Your screen", "2560 × 1440", 16 / 9]];
         for (let i = 0; ok(); i++) { const [n, r, ar] = S[i % S.length]; const w = Math.min(84, 46 * ar); box.style.width = w + "cqw"; box.style.height = w / ar + "cqw"; tag.textContent = n + " · " + r; await wait(1900); }
       } },
-    shootout: { k: "Make pictures", t: "Shoot-out", p: "One prompt, several models, side by side. Keep the one you like best. These three were made in BlankyUI.",
+    shootout: { k: "Make pictures", t: "Shoot-out", p: "The same words, on several models. Keep the best one.",
       async run(ok) {
         stage.style.background = "#101016";
         const row = el("div", ""); Object.assign(row.style, { position: "absolute", left: "4cqw", right: "4cqw", top: "5cqw", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "2cqw" });
@@ -1043,7 +1043,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           await wait(900); const win = tiles[0]; win.t.style.boxShadow = "0 0 0 .35cqw #fdbf68, 0 0 3cqw #fdbf6866"; win.t.style.transform = "scale(1.04)"; win.lb.textContent = "★ Keep this one"; await wait(2800);
         }
       } },
-    ten: { k: "Make pictures", t: "Up to 10 at once", p: "Ask for ten and get ten, each a little different. Lock the seed when you want one back exactly.",
+    ten: { k: "Make pictures", t: "Up to 10 at once", p: "Ask for ten, and get ten different pictures.",
       async run(ok) {
         stage.style.background = "#101016";
         const grid = el("div", ""); Object.assign(grid.style, { position: "absolute", left: "8cqw", right: "8cqw", top: "3cqw", display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: "1.2cqw" });
@@ -1057,7 +1057,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           await wait(3000);
         }
       } },
-    mcp: { k: "AI assistants", t: "Works with your AI assistant", p: "Turn it on, connect an assistant that speaks MCP, and ask in chat. The pictures are made in BlankyUI, on your computer. These two were made exactly this way.",
+    mcp: { k: "AI assistants", t: "Works with your AI assistant", p: "Connect your own AI assistant and ask it in chat. The pictures are made on your computer.",
       async run(ok) {
         stage.style.background = "#efe6d4";
         const chat = el("div", ""); Object.assign(chat.style, { position: "absolute", left: "50%", top: "4cqw", bottom: "4cqw", width: "58cqw", transform: "translateX(-50%)", display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: "1.4cqw", padding: "3cqw", borderRadius: "2cqw", background: "#fffaf0", boxShadow: "0 2cqw 6cqw #0003", font: "500 calc(var(--k) * 1.8cqw)/1.4 Figtree,sans-serif", color: "#1d1a16", overflow: "hidden" }); if (innerWidth < 860) Object.assign(chat.style, { width: "84cqw", padding: "2cqw" });
@@ -1070,7 +1070,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           a.innerHTML = `Done! Made in <b>BlankyUI</b>, on your computer.<img src="${src}" alt="" style="display:block;margin-top:1cqw;width:100%;max-height:18cqw;object-fit:cover;border-radius:1cqw">`; await wait(3200);
         }
       } },
-    gallery: { k: "Gallery", t: "A gallery that keeps up", p: "Everything you make, sorted by day. Search your prompts, star the best ones, and show only what you want to see.",
+    gallery: { k: "Gallery", t: "A gallery that’s easy to search", p: "All your pictures, sorted by day. Search them, and give your favorites a star.",
       async run(ok) {
         const narrow = innerWidth < 860;
         const app = el("div", "g-app" + (narrow ? " narrow" : ""));
@@ -1136,7 +1136,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           pill(0); await show(() => true, "248 items"); await wait(1600);
         }
       } },
-    face: { k: "Characters", t: "The same face, every time", p: "Characters and the Maintain face switch keep your hero looking like themselves, wherever they go. All three were made in BlankyUI.",
+    face: { k: "Characters", t: "The same face, every time", p: "Your character looks the same in every picture.",
       async run(ok) {
         stage.style.background = "#14141c";
         const row = el("div", ""); Object.assign(row.style, { position: "absolute", left: "5cqw", right: "5cqw", top: "50%", transform: "translateY(-50%)", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "2.4cqw" });
