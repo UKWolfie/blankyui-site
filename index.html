@@ -509,7 +509,7 @@ h3{text-wrap:balance}
 .filmgo{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}
 .filmgo i{display:grid;place-items:center;width:clamp(72px,9vw,124px);aspect-ratio:1;border-radius:50%;background:var(--amber);color:var(--ink);box-shadow:0 14px 50px #0009;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .filmgo svg{width:52%;fill:currentColor}.filmgo:hover i,.filmgo:focus-visible i{transform:scale(1.1)}.filmgo:focus-visible{outline:3px solid var(--fg);outline-offset:-6px;border-radius:28px}
-.reel.on .filmgo{display:none}
+.reel.on .filmgo{display:none}.allmade{margin:22px 0 0;text-align:center;font-size:17px;color:var(--soft)}
 @media (max-width:1023px){.reel{width:100%;border-radius:16px}}
 .seam{position:absolute;left:0;right:0;top:0;z-index:2;height:0;border-top:3px dashed var(--seamc,#ffffff2e);pointer-events:none}
 .t-naples,.t-green,.t-cream,.t-amber{--seamc:#0512303d}
@@ -542,20 +542,21 @@ header .allf,header .menu{height:44px;padding:0 14px;border:1.5px solid #ffffff4
       <p class="typed" id="typed">Blanky as a claymation puppet, in a tiny clay garden</p>
       <div class="row"><div class="thumbs" id="thumbs" role="group" aria-label="Styles"></div><button class="play" id="play" data-on="true" aria-label="Pause the changing styles"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="go" d="M8 5l11 7-11 7z"/></svg></button><button class="gen" id="gen"><i id="bar"></i><span>Generate</span></button></div>
     </div>
-    <p class="note">Every Blanky in the tear, and every AI picture on this site, was made in <span class="bu">BlankyUI</span>.</p>
+    <p class="note">Every AI picture on this site was made in <span class="bu">BlankyUI</span>, including all these Blankys.</p>
     <p class="fits">Free, for Windows 10 or 11. You need a graphics card with 8 GB of its own memory, and 16 GB of computer memory. <a href="#runs">Will it run on my computer?</a></p>
   </div>
 </main>
 
 <!-- THE FILM. Nothing downloads until someone presses play; it pauses when scrolled away. -->
 <section class="sec snap film" id="film"><div class="wrap">
-  <div class="head"><h2>See what it can do.</h2><p>A minute and a half, best with the sound on. Every AI picture and clip in it was made in <span class="bu">BlankyUI</span>.</p></div>
+  <div class="head"><h2>See what it can do.</h2></div>
   <!-- The film plays from YouTube: data-youtube is the video's id (the letters after "v="). Nothing is asked of YouTube until someone presses play.
        The video tag only shows the cover; our own copy (media/sizzle.mp4) stays off the website. -->
   <div class="reel" id="reel" data-youtube="M-geoYy1lY0">
     <video id="sizzle" poster="media/sizzle.webp" width="1920" height="1080" preload="none" playsinline aria-label="The BlankyUI film, a minute and a half, with music"></video>
     <button class="filmgo" id="filmgo" aria-label="Play the film"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg></i></button>
   </div>
+  <p class="allmade">(All made with <span class="bu">BlankyUI</span>)</p>
 </div></section>
 
 <!-- JUST SAY WHAT TO CHANGE. Everything for the showcase lives here:
