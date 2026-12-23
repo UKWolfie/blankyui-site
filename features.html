@@ -458,6 +458,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
 @media (max-width:1023px){.h-btns{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.h-btns a{min-height:52px;font-size:17px}}
 @media (max-width:640px){.h-btns{grid-template-columns:repeat(2,minmax(0,1fr))}.h-btns a:last-child{grid-column:1/-1}}
 .chips{margin-top:-69px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.chips.in{opacity:1;visibility:visible}
+.md-tags{align-items:center}.md-tags i.fit{margin:0}
 </style>
 </head>
 <body>
@@ -624,7 +625,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
     <p class="chap-sub">New picture and video models. The app shows which ones run well on your computer.</p>
   </div>
   <figure class="wrap stage-hero" data-show="models"><div class="cmedia"><img class="poster" src="media/real.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div>
-    <figcaption><p><b>Browse, check, download.</b> See what each model makes, how big it is, and how well it runs on your computer. One click adds it.</p></figcaption>
+    <figcaption><p><b>Browse, check, download.</b> See what each model makes, and how well it runs on your computer. One click adds it.</p></figcaption>
   </figure>
   <div class="wrap">
     <ul class="also roomy">
@@ -981,21 +982,21 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           await wait(1900);
         }
       } },
-    models: { k: "Models", t: "Browse new models", p: "See what each model makes, how big it is, and how well it runs on your computer.",
+    models: { k: "Models", t: "Browse new models", p: "See what each model makes, and how well it runs on your computer.",
       async run(ok) {
         const M = [
-          ["media/vice.webp", "Ideogram 4.6 Dev", "2026-12-09", "Generate an image from a text prompt with Ideogram 4.6 open weights (int8). A magic-prompt pass rewrites your caption before sampling, and the model renders long, well-kerned typography.", ["Create", "Edit", "Best for Mask", "Int8", "20.1 GB"], "ok", 1],
-          ["media/clay.webp", "FLUX.2 [Klein] 4B", "2026-01-16", "A smaller foundation model with exceptional quality-to-size ratio. Ideal for local deployment, fine-tuning on limited hardware, and efficient generation and editing.", ["Create", "Edit", "12.5 GB"], "ok", 0],
-          ["media/anime.webp", "Ming Image 0.2 Design", "2026-11-26", "Generate text-heavy design compositions from text prompts using Ming Image 0.2 Design, a 6B model tuned for UI screens, infographics, and posters.", ["Create", "Edit", "Int8", "43.3 GB"], "slow", 1],
-          ["media/movie.webp", "SenseNova U1.6", "2026-11-23", "Turn a written scene into a finished image with SenseNova-U1.6, an 8B multimodal model that understands and generates in one backbone.", ["Create", "Edit", "Int8", "29.4 GB"], "ok", 1],
-          ["media/real.webp", "MiniMax-H3-Image", "2026-11-10", "Generate a photoreal or graphic image from a text prompt with MiniMax-H3-Image, an open-weights model whose single checkpoint handles both text-to-image and image editing.", ["Create", "Edit", "Best for Mask", "Image", "66.6 GB"], "slow", 1],
-          ["media/cyber.webp", "P-H3-Image", "2026-11-03", "Pruna AI's few-step image model built on MiniMax-H3: write a plain-language request and a local prompt upsampler expands it into a detailed scene.", ["Create", "Edit", "Int8", "40.4 GB"], "slow", 0],
-          ["media/sakura.webp", "FLUX 3 Image Klein", "2026-10-15", "Generate images from text prompts using FLUX 3 Image Klein. Ideal for concept art, marketing visuals, and rapid prototyping of scene ideas from written descriptions.", ["Create", "Edit", "21.5 GB"], "ok", 1],
-          ["media/blanky-balloon.webp", "FastPAN2", "2026-12-09", "A world model that simulates how a scene plays out: describe the scene and the action, and it renders the outcome as continuous video.", ["Picture to video", "58.0 GB"], "no", 0],
-          ["media/sketch.webp", "Qwen Image 2.1", "2026-09-20", "The latest open-weight Qwen-Image model. Generation and instruction-based editing share one model with native 2K output, professional typography, and alpha-channel support.", ["Create", "Edit", "Int8", "26.7 GB"], "ok", 1],
-          ["media/zombie.webp", "MOSS-Image", "2026-10-26", "Edit a photo with a short instruction using MOSS-Image and its edit LoRA: the sampler redraws the same frame and only the described change is applied.", ["Edit", "13.3 GB"], "ok", 0],
-          ["media/wall/moon.webp", "Krea-2", "2026-06-24", "Generate images from text prompts using Krea 2, a foundation model built for aesthetic quality and creative control. Ideal for concept art and stylized imagery.", ["Create", "19.1 GB"], "ok", 1],
-          ["media/wall/turtle.webp", "Z-Image-Turbo", "2025-11-27", "An Efficient Image Generation Foundation Model with Single-Stream Diffusion Transformer, supports English & Chinese.", ["Create", "20.8 GB"], "ok", 1],
+          ["media/vice.webp", "Ideogram 4.6 Dev", "2026-12-09", "Generate an image from a text prompt with Ideogram 4.6 open weights (int8). A magic-prompt pass rewrites your caption before sampling, and the model renders long, well-kerned typography.", ["Create", "Edit", "Best for Mask", "Int8"], "ok", 1],
+          ["media/clay.webp", "FLUX.2 [Klein] 4B", "2026-01-16", "A smaller foundation model with exceptional quality-to-size ratio. Ideal for local deployment, fine-tuning on limited hardware, and efficient generation and editing.", ["Create", "Edit"], "ok", 0],
+          ["media/anime.webp", "Ming Image 0.2 Design", "2026-11-26", "Generate text-heavy design compositions from text prompts using Ming Image 0.2 Design, a 6B model tuned for UI screens, infographics, and posters.", ["Create", "Edit", "Int8"], "slow", 1],
+          ["media/movie.webp", "SenseNova U1.6", "2026-11-23", "Turn a written scene into a finished image with SenseNova-U1.6, an 8B multimodal model that understands and generates in one backbone.", ["Create", "Edit", "Int8"], "ok", 1],
+          ["media/real.webp", "MiniMax-H3-Image", "2026-11-10", "Generate a photoreal or graphic image from a text prompt with MiniMax-H3-Image, an open-weights model whose single checkpoint handles both text-to-image and image editing.", ["Create", "Edit", "Best for Mask", "Image"], "slow", 1],
+          ["media/cyber.webp", "P-H3-Image", "2026-11-03", "Pruna AI's few-step image model built on MiniMax-H3: write a plain-language request and a local prompt upsampler expands it into a detailed scene.", ["Create", "Edit", "Int8"], "slow", 0],
+          ["media/sakura.webp", "FLUX 3 Image Klein", "2026-10-15", "Generate images from text prompts using FLUX 3 Image Klein. Ideal for concept art, marketing visuals, and rapid prototyping of scene ideas from written descriptions.", ["Create", "Edit"], "ok", 1],
+          ["media/blanky-balloon.webp", "FastPAN2", "2026-12-09", "A world model that simulates how a scene plays out: describe the scene and the action, and it renders the outcome as continuous video.", ["Picture to video"], "no", 0],
+          ["media/sketch.webp", "Qwen Image 2.1", "2026-09-20", "The latest open-weight Qwen-Image model. Generation and instruction-based editing share one model with native 2K output, professional typography, and alpha-channel support.", ["Create", "Edit", "Int8"], "ok", 1],
+          ["media/zombie.webp", "MOSS-Image", "2026-10-26", "Edit a photo with a short instruction using MOSS-Image and its edit LoRA: the sampler redraws the same frame and only the described change is applied.", ["Edit"], "ok", 0],
+          ["media/wall/moon.webp", "Krea-2", "2026-06-24", "Generate images from text prompts using Krea 2, a foundation model built for aesthetic quality and creative control. Ideal for concept art and stylized imagery.", ["Create"], "ok", 1],
+          ["media/wall/turtle.webp", "Z-Image-Turbo", "2025-11-27", "An Efficient Image Generation Foundation Model with Single-Stream Diffusion Transformer, supports English & Chinese.", ["Create"], "ok", 1],
         ];
         const FIT = { ok: ["ok", "Runs well"], slow: ["slow", "Runs slowly"], no: ["no", "Needs a stronger graphics card"] };
         stage.style.background = "#0e0f14";
@@ -1019,8 +1020,8 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           target.className = "md-btn add"; target.innerHTML = plain; target.style.removeProperty("--p");
           await scrollTo(0, 10); await wait(1300); if (!ok()) break;
           target.classList.add("press"); await wait(220); target.classList.remove("press");
-          target.className = "md-btn dl"; const sizes = ["12.5", "9.1", "5.8", "2.6", "0.4"];
-          for (let i = 0; i < sizes.length && ok(); i++) { target.style.setProperty("--p", (i / (sizes.length - 1)) * 100 + "%"); target.innerHTML = `Downloading &#183; ${sizes[i]} GB left`; await wait(650); }
+          target.className = "md-btn dl"; const sizes = [0, 27, 54, 79, 97];
+          for (let i = 0; i < sizes.length && ok(); i++) { target.style.setProperty("--p", (i / (sizes.length - 1)) * 100 + "%"); target.innerHTML = `Downloading &#183; ${sizes[i]}%`; await wait(650); }
           target.className = "md-btn"; target.innerHTML = "&#10003; Added &#183; use it"; await wait(1400); if (!ok()) break;
           const max = Math.max(0, grid.scrollHeight - view.clientHeight);
           await scrollTo(max, 7000); await wait(1500); if (!ok()) break;
