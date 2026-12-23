@@ -546,10 +546,10 @@ header .allf{border-color:#ffffff40;background:transparent;color:var(--fg)}heade
 <!-- THE FILM. Nothing downloads until someone presses play; it pauses when scrolled away. -->
 <section class="sec snap film" id="film"><div class="wrap">
   <div class="head"><h2>See what it can do.</h2><p>A minute and a half, best with the sound on. Every AI picture and clip in it was made in <span class="bu">BlankyUI</span>.</p></div>
-  <!-- The film plays from YouTube: put the video's id (the letters after "v=") in data-youtube. While it's empty, our own copy plays.
-       Nothing is asked of YouTube until someone presses play. -->
-  <div class="reel" id="reel" data-youtube="">
-    <video id="sizzle" src="media/sizzle.mp4" poster="media/sizzle.webp" width="1920" height="1080" preload="none" playsinline aria-label="The BlankyUI film, a minute and a half, with music"></video>
+  <!-- The film plays from YouTube: data-youtube is the video's id (the letters after "v="). Nothing is asked of YouTube until someone presses play.
+       The video tag only shows the cover; our own copy (media/sizzle.mp4) stays off the website. -->
+  <div class="reel" id="reel" data-youtube="M-geoYy1lY0">
+    <video id="sizzle" poster="media/sizzle.webp" width="1920" height="1080" preload="none" playsinline aria-label="The BlankyUI film, a minute and a half, with music"></video>
     <button class="filmgo" id="filmgo" aria-label="Play the film"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg></i></button>
   </div>
 </div></section>
