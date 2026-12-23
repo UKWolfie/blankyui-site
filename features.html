@@ -451,6 +451,13 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
 /* Same main button size as the home page (one style everywhere, Dec 19). */
 .go{font:700 18px/1 Fredoka,sans-serif;padding:0 28px;height:56px;border-radius:12px}
 .copy-r{opacity:.7}
+.h-pick{grid-column:1/-1;text-align:center}.hero .h-pick p{margin:0 auto 16px;color:var(--fg);font-weight:600}
+.h-btns{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.h-btns a{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:14px;background:#1c2650;border:1.5px solid #ffffff40;color:#fff;text-decoration:none;font:600 19px/1 Fredoka,Figtree,sans-serif;transition:background .2s,color .2s,border-color .2s}
+.h-btns a:hover{background:#28356b}.h-btns a.on{border-color:var(--amber);color:var(--amber)}
+@media (max-width:1023px){.h-btns{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.h-btns a{min-height:52px;font-size:17px}}
+@media (max-width:640px){.h-btns{grid-template-columns:repeat(2,minmax(0,1fr))}.h-btns a:last-child{grid-column:1/-1}}
+.chips{margin-top:-69px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.chips.in{opacity:1;visibility:visible}
 </style>
 </head>
 <body>
@@ -465,12 +472,15 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
   </div>
   <figure class="h-stage" aria-label="Demos of BlankyUI's features, playing one after another">
     <div class="dstage" id="hstage" aria-hidden="true"></div>
-    <figcaption><span id="hname">01 &#183; Make it</span><button class="h-open" id="hopen">Open this demo</button></figcaption>
+    <figcaption><span id="hname">01 &#183; Make it</span><button class="h-open" id="hopen">See it bigger</button></figcaption>
   </figure>
+  <div class="h-pick"><p>Watch them all, or tap one to see more.</p>
+    <div class="h-btns" id="hbtns"><a href="#make" data-k="create">Make</a><a href="#change" data-k="mask">Change</a><a href="#angle" data-k="camera">Turn</a><a href="#video" data-k="video">Move</a><a href="#gallery" data-k="gallery">Keep</a><a href="#models">Models</a><a href="#extras">Extras</a></div>
+  </div>
 </div></section>
 
-<nav class="chips" aria-label="Chapters"><div class="wrap">
-  <a href="#make">01 Make</a><a href="#change">02 Change</a><a href="#angle">03 Turn</a><a href="#video">04 Move</a><a href="#gallery">05 Keep</a><a href="#models">Models</a><a href="#extras">Extras</a>
+<nav class="chips" id="chips" aria-label="Chapters"><div class="wrap">
+  <a href="#make">Make</a><a href="#change">Change</a><a href="#angle">Turn</a><a href="#video">Move</a><a href="#gallery">Keep</a><a href="#models">Models</a><a href="#extras">Extras</a>
 </div></nav>
 
 <section class="cat chap" id="make" style="--c:#f0b46f;--c2:#e8a054;--bg2:#130d07" data-scheme="Original Apricot">
@@ -557,17 +567,15 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
     <h2>Turn it. <span>Any angle, the same face.</span></h2>
     <p class="chap-sub">See it from any side. Keep the same character in every picture.<span class="where">In the app: the Camera tool, and Characters.</span></p>
   </div>
+  <figure class="wrap stage-hero" data-show="camera"><div class="cmedia"><img class="poster" src="media/turn/front.webp" alt="The same woman in a yellow raincoat on a market street, seen from the front, both sides and the back" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div>
+    <figcaption><p><b>Camera: any angle.</b> One picture, seen from every side. <span class="k">Needs a 31 GB download the first time.</span></p></figcaption>
+  </figure>
   <div class="wrap">
-    <h3 class="rail-h">Every side, every time.</h3>
-    <div class="trio">
-      <ul class="pair-cards one big">
+    <h3 class="rail-h">The same face, every time.</h3>
+    <ul class="pair-cards">
       <li class="ccard" data-show="characters"><div class="cmedia amb" style="--bg:url('media/blankys/big/b011.webp')"><img class="poster fitd" src="media/blankys/big/b011.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Characters.</b> Save a person, pet or product once. Type @Name to use them again. You can also make a character sheet with 30 expressions, outfits and items.</p></li>
+      <li class="ccard" data-show="face"><div class="cmedia amb" style="--bg:url('media/blankys/big/b015.webp')"><img class="poster fitd" src="media/blankys/big/b015.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Maintain face.</b> Turn it on, and your character looks the same in each new picture.</p></li>
       </ul>
-      <ul class="pair-cards one">
-      <li class="ccard" data-show="face"><div class="cmedia amb" style="--bg:url('media/blankys/big/b015.webp')"><img class="poster fitd" src="media/blankys/big/b015.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>The same face, every time.</b> Turn on Maintain face, and your character looks the same in each new picture.</p></li>
-      <li class="ccard"><div class="cmedia"><img class="poster" src="media/blanky-armchair.webp" alt="" loading="lazy" decoding="async" /></div><p><b>Camera: any angle.</b> Choose a side, or drag a ball to turn the camera. Turnaround makes eight views you can spin. <span class="k">Needs a 31 GB download the first time.</span></p></li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -655,7 +663,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
       <li><h3>Tips when you need them</h3><p>There is a short tour too, and help in every tool.</p></li>
       <li><h3>Easy bug reports</h3><p>One button writes the report for you. You just send it.</p></li>
       <li><h3>A simple mode</h3><p>Simple mode hides the extra settings. You just type and go.</p></li>
-      <li><h3>Buttons that wobble</h3><p>Point at a button, and it wobbles. There are 20 moving start screens too.</p></li>
+        <li><h3>Moving start screens</h3><p>Pick from 20.</p></li>
       <li><h3>Move, resize or hide any panel</h3><p>Put everything where you like it.</p></li>
       <li><h3>Models on any drive</h3><p>Keep your models on any drive with space. You can move them later.</p></li>
       <li><h3>Already have ComfyUI? Use it.</h3><p>You can use the ComfyUI you already have.</p></li>
@@ -710,6 +718,8 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
   });
 })();
 
+// The top has its own big buttons, so the small bar of buttons only shows once those have scrolled away.
+new IntersectionObserver(([e]) => document.getElementById("chips").classList.toggle("in", !e.isIntersecting && e.boundingClientRect.top < 200), { rootMargin: "-64px 0px 0px 0px" }).observe(document.getElementById("hbtns"));
 // The chip for the group you're in is marked.
 (() => {
   const chips = [...document.querySelectorAll(".chips a")], byId = new Map(chips.map((a) => [a.getAttribute("href").slice(1), a]));
@@ -886,19 +896,20 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
           back.src = bk(id); await load(back.src); fade(back, 1, 700); fade(front, 0, 700); [front, back] = [back, front]; await wait(2200);
         }
       } },
-    camera: { k: "Any angle", t: "Camera: any angle", p: "See it from any side. Drag the ball, or pick a side.",
+    // Real pictures from the app's Camera tool: one picture, then the camera walks around her (the street turns too).
+    camera: { k: "Any angle", t: "Camera: any angle", p: "One picture, seen from every side.",
       async run(ok) {
-        stage.style.background = "#14141c";
-        const ids = ["046", "092", "064"], views = [["-l", "Left side", -1], ["", "Front", 0], ["-r", "Right side", 1]];
-        const pic = img("media/blankys/big/b046.webp"); pic.style.objectFit = "contain"; pic.style.padding = "5cqw 30cqw 5cqw 4cqw";
-        const sph = el("div", ""); Object.assign(sph.style, { position: "absolute", right: "7cqw", top: "50%", width: "20cqw", height: "20cqw", marginTop: "-10cqw", borderRadius: "50%", background: "radial-gradient(circle at 35% 30%,#3a3f63,#151829)", boxShadow: "inset 0 0 0 .2cqw #ffffff33" });
-        sph.innerHTML = '<svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%"><ellipse cx="50" cy="50" rx="48" ry="16" fill="none" stroke="#ffffff30"/><ellipse cx="50" cy="50" rx="16" ry="48" fill="none" stroke="#ffffff30"/><ellipse cx="50" cy="50" rx="34" ry="48" fill="none" stroke="#ffffff22"/></svg>';
-        const dot = el("i", "", null, sph); Object.assign(dot.style, { position: "absolute", top: "50%", left: "50%", width: "3cqw", height: "3cqw", margin: "-1.5cqw", borderRadius: "50%", background: "#fdbf68", boxShadow: "0 0 1.5cqw #fdbf68", transition: "left .9s cubic-bezier(.65,0,.25,1)" });
-        const tag = el("span", "ds-tag", "Front");
+        const V = [["front", "Front"], ["side1", "Turned a little"], ["left", "Side"], ["back", "Back"], ["right", "Other side"]], u = (n) => `media/turn/${n}.webp`;
+        const A = img(u("front")), B2 = img(u("front")); [A, B2].forEach((x) => (x.style.transition = "opacity .5s")); B2.style.opacity = 0;
+        const tag = el("span", "ds-tag", "Front"), strip = el("div", "");
+        Object.assign(strip.style, { position: "absolute", left: "3cqw", right: "3cqw", bottom: "3cqw", display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: "1.4cqw", zIndex: 3 });
+        const th = V.map(([n]) => { const t = el("img", "", null, strip); t.src = u(n); t.alt = ""; Object.assign(t.style, { width: "100%", aspectRatio: "16/9", objectFit: "cover", borderRadius: "1cqw", transition: "box-shadow .3s, opacity .3s" }); return t; });
+        let top = false;
         for (let n = 0; ok(); n++) {
-          const id = ids[Math.floor(n / 4) % ids.length], [suf, name, dir] = views[[1, 0, 1, 2][n % 4]];
-          dot.style.left = 50 + dir * 34 + "%"; await wait(500); const src = `media/blankys/b${id}${suf}.webp`; await load(src);
-          pic.style.transition = "opacity .25s"; pic.style.opacity = 0; await wait(250); pic.src = src; pic.style.opacity = 1; tag.textContent = name; await wait(1500);
+          const [f, name] = V[n % V.length]; await load(u(f)); if (!ok()) return;
+          if (n) { const on = top ? A : B2; on.src = u(f); await on.decode().catch(() => {}); B2.style.opacity = top ? 0 : 1; top = !top; }
+          tag.textContent = name; th.forEach((t, k) => { const me = k === n % V.length; t.style.opacity = me ? 1 : 0.75; t.style.boxShadow = me ? "0 0 0 .4cqw #fdbf68, 0 1cqw 2cqw #0009" : "0 0 0 1px #ffffff55, 0 1cqw 2cqw #0007"; });
+          await wait(1700);
         }
       } },
     characters: { k: "Characters", t: "Characters", p: "Save someone once. Type @ and their name to use them again.",
@@ -1157,7 +1168,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
   return D;
   };
   const META = kit(document.createElement("div"));
-  const order = ["create", "styles", "anysize", "shootout", "ten", "edit", "mask", "extend", "cutout", "upscale", "characters", "face", "video", "editor", "gallery", "compare", "models", "mcp", "colors", "languages"].filter((k) => META[k]), count = document.getElementById("dcount");
+  const order = ["create", "styles", "anysize", "shootout", "ten", "edit", "mask", "extend", "cutout", "upscale", "camera", "characters", "face", "video", "editor", "gallery", "compare", "models", "mcp", "colors", "languages"].filter((k) => META[k]), count = document.getElementById("dcount");
   // With reduced motion, a stage on the page shows its first moments and then holds still; only the player keeps going.
   const runOn = (where, key, ok, hold = true) => { where.innerHTML = ""; where.removeAttribute("style"); const d = kit(where)[key]; if (!d) return; const t0 = performance.now(); d.run(still && hold ? () => ok() && performance.now() - t0 < 2500 : ok).catch(() => {}); };
 
@@ -1180,13 +1191,13 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
   const add = (s) => { s.ratio = 0; stages.push(s); seen.observe(s.root); };
 
   // The hero plays a few demos in turn; "Open this demo" opens the one showing.
-  const HERO = ["create", "mask", "characters", "video", "gallery"];
-  const CHAPTER = { create: "01 · Make it", mask: "02 · Change it", characters: "03 · Turn it", video: "04 · Move it", gallery: "05 · Keep it" };
+  const HERO = ["create", "mask", "camera", "video", "gallery"];
+  const CHAPTER = { create: "01 · Make it", mask: "02 · Change it", camera: "03 · Turn it", video: "04 · Move it", gallery: "05 · Keep it" };
   const hname = document.getElementById("hname");
   let heroAt = 0;
   add({ root: hstage, go: async (me) => {
     while (me === token) {
-      const key = HERO[heroAt % HERO.length]; hname.textContent = CHAPTER[key] || META[key].t; hstage.dataset.key = key;
+      const key = HERO[heroAt % HERO.length]; hname.textContent = CHAPTER[key] || META[key].t; hstage.dataset.key = key; document.querySelectorAll("#hbtns a").forEach((a) => a.classList.toggle("on", a.dataset.k === key));
       runOn(hstage, key, () => me === token);
       await wait(still ? 4000 : 8500);
       if (me !== token) return;
