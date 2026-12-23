@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BlankyUI · Everything it can do</title>
+<meta name="description" content="Every feature in BlankyUI, the free app for making and editing pictures and videos with AI on your own Windows computer." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Everything BlankyUI can do" />
+<meta property="og:description" content="Pictures, edits, any angle, characters, video and a video editor, all free and on your own computer." />
+<meta property="og:image" content="https://blankyui.com/media/share.jpg" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="media/mascot.svg" />
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" as="font" href="media/fonts/fredoka-latin.woff2" type="font/woff2" crossorigin />
+<link rel="preload" as="font" href="media/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+<style>
+@font-face{font-family:Fredoka;src:url(media/fonts/fredoka-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Figtree;src:url(media/fonts/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap}
+/* Same Sanzo Wada colors as the home page. */
+:root{--cream:#fdbf68;--yellow:#fff200;--blue:#006eb8;--violet:#1e0e3f;--orange:#f99d1b;--green:#00978d;--carmine:#cc1236;--purple:#bf5892;--grenadine:#f48067;--naples:#fbe6a0;--indigo:#051230;
+  --bg:#0a0f24;--panel:#141a38;--line:#2b335e;--fg:#f6f1e7;--soft:#bcc1d8;--amber:var(--cream);--ink:#1f1206;--gut:clamp(20px,5.5vw,80px)}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:128px}html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 Figtree,system-ui,sans-serif}
+::selection{background:var(--amber);color:var(--ink)}
+a{color:inherit}p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.bu{font-family:Fredoka,sans-serif;font-weight:700;letter-spacing:-.01em}
+h1,h2,h3{font-family:Fredoka,sans-serif;letter-spacing:-.025em;line-height:1.08;margin:0}
+.wrap{width:min(100% - 2 * var(--gut),1280px);margin:0 auto}
+
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;height:64px;padding:0 max(var(--gut),calc((100% - 1280px)/2));background:#0a0f24e6;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12}
+.logo{font:600 20px/1 Fredoka,sans-serif;text-decoration:none;letter-spacing:-.02em}.logo b{color:var(--amber)}
+header .back{margin-left:auto;color:var(--soft);text-decoration:none;font-size:15px}header .back:hover{color:var(--fg)}
+header .get{display:flex;align-items:center;height:40px;padding:0 18px;border-radius:10px;background:var(--amber);color:var(--ink);font-weight:600;text-decoration:none}
+
+.hero{padding:clamp(64px,9vw,120px) 0 36px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,5vw,76px);max-width:16ch;text-wrap:balance}.hero h1>span:last-child{white-space:nowrap}
+.h-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.playall{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:14px;background:var(--amber);color:var(--ink);font:700 18px/1 Fredoka,sans-serif;cursor:pointer;box-shadow:0 14px 40px -12px #fdbf6899;transition:background .2s,transform .2s}
+.playall:hover{background:#ffd292;transform:translateY(-1px)}.playall span{font-size:13px}
+.h-dl{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:14px;border:1.5px solid #ffffff38;color:var(--fg);font-weight:600;text-decoration:none}.h-dl:hover{border-color:var(--amber);color:var(--amber)}
+.h-stage{isolation:isolate;margin:0;border-radius:22px;overflow:hidden;background:#0a0a0e;box-shadow:0 40px 90px -30px #000c,0 0 0 1px #ffffff1f}
+.h-stage figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#11163a;font-weight:600}
+.h-stage figcaption span{color:var(--amber)}
+.h-open{min-height:44px;padding:0 4px;border:0;background:none;color:var(--soft);font:600 15px Figtree,sans-serif;cursor:pointer}.h-open:hover{color:var(--fg)}
+.hero h1 span{color:var(--amber)}
+.hero p{margin:22px 0 0;max-width:56ch;font-size:clamp(18px,1.5vw,21px);color:var(--soft)}
+
+.chips{position:sticky;top:64px;z-index:4;background:#0a0f24e6;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12}
+.chips .wrap{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.chips a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff26;color:var(--soft);text-decoration:none;font-size:15px;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.chips a:hover{color:var(--fg);border-color:#ffffff55}
+.chips a[aria-current=true]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.chips a[aria-current=true][data-c]{background:var(--cc);border-color:var(--cc)}
+
+.cat{padding:clamp(64px,7vw,104px) 0 0}
+.cat-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:28px}
+.cat-head h2{font-size:clamp(34px,4.2vw,60px)}
+.cat-head h2 i{font-style:normal;color:var(--c,var(--amber))}
+.cat-head p{margin:0;color:var(--soft);font-size:18px;max-width:50ch}
+.tag{display:inline-block;margin-left:10px;padding:4px 10px;border-radius:8px;background:#ffffff1a;color:var(--fg);font:700 13px/1 Figtree,sans-serif;letter-spacing:.06em;vertical-align:middle;text-transform:uppercase}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{position:relative;padding:22px 22px 24px;border-radius:20px;background:var(--panel);box-shadow:inset 0 0 0 1px #ffffff12;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{box-shadow:inset 0 0 0 1px #ffffff26,0 24px 50px -24px #000c}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{margin:0;color:var(--soft);font-size:16px;line-height:1.5}
+.card .k{display:inline-block;margin-top:12px;font-size:13px;color:#8f95b4}
+.card.big{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:center;padding:14px 14px 14px 26px}
+.card.big h3{font-size:clamp(26px,2.3vw,34px)}
+.card.big p{font-size:17px}
+.card.big .pic{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#0005}
+.card.big .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.card.tall{grid-row:span 2}
+.card .pic.small{margin:-8px -8px 16px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#0005}
+.card .pic.small img{width:100%;height:100%;object-fit:cover;display:block}
+/* Any angle: one Blanky, looked at from three sides. */
+.angles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;aspect-ratio:auto!important;background:none!important}
+.angles img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+/* Cut out: the cut-out shown over a checkerboard. */
+.check{background:repeating-conic-gradient(#2a3158 0 25%,#1c2244 0 50%) 0 0/22px 22px!important;display:grid;place-items:center}
+.check img{width:86%!important;height:auto!important;object-fit:contain!important}
+/* Before / after edit pair */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:none!important}
+.pair img{border-radius:10px}
+.pair figure{margin:0;position:relative}.pair figcaption{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:6px;background:#000b;font-size:12px;font-weight:600}
+
+.mcp-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:32px;border-radius:24px;background:#fffaf0;color:#1d1a16}
+.mcp-box h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:10px}
+.mcp-box p{margin:0 0 10px;color:#4a443c;font-size:17px}
+.mcp-box ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.mcp-box li{padding:7px 12px;border-radius:999px;background:#1d1a16;color:#ffd166;font-weight:600;font-size:14px}
+.badge{display:inline-block;margin-bottom:12px;padding:4px 10px;border-radius:8px;background:#1d1a16;color:#ffd166;font:800 13px/1 Fredoka,sans-serif;letter-spacing:.06em}
+
+.know{margin-top:clamp(64px,7vw,104px);padding:28px 30px;border-radius:22px;border:1px solid #ffffff1f;background:#0f1430}
+.know h2{font-size:clamp(26px,2.6vw,36px);margin-bottom:14px}
+.know ul{margin:0;padding:0 0 0 20px;color:var(--soft);columns:2;column-gap:40px}
+.know li{margin-bottom:8px;break-inside:avoid}
+
+.end{margin-top:clamp(72px,8vw,120px);padding:clamp(56px,7vw,96px) 0;text-align:center;background:linear-gradient(160deg,#1e0e3f,#0a0f24 75%)}
+.end h2{font-size:clamp(36px,5vw,72px);max-width:16ch;margin:0 auto 14px}
+.end p{margin:0 auto 32px;max-width:48ch;color:var(--soft);font-size:19px}
+.end .go{display:inline-flex;align-items:center;gap:12px;padding:22px 40px;border-radius:18px;background:var(--amber);color:var(--ink);font:700 clamp(20px,1.8vw,26px)/1 Fredoka,sans-serif;text-decoration:none;box-shadow:0 18px 50px -14px #fdbf6888}
+.end .go:hover{background:#ffd292}
+.end .sub{display:block;margin-top:16px;font-size:15px;color:var(--soft)}
+footer{padding:28px 0 40px;color:#8f95b4;font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:1023px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.big{grid-column:1/-1}.card.tall,.card.big.r2{grid-row:auto}.hero .wrap{grid-template-columns:minmax(0,1fr)}
+.cat-head,.mcp-box{grid-template-columns:minmax(0,1fr)}.know ul{columns:1}
+}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.card.big{grid-template-columns:minmax(0,1fr);padding:14px}.card.big .pic{order:-1}.card.w2,.card.w3{grid-column:auto}.card.face{grid-template-columns:minmax(0,1fr)}header .bk{display:none}header .get{margin-left:12px}.dclose{top:auto!important;bottom:18px;right:18px}}
+
+/* The style lens, moved here from the home page: a soft round lens follows the mouse and shows the same photo
+   after a request. */
+.card.wide{grid-column:1/-1;padding:24px}
+.lc-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:end;margin-bottom:18px}
+.lc-head h3{font-size:clamp(26px,2.3vw,34px);margin:0}.lc-head p{margin:0}
+.lens{position:relative;width:100%;aspect-ratio:1600/906;border-radius:14px;overflow:hidden;cursor:none;touch-action:pan-y;box-shadow:0 0 0 1px #ffffff1a;--x:50%;--y:50%;--r:150px}
+.lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lens .top{-webkit-mask:radial-gradient(circle var(--r) at var(--x) var(--y),#000 72%,#0000 100%);mask:radial-gradient(circle var(--r) at var(--x) var(--y),#000 72%,#0000 100%)}
+.lens .ring{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r) * 2 * .86);height:calc(var(--r) * 2 * .86);translate:-50% -50%;border-radius:50%;box-shadow:0 0 0 1.5px #fff8,0 0 40px #0006;pointer-events:none}
+.lens .said{position:absolute;left:14px;bottom:14px;z-index:2;margin:0;padding:8px 14px;border-radius:10px;background:#0a0f24d9;color:var(--fg);font:500 15px/1.4 Figtree;pointer-events:none}
+.lens-asks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.lens-asks button{padding:10px 18px;border-radius:999px;border:1.5px solid #ffffff33;background:#ffffff0d;color:var(--fg);font:600 15px/1.2 Figtree;cursor:pointer}
+.lens-asks button:hover{background:#ffffff1f}.lens-asks button[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
+@media (max-width:1023px){.lc-head{grid-template-columns:minmax(0,1fr)}.lens{--r:90px;cursor:auto}}
+@media (prefers-reduced-motion:reduce){.lens{--x:72%;--r:38%}}
+
+/* Demos: each card with one has a Watch it button; the demo plays on its own stage, one at a time. */
+.watch{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--amber);color:var(--ink);font:700 15px/1 Figtree,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 8px 24px -10px #fdbf68aa;transition:transform .2s,background .2s}
+.watch:hover{background:#ffd292;transform:translateY(-1px)}.watch span{font-size:11px}
+.watch.dark{background:#1d1a16;color:#ffd166}
+.card .watch{display:flex;width:max-content;align-self:flex-start;justify-self:start}
+.card:not(.big):not(.wide){display:flex;flex-direction:column}.card:not(.big):not(.wide)>.watch{margin-top:auto}.card:not(.big) p{margin-bottom:16px}
+.card.big>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+.watch.out{background:none;box-shadow:none;padding:0;min-height:44px;color:var(--amber);text-decoration:underline;text-underline-offset:4px}.watch.out:hover{background:none;color:#ffd292}
+.card.w2{grid-column:span 2}.card.w3{grid-column:1/-1}.card.big.r2{grid-row:span 2}
+@media (max-width:640px){.card.w2,.card.w3{grid-column:auto}.card.face{grid-template-columns:minmax(0,1fr)!important}}
+.card.face{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}.card.face .pic{margin:0!important}
+.pair3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;aspect-ratio:auto!important;background:none!important}.pair3 img{aspect-ratio:1;border-radius:10px}
+.mini-tl{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px;aspect-ratio:auto!important;background:#0c0f1c!important}
+.mt-v{display:flex;gap:4px;height:54px}.mt-v i{width:var(--w);border-radius:7px;background:0 50%/auto 100% repeat-x;box-shadow:inset 0 0 0 1.5px #fdbf6888}
+.mt-a{height:40px;border-radius:7px;background:#1c2a3a;box-shadow:inset 0 0 0 1.5px #5aa9ff66}.mt-a svg{width:100%;height:100%;display:block}
+.mt-h{position:absolute;top:6px;bottom:6px;left:42%;width:2px;background:#ff5a5a;box-shadow:0 0 8px #ff5a5a;animation:mth 9s linear infinite}
+@keyframes mth{from{left:14px}to{left:calc(100% - 16px)}}
+@media (prefers-reduced-motion:reduce){.mt-h{animation:none}}
+.cat{background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--amber)) 8%,var(--bg)) 0,var(--bg) 60%)}
+.cat .card{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--amber)) 24%,transparent)}
+.card.has-demo:hover h3{color:var(--c,var(--amber))}
+.dcount{color:var(--soft);font-size:14px;font-weight:600;margin-top:auto}.dcount+.dnav{margin-top:0}
+.card.has-demo{cursor:pointer}
+dialog.demo{width:min(1180px,94vw);max-width:none;max-height:94vh;padding:0;border:0;border-radius:24px;background:#0f1430;color:var(--fg);box-shadow:0 40px 120px #000c,0 0 0 1px #ffffff1f;overflow:hidden}
+dialog.demo::backdrop{background:#05081acc;backdrop-filter:blur(6px)}
+dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes dopen{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.dstage{position:relative;aspect-ratio:16/9;background:#0a0a0e;overflow:hidden;container-type:inline-size}
+.dinfo{display:flex;flex-direction:column;gap:12px;padding:28px 26px 22px}
+.dinfo .dk{color:var(--amber);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.dinfo h3{font-size:30px}.dinfo p{margin:0;color:var(--soft);font-size:16px}
+.dnav{display:flex;gap:8px;margin-top:auto}
+.dnav button,.dclose{display:grid;place-items:center;height:42px;padding:0 16px;border:1.5px solid #ffffff2e;border-radius:12px;background:#ffffff0d;color:var(--fg);font:600 15px/1 Figtree,sans-serif;cursor:pointer}
+.dnav button:hover,.dclose:hover{border-color:var(--amber);color:var(--amber)}
+.dclose{position:absolute;top:14px;right:14px;z-index:5;width:42px;padding:0;font-size:20px;background:#0f1430cc}
+@media (max-width:860px){.dgrid{grid-template-columns:minmax(0,1fr)}.dinfo{padding:18px}.dinfo h3{font-size:24px}
+  /* A phone-wide stage is small: its words grow so they still read. */
+  .dstage{--k:1.8}.dstage .ds-bar{left:2.5cqw;right:2.5cqw;bottom:2.5cqw;font-size:3.1cqw;padding:1.8cqw 1.8cqw 1.8cqw 3cqw;border-radius:2.6cqw}.dstage .ds-bar .t{min-height:4.2cqw}.dstage .ds-bar .t::after{height:3.4cqw}.dstage .ds-bar .b{padding:1.4cqw 3cqw;border-radius:1.8cqw}.dstage .ds-tag{font-size:2.8cqw;padding:1.2cqw 2cqw}}
+.dstage{--k:1}
+/* Inside a stage: sizes are in cqw (a hundredth of the stage's width), so every demo scales as one picture. */
+.ds-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ds-bar{position:absolute;left:4cqw;right:4cqw;bottom:3.4cqw;z-index:3;display:flex;align-items:center;gap:1.4cqw;padding:1.3cqw 1.3cqw 1.3cqw 2cqw;border-radius:1.8cqw;background:#12121ae6;box-shadow:0 1cqw 3cqw #0008,0 0 0 1px #ffffff1f;font:500 1.75cqw/1.4 Figtree,sans-serif;color:#f1ede5;backdrop-filter:blur(8px)}
+.ds-bar .t{flex:1;min-height:2.4cqw}.ds-bar .t::after{content:"";display:inline-block;width:.18cqw;height:1.9cqw;margin-left:.2cqw;vertical-align:-.3cqw;background:var(--amber);animation:dsblink 1s steps(1) infinite}
+.ds-bar.idle .t::after{display:none}
+@keyframes dsblink{50%{opacity:0}}
+.ds-bar .b{flex:none;padding:1cqw 2cqw;border-radius:1.2cqw;background:var(--amber);color:var(--ink);font-weight:700;transition:transform .15s,filter .15s}
+.ds-bar .b.press{transform:scale(.92);filter:brightness(1.2)}
+.ds-tag{position:absolute;left:3cqw;top:3cqw;z-index:3;padding:.8cqw 1.5cqw;border-radius:1cqw;background:#000b;color:#fff;font:700 1.5cqw/1 Figtree,sans-serif}
+.ds-tag.r{left:auto;right:3cqw}
+.ds-work{position:absolute;inset:0;z-index:2;background:linear-gradient(100deg,#0000 30%,#ffffff2e 50%,#0000 70%) 0 0/250% 100%;opacity:0;transition:opacity .3s}
+.ds-work.on{opacity:1;animation:dswork 1s linear infinite}
+@keyframes dswork{from{background-position:120% 0}to{background-position:-120% 0}}
+.ds-line{position:absolute;top:0;bottom:0;z-index:2;width:.25cqw;background:var(--amber);box-shadow:0 0 1.5cqw var(--amber)}
+.ds-check{background:repeating-conic-gradient(#2a2f45 0 25%,#1c2033 0 50%) 0 0/3cqw 3cqw}
+.ds-paper{background:radial-gradient(circle at 50% 40%,#f7efe0,#e2d4ba)}
+/* Each group: its feature names work like the lens's request buttons, and the stage beside them plays the chosen
+   one live (only the stage most in view plays). Features with no demo sit in a quiet list underneath. */
+.show{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,4vw,64px);align-items:center}
+.picks{list-style:none;margin:0;padding:0}
+.pick{position:relative;padding:14px 0 14px 22px;cursor:pointer}
+.pick::before,.pick::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px}
+.pick::before{background:#ffffff1c}
+.pick::after{background:var(--c,var(--amber));transform-origin:top;transform:scaleY(0)}
+.pick.on::after{animation:pfill var(--dur,9s) linear forwards}
+.pick.on.pinned::after{animation:none;transform:none}
+@keyframes pfill{to{transform:none}}
+.pick h3{font-size:clamp(20px,1.7vw,24px)}
+.pick button{all:unset;cursor:pointer;color:#8e94b3;transition:color .3s}
+.pick:hover button{color:var(--soft)}
+.pick.on button{color:var(--fg)}
+.pick button:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:4px}
+.more{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.js .pick:not(.on) .more{grid-template-rows:0fr;opacity:0}
+.more>div{overflow:hidden;min-height:0}
+.more p{margin:8px 0 0;color:var(--soft);font-size:16px;line-height:1.55;max-width:44ch}
+.more .k{display:block;margin-top:8px;font-size:13px;color:#8f95b4}
+.more-link{display:inline-block;margin-top:10px;color:var(--c,var(--amber));font-weight:600;text-underline-offset:4px}
+.screen{position:relative;isolation:isolate;margin:0;border-radius:22px;overflow:hidden;background:#0a0a0e;box-shadow:0 40px 90px -34px #000d,0 0 0 1px color-mix(in srgb,var(--c,var(--amber)) 40%,transparent)}
+.screen .big{position:absolute;top:12px;right:12px;z-index:5;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:12px;background:#0a0f24b3;color:var(--fg);font-size:18px;cursor:pointer;opacity:0;transition:opacity .25s,background .2s;backdrop-filter:blur(6px)}
+.screen:hover .big,.screen .big:focus-visible{opacity:1}.screen .big:hover{background:#0a0f24}
+@media (hover:none){.screen .big{opacity:1}}
+.lens-row{margin-top:clamp(40px,5vw,72px)}
+.also-k{margin:clamp(44px,5vw,68px) 0 0;color:var(--c,var(--amber));font:700 13px/1 Figtree,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.also{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(24px,3vw,48px)}
+.also li{padding-top:16px;border-top:1px solid color-mix(in srgb,var(--c,var(--amber)) 32%,transparent)}
+.also h3{font-size:19px;margin-bottom:6px}
+.also p{margin:0;color:var(--soft);font-size:15.5px;line-height:1.55}
+.also .k{display:block;margin-top:8px;font-size:13px;color:#8f95b4}
+.also.roomy{margin-top:8px;gap:40px clamp(24px,3vw,48px)}.also.roomy li{padding-top:22px}.also.roomy h3{font-size:22px}
+.fit{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fit b{padding:5px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.fit .ok{background:#0f3b2c;color:#7ee2a8}.fit .slow{background:#3d2e0c;color:#f6c560}.fit .no{background:#45161f;color:#ff8f9f}
+.mcp-box .can{margin-top:16px}
+.mcp-box .screen{box-shadow:0 30px 70px -30px #0006,0 0 0 1px #0000001a}
+@media (max-width:1023px){.show{grid-template-columns:minmax(0,1fr)}.screen{order:-1}.also{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.also{grid-template-columns:minmax(0,1fr)}.pick{padding-left:18px}}
+@media (prefers-reduced-motion:reduce){.more{transition:none}}
+/* Chapter style (sample: 02 Change it). A big two-tone headline, one centerpiece you can play with, then a row
+   of big cards: the picture leads, one sentence under it. */
+.cat.chap{padding:clamp(104px,12vw,176px) 0 clamp(24px,3vw,48px);background:radial-gradient(70% 46% at 12% 0%,color-mix(in srgb,var(--c) 15%,transparent),transparent 72%),#070a18}
+.chap-n{display:flex;align-items:center;gap:14px;margin-bottom:26px;color:var(--c);font:700 16px/1 Fredoka,sans-serif;letter-spacing:.14em}
+.chap-n::after{content:"";width:56px;height:2px;background:var(--c)}
+.chap-head h2{font-size:clamp(50px,7.2vw,116px);line-height:.96;letter-spacing:-.015em;max-width:12ch}
+.chap-head h2 span{display:block;color:#666d8f}
+.chap-sub{margin:30px 0 0;max-width:50ch;font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:var(--soft)}
+.where{display:block;margin-top:12px;font-size:15px;color:#8a90ad}
+.lens-hero{margin-top:clamp(56px,7vw,104px);margin-bottom:0}
+.lens-hero .lens{border-radius:28px;box-shadow:0 60px 140px -50px #000,0 0 0 1px #ffffff1a}
+.lens-hero figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:start;margin-top:24px}
+.lens-hero figcaption p,.ccard p{margin:0;max-width:52ch;font-size:clamp(17px,1.35vw,19px);line-height:1.5;color:#a9afca}
+.lens-hero figcaption b,.ccard p b{color:var(--fg);font-weight:600}
+.lens-hero .lens-asks{margin:0;justify-content:flex-end}
+.rail-wrap{margin-top:clamp(80px,10vw,144px)}
+.rail-top{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.rail-h{font-size:clamp(28px,2.8vw,42px);letter-spacing:-.015em}
+.rail-nav{display:flex;gap:10px}
+.rail-nav button{display:grid;place-items:center;width:48px;height:48px;padding:0 0 3px;border:0;border-radius:50%;background:#ffffff14;color:var(--fg);font:400 28px/1 Figtree,sans-serif;cursor:pointer;transition:background .2s,opacity .2s}
+.rail-nav button:hover{background:#ffffff29}.rail-nav button:disabled{opacity:.28;cursor:default;background:#ffffff14}
+.rail{list-style:none;margin:0;display:flex;gap:24px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px max(var(--gut),calc((100% - 1280px) / 2)) 8px;scroll-padding-inline:max(var(--gut),calc((100% - 1280px) / 2))}
+.rail::-webkit-scrollbar{display:none}
+.ccard{flex:none;width:min(780px,72vw);scroll-snap-align:start}
+.cmedia{border-radius:24px;overflow:hidden;isolation:isolate;background:#0a0a0e;box-shadow:0 0 0 1px #ffffff17}
+.ccard p{margin-top:20px;max-width:48ch}
+.chap .also-k{margin-top:clamp(64px,8vw,112px)}
+@media (max-width:1023px){.lens-hero figcaption{grid-template-columns:minmax(0,1fr)}.lens-hero .lens-asks{justify-content:flex-start}}
+@media (max-width:640px){.ccard{width:86vw}.rail{gap:14px}.rail-nav{display:none}.lens-hero .lens,.cmedia{border-radius:18px}.chap-head h2{max-width:none}}
+.cmedia{position:relative}
+/* The sketch that becomes a picture (02 Change it). --w is how much of the finished picture shows, from the left. */
+.sk{--w:50;position:relative;aspect-ratio:2/1;overflow:hidden;border-radius:28px;background:#fff;box-shadow:0 60px 140px -50px #000,0 0 0 1px #ffffff1a}
+.sk>svg,.sk>img{position:absolute;inset:0;width:100%;height:100%}.sk>img{object-fit:cover;clip-path:inset(0 calc(100% - var(--w)*1%) 0 0)}
+.sk>svg{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.sk>svg text{stroke:none;text-anchor:middle;font:700 27px Fredoka,sans-serif}
+.sk-line{position:absolute;top:0;bottom:0;left:calc(var(--w)*1%);width:6px;margin-left:-3px;background:#eb9b4d;box-shadow:0 0 30px #eb9b4dbb;pointer-events:none}
+.sk-line i{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#eb9b4d}
+.sk-line svg{width:36px;fill:none;stroke:#1a120b;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.sk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.sk:has(input:focus-visible){outline:3px solid var(--fg);outline-offset:4px}
+.sk.wait>svg>*{opacity:0}
+.sk.draw>svg>:not(text){stroke-dasharray:1 1;animation:sk-draw .9s cubic-bezier(.4,0,.3,1) var(--d) both}.sk.draw text{animation:sk-say .4s var(--d) both}
+@keyframes sk-draw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}@keyframes sk-say{from{opacity:0}}
+@media (max-width:640px){.sk{border-radius:18px;aspect-ratio:16/9}.sk>svg text{font-size:50px}.sk>svg{stroke-width:8}.sk-line{width:4px;margin-left:-2px}.sk-line i{width:44px;height:44px;margin:-22px 0 0 -22px}.sk-line svg{width:26px}}
+.cmedia .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmedia .poster.fit{object-fit:contain;padding:12% 10% 16%;background:radial-gradient(circle at 50% 40%,#f7efe0,#e2d4ba)}
+.cmedia .dstage{background:transparent}
+/* The rest of the chapters: a full-width stage leads some, two cards side by side close others, and the two
+   bands at the end (Under the hood, Comfy extras) use the same headline with a word instead of a number. */
+.stage-hero{margin:clamp(56px,7vw,104px) auto 0}
+.stage-hero .cmedia{border-radius:28px;box-shadow:0 60px 140px -50px #000,0 0 0 1px #ffffff1a}
+.stage-hero figcaption{margin-top:24px}
+.stage-hero figcaption p{margin:0;max-width:56ch;font-size:clamp(17px,1.35vw,19px);line-height:1.5;color:#a9afca}
+.stage-hero figcaption b{color:var(--fg);font-weight:600}
+.cmedia .poster.fitd{object-fit:contain;padding:6% 0 8%;background:#14141c}
+.pair-cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:clamp(56px,7vw,104px)}
+.pair-cards .ccard{width:auto}
+.pair-cards.one{grid-template-columns:minmax(0,1fr);margin:0}
+.pair-cards.spaced{margin-top:clamp(48px,6vw,80px)}
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,4vw,64px);align-items:start;margin-top:clamp(56px,7vw,104px)}
+.duo .also-k{margin-top:0}
+.also.col{grid-template-columns:minmax(0,1fr)}
+.chap-n .tag{margin-left:4px;color:var(--fg)}
+.cat.chap.band{padding-top:clamp(88px,10vw,144px)}
+.cat.chap.band .chap-n::after{width:40px}
+.cat.chap.band .chap-head h2{font-size:clamp(40px,5.2vw,80px);max-width:16ch}
+.band .also.roomy{margin-top:clamp(40px,5vw,64px)}
+.band .mcp-box{margin-top:clamp(48px,6vw,80px)}
+.band .know{margin-top:clamp(56px,7vw,96px)}
+.also a{color:var(--c);font-weight:600;text-underline-offset:3px}
+@media (max-width:1023px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.pair-cards{grid-template-columns:minmax(0,1fr)}.stage-hero .cmedia{border-radius:18px}}
+/* The gallery demo: drawn like the app's own Gallery (header, filters, search, a day of pictures). */
+.g-app{position:absolute;inset:0;display:flex;flex-direction:column;background:#121217;font:500 calc(var(--k) * 1.2cqw)/1.25 Figtree,sans-serif;color:#e9e6df}
+.g-top{display:flex;align-items:center;gap:1.3cqw;padding:1.1cqw 2cqw;border-bottom:1px solid #ffffff14;background:#17171d;white-space:nowrap}
+.g-back{color:#9b978e}
+.g-title{font-size:calc(var(--k) * 1.45cqw)}
+.g-title::before{content:"";display:inline-block;width:1.3cqw;height:1.05cqw;margin-right:.7cqw;border:.18cqw solid #e8a054;border-radius:.25cqw;vertical-align:-.05cqw}
+.g-count{font-family:ui-monospace,Consolas,monospace;font-size:calc(var(--k) * 1cqw);color:#77736b}
+.g-pills{display:flex;gap:.2cqw;padding:.25cqw;border-radius:99px;border:1px solid #ffffff1a;background:#1c1c23}
+.g-pills i{font-style:normal;padding:.45cqw .95cqw;border-radius:99px;color:#a9a59c;transition:background .3s,color .3s}
+.g-pills i.on{background:#e8a054;color:#1b1206;font-weight:700}
+.g-search{margin-left:auto;display:flex;align-items:center;gap:.8cqw;width:20cqw;height:2.8cqw;padding:0 1cqw;border-radius:.8cqw;border:1px solid #ffffff1a;background:#1c1c23;color:#77736b;transition:border-color .3s,color .3s}
+.g-search svg{width:1.2cqw;height:1.2cqw;flex:none}
+.g-search.on{border-color:#e8a05499;color:#e9e6df}
+.g-grid{position:relative;flex:1;min-height:0;overflow:hidden;padding:0 2cqw}
+.g-day{padding:1.5cqw 0 1cqw;font-size:calc(var(--k) * .95cqw);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8d897f}
+.g-day span{margin-left:.5cqw;font-family:ui-monospace,Consolas,monospace;font-weight:400;letter-spacing:0;color:#5f5c56}
+.g-cols{column-count:5;column-gap:1.1cqw;transition:opacity .25s}
+.g-t{position:relative;margin-bottom:1.1cqw;break-inside:avoid;border-radius:.8cqw;overflow:hidden;border:1px solid #ffffff17;background:#1d1d25;transition:opacity .45s,transform .45s cubic-bezier(.3,1.3,.5,1),border-color .3s}
+.g-t img{display:block;width:100%}
+.g-t.hide{display:none}
+.g-t.in{opacity:0;transform:translateY(1.2cqw) scale(.96)}
+.g-t.hov{border-color:#e8a054aa;transform:translateY(-.3cqw)}
+.g-cap{position:absolute;left:0;right:0;bottom:0;padding:3cqw 1cqw .9cqw;background:linear-gradient(#0000,#000d);color:#fff;font-size:calc(var(--k) * 1cqw);line-height:1.3;opacity:0;transition:opacity .3s}
+.g-t.hov .g-cap{opacity:1}
+.g-star{position:absolute;left:.7cqw;top:.7cqw;padding:.25cqw .6cqw;border-radius:99px;background:#0009;color:#e8a054;font-weight:700;font-size:calc(var(--k) * .95cqw)}
+.g-rate{position:absolute;left:.7cqw;top:.7cqw;z-index:2;display:flex;gap:.25cqw;padding:.35cqw .6cqw;border-radius:99px;background:#000b;color:#ffffff55;font-size:calc(var(--k) * 1.1cqw);opacity:0;transition:opacity .3s}
+.g-t.hov .g-rate{opacity:1}
+.g-rate b{transition:color .15s}.g-rate b.f{color:#e8a054}
+.g-play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:3.4cqw;height:3.4cqw;margin:-1.7cqw;border-radius:50%;background:#0009;color:#fff;font-size:calc(var(--k) * 1.2cqw)}
+.g-ptr{position:absolute;z-index:4;width:2.2cqw;height:2.2cqw;margin:-1.1cqw;border-radius:50%;box-shadow:0 0 0 .22cqw #fff,0 0 0 .45cqw #0006;pointer-events:none;opacity:0;transition:left .8s cubic-bezier(.65,0,.25,1),top .8s cubic-bezier(.65,0,.25,1),opacity .3s}
+.g-app.narrow .g-back,.g-app.narrow .g-pills.m,.g-app.narrow .g-count{display:none}
+.g-app.narrow .g-cols{column-count:3}
+.g-app.narrow .g-search{width:28cqw}
+.also.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1023px){.also.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.also.four{grid-template-columns:minmax(0,1fr)}}
+/* Big screens: the chapter opening sits on two columns (headline left, words right) so the pictures come up sooner;
+   every picture frame keeps its 16:9 shape, with or without a demo inside. */
+.cmedia{aspect-ratio:16/9}
+.cat.chap{padding-top:clamp(88px,9vw,136px)}
+.chap-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,5vw,80px);align-items:end}
+.chap-head .chap-n{grid-column:1/-1}
+.chap-head h2{max-width:none;font-size:clamp(48px,6.2vw,100px)}
+.chap-head .chap-sub{margin:0 0 .4em}
+.cat.chap.band .chap-head h2{max-width:none;font-size:clamp(40px,4.8vw,72px)}
+.lens-hero,.stage-hero{margin-top:clamp(44px,5vw,80px)}
+.rail-wrap{margin-top:clamp(56px,6vw,96px)}
+.pair-cards,.duo{margin-top:clamp(48px,5vw,80px)}
+@media (max-width:1023px){.chap-head{grid-template-columns:minmax(0,1fr)}.chap-head .chap-sub{margin:24px 0 0}}
+.fz{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;padding-bottom:7cqw;background:#101016;overflow:hidden}
+.fz-glow{position:absolute;inset:0;background-color:var(--a,#e8a054);opacity:.32;-webkit-mask:radial-gradient(42% 58% at 50% 40%,#000,#0000 78%);mask:radial-gradient(42% 58% at 50% 40%,#000,#0000 78%);transition:background-color .7s}
+.fz-b{position:relative;width:24cqw;height:24cqw;filter:drop-shadow(0 2cqw 3cqw #000a)}
+.fz-b svg{display:block;width:100%;height:100%}.fz-b svg *{transition:fill .6s}
+.fz-b.pop{animation:fzpop .6s cubic-bezier(.3,1.7,.5,1)}
+@keyframes fzpop{from{transform:scale(.88) rotate(-3deg)}}
+.fz-name{position:relative;color:var(--lf,#f0b46f);font:700 calc(var(--k) * 3.6cqw)/1 Fredoka,sans-serif;letter-spacing:-.015em;transition:color .6s}
+.fz-btn{position:relative;padding:1cqw 2.8cqw;border-radius:1.2cqw;background:var(--a,#e8a054);color:var(--i,#1b1206);font:800 calc(var(--k) * 1.45cqw)/1 Figtree,sans-serif;transition:background-color .6s,color .6s}
+.fz-dots{position:absolute;left:0;right:0;bottom:4.2cqw;display:flex;justify-content:center;gap:1.6cqw}
+.fz-dots i{width:2.2cqw;height:2.2cqw;border-radius:50%;opacity:.5;transition:transform .4s,opacity .4s,box-shadow .4s}
+.fz-dots i.on{opacity:1;transform:scale(1.3);box-shadow:0 0 0 .35cqw #101016,0 0 0 .6cqw #fff}
+@media (prefers-reduced-motion:reduce){.fz-b.pop{animation:none}}
+.md-win{position:absolute;inset:3cqw;border-radius:1.6cqw;background:#15161c;box-shadow:0 0 0 1px #ffffff17,0 3cqw 6cqw #0009;overflow:hidden;display:flex;flex-direction:column;font-family:Figtree,sans-serif;color:#e8e6e3}
+.md-head{position:relative;padding:1.6cqw 2cqw 1.3cqw;border-bottom:1px solid #ffffff12}
+.md-head b{display:block;font:700 calc(var(--k) * 2cqw)/1.1 Figtree,sans-serif}
+.md-head span{display:block;margin-top:.5cqw;color:#9a9aa6;font-size:calc(var(--k) * 1.15cqw)}
+.md-head i{position:absolute;right:1.6cqw;top:1.4cqw;width:2.6cqw;height:2.6cqw;border-radius:.7cqw;box-shadow:0 0 0 1px #ffffff22;display:grid;place-items:center;font-style:normal;font-size:1.6cqw;color:#bbb}
+.md-view{position:relative;flex:1;overflow:hidden}
+.md-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2cqw;padding:1.4cqw 2cqw;will-change:transform}
+.md-win.narrow .md-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.md-card{display:flex;flex-direction:column;gap:.55cqw;padding-bottom:1cqw;border-radius:1cqw;background:#1c1d24;box-shadow:0 0 0 1px #ffffff12;overflow:hidden}
+.md-pic{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.md-t{display:flex;justify-content:space-between;align-items:baseline;gap:.6cqw;padding:0 1cqw;margin-top:.4cqw}
+.md-t b{font-size:calc(var(--k) * 1.2cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-t span{flex:none;color:#7d7d89;font-size:calc(var(--k) * .95cqw)}
+.md-p{margin:0;padding:0 1cqw;color:#a9a9b4;font-size:calc(var(--k) * 1cqw);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.md-more{padding:0 1cqw;color:#e8a054;font-size:calc(var(--k) * .95cqw)}
+.md-link{padding:0 1cqw;color:#9a9aa6;font-size:calc(var(--k) * .95cqw)}
+.md-tags{display:flex;flex-wrap:wrap;gap:.45cqw;padding:0 1cqw}
+.md-tags i{font-style:normal;padding:.3cqw .6cqw;border-radius:.45cqw;background:#ffffff0d;box-shadow:0 0 0 1px #ffffff1c;color:#bdbdc6;font-size:calc(var(--k) * .88cqw)}
+.md-tags i.fit.ok{color:#7fd69a;background:#2e8b5722;box-shadow:0 0 0 1px #4caf7a66}
+.md-tags i.fit.slow{color:#f0c060;background:#c8901a22;box-shadow:0 0 0 1px #d8a03a66}
+.md-tags i.fit.no{color:#f08a8a;background:#c0383822;box-shadow:0 0 0 1px #d0505066}
+.md-btn{margin:.3cqw 1cqw 0;padding:.65cqw 0;border-radius:.6cqw;text-align:center;font-weight:700;font-size:calc(var(--k) * 1cqw);box-shadow:0 0 0 1px #ffffff2a;color:#e8e6e3;transition:transform .15s}
+.md-btn.add{background:#e8a054;color:#1b1206;box-shadow:none}
+.md-btn.press{transform:scale(.94)}
+.md-btn.dl{background:linear-gradient(90deg,#e8a05466 var(--p,0%),#ffffff0d var(--p,0%));box-shadow:0 0 0 1px #e8a05488}
+.fz-b svg{--bk-face:var(--lf,#f0b46f);--bk-blanket:var(--lb,#8a6a4a);--bk-ink:color-mix(in oklab,var(--bk-blanket) 28%,#140d0b);--bk-hi:color-mix(in oklab,var(--bk-face) 50%,#fff6dc);--bk-blush:color-mix(in oklab,var(--bk-face) 45%,#e8707a);--bk-shade:color-mix(in oklab,var(--bk-blanket) 80%,#000);--bk-fold:color-mix(in oklab,var(--bk-blanket) 76%,#fff);--bk-foldline:color-mix(in oklab,var(--bk-blanket) 70%,#000);--bk-stitch:color-mix(in oklab,var(--bk-face) 45%,#fff)}
+.fz-b svg *{transition:fill .6s,stroke .6s}
+/* The card peeking in at the right fades out instead of cutting its words mid-line (critique, Dec 19). */
+.rail{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - max(var(--gut),(100% - 1280px) / 2)),#0000 calc(100% - 4px));mask-image:linear-gradient(90deg,#000 calc(100% - max(var(--gut),(100% - 1280px) / 2)),#0000 calc(100% - 4px))}
+
+/* Features, critique pass (Dec 19): each chapter wears one of the app's fruit schemes, with a stitched seam
+   between chapters like Blanky's blanket; Keep it is a light band for a change of pace. */
+.cat.chap{position:relative;background:radial-gradient(70% 50% at 10% 0%,color-mix(in srgb,var(--c) 20%,transparent),transparent 72%),radial-gradient(55% 45% at 100% 100%,color-mix(in srgb,var(--c2,var(--c)) 16%,transparent),transparent 70%),var(--bg2,#070a18)}
+.cat.chap::before{content:"";position:absolute;left:0;right:0;top:0;height:0;border-top:3px dashed color-mix(in srgb,var(--c) 55%,transparent)}
+.chap-head h2 span{color:color-mix(in oklab,var(--c) 78%,#fff)}
+.where{color:color-mix(in oklab,var(--c) 45%,#c9cde0)}
+.cat.chap.light{--fg:#1b201e;--soft:#4c5059;color:#1b201e}
+.cat.chap.light .chap-head h2 span{color:var(--c)}
+.cat.chap.light .where{color:#6b5f5a}
+.cat.chap.light .ccard p,.cat.chap.light .stage-hero figcaption p{color:#55585f}
+.cat.chap.light .cmedia{box-shadow:0 40px 90px -50px #5a2a2a88,0 0 0 1px #0000001a}
+.cat.chap.light .also li{border-top-color:#d8324c40}
+.cat.chap.light .also-k{color:#1b201e}
+.cat.chap.light :focus-visible{outline-color:#d8324c}
+/* Plain words instead of tiny spaced-out capitals. */
+.also-k{font:600 20px/1.3 Fredoka,sans-serif;letter-spacing:-.01em;text-transform:none;color:var(--fg)}
+/* 03 Turn it: one big card beside two stacked ones. */
+.trio{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;margin-top:28px;align-items:start}
+.trio .pair-cards{margin:0;gap:28px}
+.trio .pair-cards:not(.big) .ccard p{font-size:16px}
+@media (max-width:1023px){.trio{grid-template-columns:minmax(0,1fr)}}
+/* Square stills on a blur of themselves. */
+.cmedia.amb::before{content:"";position:absolute;inset:-15%;background:var(--bg) center/cover;filter:blur(40px) brightness(.55) saturate(1.35)}
+.cmedia .poster.fitd{background:transparent;filter:drop-shadow(0 18px 30px #0008)}
+.dstage .ds-amb{position:absolute;inset:-15%;background:center/cover;filter:blur(5cqw) brightness(.5) saturate(1.35);transition:background-image .6s}
+/* Hero: Download is the main button. */
+.h-dl{background:var(--amber);border-color:var(--amber);color:var(--ink);font:700 18px/1 Fredoka,sans-serif;box-shadow:0 14px 40px -12px #fdbf6899}
+.h-dl:hover{background:#ffd292;border-color:#ffd292;color:var(--ink)}
+.playall{background:transparent;color:var(--fg);box-shadow:0 0 0 1.5px #ffffff38;font-weight:600}
+.playall:hover{background:#ffffff10;box-shadow:0 0 0 1.5px var(--amber);color:var(--amber)}
+/* The ending: amber, like the home page's last band, with Blankys parading past. */
+.end{margin-top:0;padding:clamp(80px,9vw,128px) 0 0;background:var(--amber);color:var(--ink);overflow:hidden}
+.end h2{color:var(--ink)}
+.end p{color:#3a2508}
+.end .bu{color:var(--ink)}
+.end .go{background:var(--ink);color:var(--amber);box-shadow:0 18px 40px -16px #3a2508}
+.end .go:hover{background:#2a1c08;color:#ffd292}
+.end .sub{color:#3a2508}.end .sub a{color:var(--ink)}
+.end :focus-visible{outline-color:var(--ink)}
+.parade{margin-top:clamp(56px,6vw,88px);padding-bottom:clamp(40px,4vw,56px)}
+.p-row{display:flex;gap:18px;width:max-content;animation:parade 60s linear infinite}
+.p-row img{width:clamp(140px,14vw,210px);aspect-ratio:1;border-radius:22px;object-fit:cover;box-shadow:0 18px 36px -18px #3a2508aa;rotate:var(--r,0deg)}
+.p-row img:nth-child(3n){--r:-3deg}.p-row img:nth-child(3n+1){--r:2deg}
+@keyframes parade{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.p-row{animation:none}}
+.cat.chap .wrap>.rail-h{margin-top:clamp(48px,5vw,80px)}
+/* Chapter headings the same size as the page's own headline, and less room above each chapter, so a menu
+   jump shows the heading and the start of its pictures together (owner, Dec 19). */
+.chap-head h2,.cat.chap.band .chap-head h2{font-size:clamp(44px,5vw,76px);line-height:1}
+.cat.chap,.cat.chap.band{padding-top:clamp(56px,5.5vw,88px)}
+.chap-n{margin-bottom:18px}
+.lens-hero,.stage-hero{margin-top:clamp(36px,4vw,60px)}
+.rail-wrap{margin-top:clamp(44px,5vw,72px)}
+.pair-cards,.duo{margin-top:clamp(40px,4.5vw,64px)}
+.cat.chap .wrap>.rail-h{margin-top:clamp(40px,4.5vw,64px)}
+/* Same main button size as the home page (one style everywhere, Dec 19). */
+.go{font:700 18px/1 Fredoka,sans-serif;padding:0 28px;height:56px;border-radius:12px}
+.copy-r{opacity:.7}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">Blanky<b>UI</b></a><a class="back" href="index.html">&#8592; <span class="bk">Back to the </span>tour</a><a class="get" href="index.html#join">Download</a></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="h-copy">
+    <h1>Everything <span class="bu">BlankyUI</span> <span>can do.</span></h1>
+    <p>A free Windows app that makes AI pictures and videos on your own computer. Here&#8217;s everything inside.</p>
+    <div class="h-acts"><a class="h-dl" href="index.html#join">Download for Windows</a><button class="playall" id="playall"><span aria-hidden="true">&#9654;</span> Play all demos</button></div>
+  </div>
+  <figure class="h-stage" aria-label="Demos of BlankyUI's features, playing one after another">
+    <div class="dstage" id="hstage" aria-hidden="true"></div>
+    <figcaption><span id="hname">01 &#183; Make it</span><button class="h-open" id="hopen">Open this demo</button></figcaption>
+  </figure>
+</div></section>
+
+<nav class="chips" aria-label="Chapters"><div class="wrap">
+  <a href="#make">01 Make</a><a href="#change">02 Change</a><a href="#angle">03 Turn</a><a href="#video">04 Move</a><a href="#gallery">05 Keep</a><a href="#models">Models</a><a href="#extras">Extras</a>
+</div></nav>
+
+<section class="cat chap" id="make" style="--c:#f0b46f;--c2:#e8a054;--bg2:#130d07" data-scheme="Original Apricot">
+  <div class="wrap chap-head">
+    <span class="chap-n">01</span>
+    <h2>Make it. <span>Type it, get it.</span></h2>
+    <p class="chap-sub">Say what you want in plain words and press Generate. The extras are there when you want them, and tucked away when you don&#8217;t.<span class="where">In the app: Create.</span></p>
+  </div>
+  <figure class="wrap stage-hero" data-show="create"><div class="cmedia"><img class="poster" src="media/wall/watch.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div>
+    <figcaption><p><b>Type it, get it.</b> Describe anything. <b>Enhance</b> turns a short idea into a detailed prompt that suits the model you picked, so even &#8220;a cozy cabin&#8221; comes out rich.</p></figcaption>
+  </figure>
+  <div class="rail-wrap">
+    <div class="wrap rail-top"><h3 class="rail-h">Four more ways to make.</h3><div class="rail-nav"><button type="button" class="prev" aria-label="Previous">&#8249;</button><button type="button" class="next" aria-label="Next">&#8250;</button></div></div>
+    <ul class="rail">
+      <li class="ccard" data-show="styles"><div class="cmedia amb" style="--bg:url('media/blankys/big/b029.webp')"><img class="poster fitd" src="media/blankys/big/b029.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Styles.</b> Add looks, characters and ideas made by the community. Drop the file on the window and it&#8217;s ready, magic words and all.</p></li>
+      <li class="ccard" data-show="anysize"><div class="cmedia"><img class="poster" src="media/lens/photo.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Any size and shape.</b> Square to ultra-wide, your own shape, or the exact size of your screen for wallpapers.</p></li>
+      <li class="ccard" data-show="shootout"><div class="cmedia amb" style="--bg:url('media/blankys/big/b056.webp')"><img class="poster fitd" src="media/blankys/big/b056.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Shoot-out.</b> Run one prompt on several models side by side, then keep the one you like best.</p></li>
+      <li class="ccard" data-show="ten"><div class="cmedia amb" style="--bg:url('media/blankys/big/b006.webp')"><img class="poster fitd" src="media/blankys/big/b006.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Up to 10 at once.</b> Make up to ten pictures a go, as PNG, JPEG or WebP, and lock the seed to repeat a result.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cat chap" id="change" style="--c:#ff4d82;--c2:#E61C5D;--bg2:#15060d" data-scheme="Dragon Fruit">
+  <div class="wrap chap-head">
+    <span class="chap-n">02</span>
+    <h2>Change it. <span>Say what changes.</span></h2>
+    <p class="chap-sub">Use words, a brush or a wider frame, and only that part changes. Every edit is a step you can go back to.<span class="where">In the app: Edit, and the Mask and Frame tools.</span></p>
+  </div>
+  <figure class="wrap lens-hero">
+    <div class="lens" id="lensBox">
+        <img class="base" src="media/lens/photo.webp" width="1600" height="906" loading="lazy" alt="A harbor town at dusk: colorful houses up a hillside, fishing boats on calm water and a white lighthouse" />
+        <img class="top" id="lensTop" src="media/lens/clay.webp" width="1600" height="906" loading="lazy" alt="" />
+        <span class="ring" aria-hidden="true"></span>
+        <p class="said" id="lensSaid" aria-live="polite"></p>
+      </div>
+    <figcaption><p><b>Point at it. Change it.</b> One picture made in <span class="bu">BlankyUI</span>, and four requests typed about it. Move over the picture (or tap it) to look through the lens, or pick a request.</p>
+    <div class="lens-asks" id="lensAsks" role="group" aria-label="Requests">
+        <button data-src="media/lens/clay.webp" data-alt="The same harbor as a claymation set, every house and boat made of colorful clay" aria-pressed="true">Make it claymation</button>
+        <button data-src="media/lens/sketch.webp" data-alt="The same harbor as a detailed pencil sketch on cream paper" aria-pressed="false">A pencil sketch</button>
+        <button data-src="media/lens/neon.webp" data-alt="The same harbor as a neon cyberpunk town at night in the rain, the lighthouse beam a laser" aria-pressed="false">Neon, at night</button>
+        <button data-src="media/lens/snow.webp" data-alt="The same harbor on a snowy winter night, snow on every roof and warm windows" aria-pressed="false">A snowy night</button>
+      </div>
+    </figcaption>
+  </figure>
+  <div class="rail-wrap">
+    <div class="wrap rail-top"><h3 class="rail-h">Five ways to change a picture.</h3><div class="rail-nav"><button type="button" class="prev" aria-label="Previous">&#8249;</button><button type="button" class="next" aria-label="Next">&#8250;</button></div></div>
+    <ul class="rail">
+      <li class="ccard" data-show="edit"><div class="cmedia"><img class="poster" src="media/show-before-800.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Edit in plain words.</b> &#8220;Make it a hundred years later.&#8221; &#8220;Put the jacket from Picture 2 on him.&#8221; Use up to 16 reference pictures, step back and forth through your edits, and keep a person&#8217;s face the same.</p></li>
+      <li class="ccard" data-show="mask"><div class="cmedia"><img class="poster" src="media/show-1-800.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Mask.</b> Brush over the part to change, or protect the part to keep. Select the subject in one click, or fill a spot from its surroundings with no AI at all.</p></li>
+      <li class="ccard" data-show="extend"><div class="cmedia"><img class="poster" src="media/lens/photo.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Frame and Extend.</b> Crop, turn, flip and straighten, or Extend to let the AI paint past the edges of your picture.</p></li>
+      <li class="ccard" data-show="cutout"><div class="cmedia"><img class="poster fit" src="media/any/real.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Cut out and layers.</b> Lift the subject off its background, or split a picture into separate layers.</p></li>
+      <li class="ccard" data-show="upscale"><div class="cmedia"><img class="poster" src="media/wall/turtle.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Upscale.</b> Make pictures bigger and sharper, with fine detail added.</p></li>
+    </ul>
+  </div>
+  <!-- A real sketch from Compose and the picture BlankyUI made from it. It draws itself, wipes across, then rests half way for you to drag. -->
+  <figure class="wrap stage-hero sketchy">
+    <div class="sk" id="sk">
+      <svg viewBox="0 0 1360 765" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path pathLength="1" style="--d:0s" stroke="#f7bf3e" d="M0,630C11,632 45,638 68,641C91,644 113,647 136,648C159,649 181,649 204,648C227,647 249,643 272,640C295,637 317,633 340,629C363,625 385,621 408,618C431,615 453,612 476,611C499,610 521,610 544,611C567,612 589,615 612,618C635,621 657,625 680,629C703,633 725,638 748,641C771,644 793,647 816,648C839,649 861,649 884,648C907,647 929,643 952,640C975,637 997,633 1020,629C1043,625 1065,621 1088,618C1111,615 1133,612 1156,611C1179,610 1201,610 1224,611C1247,612 1269,615 1292,618C1315,621 1349,628 1360,630" />
+        <path pathLength="1" style="--d:.35s" stroke="#dc4a4a" d="M104,537C107,531 112,526 114,520C116,514 115,508 115,501C115,494 114,484 116,478C118,472 124,465 130,462C136,459 145,458 152,458C159,458 165,461 173,463C181,465 190,468 198,468C206,468 217,466 224,466C231,466 236,466 242,468C248,470 253,474 257,479C261,484 262,490 264,496C266,502 266,508 269,513C272,518 276,522 280,528C284,534 290,540 291,547C292,554 292,562 289,567C286,572 277,577 270,580C263,583 255,583 249,585C243,587 238,588 234,590C230,592 228,596 224,599C220,602 217,607 213,611C209,615 204,619 199,621C194,623 187,624 181,624C175,624 170,621 165,618C160,615 156,610 152,607C148,604 144,600 139,597C134,594 129,592 123,588C117,584 109,581 104,576C99,571 95,564 95,557C95,550 101,543 104,537" />
+        <ellipse pathLength="1" style="--d:.7s" stroke="#2fa36b" cx="537" cy="276" rx="140" ry="93" />
+        <circle pathLength="1" style="--d:1.15s" stroke="#2fa36b" cx="735" cy="253" r="46" />
+        <path pathLength="1" style="--d:1.4s" stroke="#8449c4" d="M899 530L1006 445L1113 530V629H899V530H1113" />
+        <text style="--d:.8s" fill="#c23a3a" x="194" y="436">coral</text><text style="--d:1.3s" fill="#1f7f50" x="590" y="160">sea turtle</text><text style="--d:1.9s" fill="#8449c4" x="1006" y="424">treasure chest</text>
+      </svg>
+      <img src="media/sketch-turtle.webp" width="1600" height="904" loading="lazy" decoding="async" alt="The finished picture: a smiling sea turtle swimming over a sandy sea floor, between pink coral and an open treasure chest full of gold, right where the sketch put them" />
+      <span class="sk-line" aria-hidden="true"><i><svg viewBox="0 0 44 28"><path d="M13 5L4 14L13 23M31 5L40 14L31 23" /></svg></i></span>
+      <input type="range" id="skr" min="0" max="100" step="1" value="50" aria-label="Slide between the sketch and the finished picture" />
+    </div>
+    <figcaption><p><b>Sketch a scene.</b> Draw a few rough shapes, say what each one is, and <span class="bu">BlankyUI</span> paints the picture with everything where you put it. Drag the line to see for yourself.</p></figcaption>
+  </figure>
+  <div class="wrap">
+    <p class="also-k">Also inside</p>
+    <ul class="also">
+      <li><h3>Pose wooden figures</h3><p>Bend little wooden figures into the pose you want and add your own pictures and notes. Compose turns the whole layout into one picture.</p></li>
+      <li><h3>Right-click any picture</h3><p>Edit it, mask it, extend it, try a new angle or turn it into a video, straight from the picture. Works on your own pictures too.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cat chap" id="angle" style="--c:#a5d62b;--c2:#84BD00;--bg2:#0b1306" data-scheme="Kiwi">
+  <div class="wrap chap-head">
+    <span class="chap-n">03</span>
+    <h2>Turn it. <span>Any angle, the same face.</span></h2>
+    <p class="chap-sub">Turn the camera around something you&#8217;ve made, and keep the same character in picture after picture.<span class="where">In the app: the Camera tool, and Characters.</span></p>
+  </div>
+  <div class="wrap">
+    <h3 class="rail-h">Every side, every time.</h3>
+    <div class="trio">
+      <ul class="pair-cards one big">
+      <li class="ccard" data-show="characters"><div class="cmedia amb" style="--bg:url('media/blankys/big/b011.webp')"><img class="poster fitd" src="media/blankys/big/b011.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Characters.</b> Save a person, pet or product once, then bring them back by typing @Name. Each one gets a character sheet with turnaround views, 30 expressions, outfits and items, ready to save or print.</p></li>
+      </ul>
+      <ul class="pair-cards one">
+      <li class="ccard" data-show="face"><div class="cmedia amb" style="--bg:url('media/blankys/big/b015.webp')"><img class="poster fitd" src="media/blankys/big/b015.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>The same face, every time.</b> Characters and the app&#8217;s Maintain face switch work together, so your hero looks like themselves whether they&#8217;re on the moon or on a wave.</p></li>
+      <li class="ccard"><div class="cmedia"><img class="poster" src="media/blanky-armchair.webp" alt="" loading="lazy" decoding="async" /></div><p><b>Camera: any angle.</b> Re-shoot your subject from any side with ready-made shots or by dragging a sphere. Turnaround makes eight views you can spin. <span class="k">Needs a 31 GB download the first time.</span></p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cat chap" id="video" style="--c:#a5a6e9;--c2:#5f61ce;--bg2:#0c0c22" data-scheme="Blueberry Sue">
+  <div class="wrap chap-head">
+    <span class="chap-n">04<span class="tag">Beta</span></span>
+    <h2>Move it. <span>From a picture to a finished video.</span></h2>
+    <p class="chap-sub">Start from a sentence or a picture, then cut it together with music, without leaving the app.<span class="where">In the app: Video, and the video editor.</span></p>
+  </div>
+  <figure class="wrap stage-hero" data-show="video"><div class="cmedia"><img class="poster" src="media/blanky-balloon.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div>
+    <figcaption><p><b>Make a video.</b> Write what happens, or give it a start, middle and end picture. Pick from 33 camera moves, add sound on models that make it, and Continue from the last frame to keep going.</p></figcaption>
+  </figure>
+  <div class="wrap duo">
+    <ul class="pair-cards one">
+      <li class="ccard" data-show="editor"><div class="cmedia"><img class="poster" src="media/wall/turtle.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>A video editor, built in.</b> Join your clips on a timeline. Trim, split, change the speed, cut or crossfade, add music and sounds, drag volume lines and fades, then save it as an MP4.</p></li>
+    </ul>
+    <div><p class="also-k">Also inside</p><ul class="also col"><li><h3>Swap person</h3><p>Turn someone in your own clip into another person or character, with the same moves and sound, up to 14 seconds.</p><span class="k">A big download, and it needs a strong graphics card.</span></li><li><h3>Change scene</h3><p>Keep the person from your own clip and put them somewhere else: a beach, a snowy street, anywhere you can describe. The light on them changes to match.</p><span class="k">Uses the same download as Swap person.</span></li><li><h3>Video upscale, up to 4&#215;</h3><p>Make your clips bigger and sharper.</p></li></ul></div>
+  </div>
+</section>
+
+<section class="cat chap light" id="gallery" style="--c:#d8324c;--c2:#2f8f62;--bg2:#fbefe8" data-scheme="Watermelon">
+  <div class="wrap chap-head">
+    <span class="chap-n">05</span>
+    <h2>Keep it. <span>Find anything again.</span></h2>
+    <p class="chap-sub">Every picture and video you make, sorted by day and easy to find.<span class="where">In the app: Gallery.</span></p>
+  </div>
+  <ul class="wrap pair-cards">
+      <li class="ccard" data-show="gallery"><div class="cmedia"><img class="poster" src="media/wall/fox.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>A gallery that keeps up.</b> Search the words every picture was made from, star the best ones, show just pictures or videos, and set aside the ones you don&#8217;t want.</p></li>
+      <li class="ccard" data-show="compare"><div class="cmedia"><img class="poster" src="media/lens/snow.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Compare and Peek.</b> Drag a line between before and after, or peek back at the original.</p></li>
+  </ul>
+  <div class="wrap">
+    <p class="also-k">Also inside</p>
+    <ul class="also four">
+      <li><h3>A space for each project</h3><p>Keep projects apart in their own spaces, and move pictures between them.</p></li>
+      <li><h3>Drop a picture back in to redo it</h3><p>Every picture remembers its words, model and size, so you pick up right where you left off, even with pictures from other ComfyUI apps.</p></li>
+      <li><h3>Your favorite bits, one click away</h3><p>The Inventory keeps your references, prompt snippets and style presets, plus one-click prompt starters to try.</p></li>
+      <li><h3>Deleted by mistake? Undo.</h3><p>Deleted pictures go to the Recycle Bin, and Undo brings them right back.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cat chap band" id="models" style="--c:#FFD166;--c2:#7a3b7a;--bg2:#120a16" data-scheme="Passion Fruit">
+  <div class="wrap chap-head">
+    <span class="chap-n">Under the hood</span>
+    <h2>Made for your computer. <span>Only download what runs well.</span></h2>
+    <p class="chap-sub">The newest open picture and video models, each labeled for your computer before you download it.</p>
+  </div>
+  <figure class="wrap stage-hero" data-show="models"><div class="cmedia"><img class="poster" src="media/real.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div>
+    <figcaption><p><b>Browse, check, download.</b> The Models window shows every model with sample pictures, what it does, its size and how it will run on your computer. One click adds it, and the download picks up again after a restart.</p></figcaption>
+  </figure>
+  <div class="wrap">
+    <ul class="also roomy">
+    <li><h3>Labeled for your computer</h3><p>Every model says how it will run on your computer before you download it.</p><span class="fit"><b class="ok">Runs well</b><b class="slow">Runs slowly</b><b class="no">Needs a stronger graphics card</b></span></li>
+    <li><h3>New models in one click</h3><p>Browse ComfyUI&#8217;s official catalog, with sample pictures, and add a model in a click. Downloads pick up again after a restart.</p></li>
+    <li><h3>Nothing downloads twice</h3><p>Already got models from another ComfyUI or AI app? Point <span class="bu">BlankyUI</span> at them and it uses them as they are.</p></li>
+    <li><h3>Your own ComfyUI workflows</h3><p>Import a ComfyUI workflow and use it like any other model. Missing add-ons install by themselves.</p></li>
+    <li><h3>Peek under the blanket</h3><p>Open any picture&#8217;s workflow in ComfyUI when you want to tinker. It&#8217;s all still there.</p></li>
+    <li><h3>Updates only when you click</h3><p>The engine never updates by itself, and it makes a restore point first.</p></li>
+  </ul>
+  </div>
+</section>
+
+<section class="cat chap band" id="extras" style="--c:#F6AE2D;--c2:#c0283f;--bg2:#160807" data-scheme="Blood Orange">
+  <div class="wrap chap-head">
+    <span class="chap-n">Comfy extras</span>
+    <h2>Little things. <span>They make it feel like home.</span></h2>
+    <p class="chap-sub">An AI assistant that can drive it, help when you need it, and colors and words that suit you.</p>
+  </div>
+  <div class="wrap">
+  <div class="mcp-box" data-show="mcp">
+    <div><span class="badge">MCP</span><h3>Works with your AI assistant</h3><p><span class="bu">BlankyUI</span> speaks MCP, the open way AI assistants plug into apps. Connect one and just ask it in chat to make, edit or fix pictures. They&#8217;re made right here, on your computer.</p><p>It&#8217;s off until you turn it on. An assistant can&#8217;t download, install or delete anything, and everything it does shows in the window.</p>
+      <p class="can"><b>What an assistant can do:</b></p><ul><li>Make pictures</li><li>Edit them</li><li>Upscale</li><li>Cut out</li><li>New angle</li><li>Describe a picture</li><li>Pick styles</li><li>Import a workflow</li><li>Browse your gallery</li></ul></div>
+    <figure class="screen light"><div class="dstage" aria-hidden="true"></div><button class="big" type="button" data-demo="mcp" aria-label="Watch this demo bigger">&#10530;</button></figure>
+  </div>
+  </div>
+  <ul class="wrap pair-cards spaced">
+      <li class="ccard" data-show="colors"><div class="cmedia amb" style="--bg:url('media/mascot.svg')"><img class="poster fitd" src="media/mascot.svg" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>8 fruity color schemes.</b> From Original Apricot to Blueberry Sue, Dragon Fruit and Watermelon, in light or dark. Blanky changes with them.</p></li>
+      <li class="ccard" data-show="languages"><div class="cmedia amb" style="--bg:url('media/mascot.svg')"><img class="poster fitd" src="media/mascot.svg" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>8 languages.</b> English, German, Spanish, French, Brazilian Portuguese, Japanese, Korean and Simplified Chinese.</p></li>
+  </ul>
+  <div class="wrap">
+    <p class="also-k">And so much more</p>
+    <ul class="also">
+      <li><h3>Ask Blanky</h3><p>Ask &#8220;how do I&#8230;?&#8221; in your own words, and he lights up the button to press. <a href="index.html#help">See him on the home page</a>.</p></li>
+      <li><h3>Ready on the first start</h3><p>It checks your computer, suggests a first model and gets everything set up.</p></li>
+      <li><h3>A tip the first time you open each tool</h3><p>Plus a short guided tour, help icons everywhere and a shortcut card.</p></li>
+      <li><h3>Bug reports that write themselves</h3><p>One button writes the report for you, ready to send.</p></li>
+      <li><h3>One switch hides the extras</h3><p>Simple mode hides every extra setting, for when you just want to type and go.</p></li>
+      <li><h3>Jelly buttons that wobble</h3><p>Point at a button and it wobbles. Plus 20 animated start screens to pick from.</p></li>
+      <li><h3>Hide, resize or reorder any panel</h3><p>Set the window up to fit how you work.</p></li>
+      <li><h3>Models on any drive</h3><p>Keep models and the engine on whichever drive has room, and move them later.</p></li>
+      <li><h3>Already have ComfyUI? Use it.</h3><p>Use the engine <span class="bu">BlankyUI</span> sets up, your own ComfyUI folder, or a ComfyUI that&#8217;s already running.</p></li>
+    </ul>
+  </div>
+  <div class="wrap">
+  <div class="know rv">
+    <h2>Good to know</h2>
+    <ul>
+      <li>For Windows 10 and 11, with a graphics card that has 8 GB of its own memory or more, and 16 GB of computer memory.</li>
+      <li>No <span class="bu">BlankyUI</span> account, and no paying per picture.</li>
+      <li>Some tools need a big download the first time, like Camera (31 GB) and Swap person.</li>
+      <li>A few models ask for a free sign-up with their makers, and each model&#8217;s license is shown before you download it.</li>
+      <li>Video is still in beta, so expect a few rough edges.</li>
+      <li>Most graphics cards with 8 GB should work, but only some kinds have been tested so far.</li>
+      <li>Windows may warn you the first time: choose More info, then Run anyway.</li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<section class="end"><div class="wrap">
+  <h2>Come and get comfy.</h2>
+  <p><span class="bu">BlankyUI</span> is free, and made for the fun of it.</p>
+  <a class="go" href="index.html#join">Download for Windows</a>
+  <span class="sub">Or <a href="index.html">take the tour</a> first.</span>
+</div>
+  <div class="parade" aria-hidden="true"><div class="p-row"><img src="media/blankys/big/b011.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b029.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b015.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b070.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b056.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b007.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b065.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b092.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b013.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b006.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b046.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b002.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b011.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b029.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b015.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b070.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b056.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b007.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b065.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b092.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b013.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b006.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b046.webp" alt="" loading="lazy" decoding="async" /><img src="media/blankys/big/b002.webp" alt="" loading="lazy" decoding="async" /></div></div>
+</section>
+</main>
+
+
+<dialog class="demo" id="demo" aria-labelledby="dtitle">
+  <button class="dclose" id="dclose" aria-label="Close the demo">&#215;</button>
+  <div class="dgrid">
+    <div class="dstage" id="dstage" aria-hidden="true"></div>
+    <div class="dinfo"><span class="dk" id="dkicker">Demo</span><h3 id="dtitle"></h3><p id="dtext"></p>
+      <span class="dcount" id="dcount"></span><div class="dnav"><button id="dprev" aria-label="Previous demo">&#8592;</button><button id="dnext">Next demo &#8594;</button></div></div>
+  </div>
+</dialog>
+<footer><div class="wrap"><span>Every AI picture on this page was made in <span class="bu">BlankyUI</span>.</span><a href="support/">Support Blanky</a><a href="index.html">Back to the home page</a><span class="copy-r">&#169; 2026 UKWolfie. All rights reserved.</span></div></footer>
+
+<script>
+// A chapter's row of cards: the arrows move one card; they fade at either end.
+(() => {
+  document.querySelectorAll(".rail-wrap").forEach((w) => {
+    const rail = w.querySelector(".rail"), prev = w.querySelector(".prev"), next = w.querySelector(".next");
+    const step = (d) => { const c = rail.querySelector(".ccard"); rail.scrollBy({ left: d * (c.offsetWidth + parseFloat(getComputedStyle(rail).columnGap || 24)), behavior: "smooth" }); };
+    const upd = () => { prev.disabled = rail.scrollLeft < 8; next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8; };
+    prev.onclick = () => step(-1); next.onclick = () => step(1);
+    rail.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  });
+})();
+
+// The chip for the group you're in is marked.
+(() => {
+  const chips = [...document.querySelectorAll(".chips a")], byId = new Map(chips.map((a) => [a.getAttribute("href").slice(1), a]));
+  const mark = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; chips.forEach((a) => a.removeAttribute("aria-current")); const a = byId.get(e.target.id); if (a) { a.setAttribute("aria-current", "true"); const row = a.parentElement; row.scrollTo({ left: a.offsetLeft - row.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth" }); } }), { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll(".cat").forEach((c) => mark.observe(c));
+})();
+
+// The style lens: it eases after the mouse (when nobody's pointing, it drifts by itself). Clicking, or a request
+// button, swaps what's in the lens; the new look floods the whole picture for a moment, then shrinks back.
+(() => {
+  const $ = (id) => document.getElementById(id), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const press = (row, on) => [...row.children].forEach((x) => x.setAttribute("aria-pressed", x === on));
+  const box = $("lensBox"); if (!box) return;
+  const top = $("lensTop"), btns = [...$("lensAsks").children];
+  let tx = 0.62, ty = 0.42, x = tx, y = ty, R = 0, Rt = 0, raf = 0, mouse = false, chosen = false, at = 0, seen = false;
+  const base = () => (innerWidth < 1024 ? 90 : Math.min(210, box.clientWidth * 0.16));
+  const say = (b) => ($("lensSaid").textContent = "\u201C" + b.textContent + "\u201D");
+  const show = (i, flood) => {
+    at = i; const b = btns[i]; press($("lensAsks"), b); say(b);
+    const im = new Image(); im.src = b.dataset.src;
+    im.decode().catch(() => {}).then(() => { top.src = b.dataset.src; top.alt = b.dataset.alt; if (flood && !still) { R = Math.hypot(box.clientWidth, box.clientHeight); kick(); } });
+  };
+  const step = (t) => {
+    if (!mouse && !still) { const k = t / 1000; tx = 0.5 + Math.sin(k * 0.45) * 0.3; ty = 0.5 + Math.sin(k * 0.9) * 0.22; }
+    x += (tx - x) * 0.12; y += (ty - y) * 0.12; Rt = base(); R += (Rt - R) * 0.08;
+    box.style.setProperty("--x", (x * 100).toFixed(2) + "%"); box.style.setProperty("--y", (y * 100).toFixed(2) + "%"); box.style.setProperty("--r", R.toFixed(1) + "px");
+    raf = seen ? requestAnimationFrame(step) : 0;
+  };
+  const kick = () => { if (!raf && seen && !still) raf = requestAnimationFrame(step); };
+  btns.forEach((b, i) => (b.onclick = () => { chosen = true; show(i, true); }));
+  say(btns[0]);
+  if (still) return;
+  R = base();
+  box.addEventListener("pointermove", (e) => { const r = box.getBoundingClientRect(); mouse = true; tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; });
+  box.addEventListener("pointerleave", () => (mouse = false));
+  box.addEventListener("click", () => { chosen = true; show((at + 1) % btns.length, true); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; kick(); }).observe(box);
+  setInterval(() => { if (!chosen && seen && !document.hidden) show((at + 1) % btns.length, true); }, 6000);
+})();
+
+// The sketch draws itself, turns into the picture, then rests half way; a drag or the arrow keys take over at any time.
+(() => {
+  const box = document.getElementById("sk"), r = document.getElementById("skr"); if (!box) return;
+  const set = (v) => { box.style.setProperty("--w", v); r.value = v; };
+  let mine = false;
+  r.oninput = () => { mine = true; box.classList.remove("wait"); box.style.setProperty("--w", r.value); };
+  r.onpointerdown = () => { mine = true; };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { set(50); return; }
+  const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const slide = (from, to, ms) => new Promise((ok) => { let t0 = 0; const f = (t) => {
+    if (mine) return ok(); t0 ||= t; const k = Math.min(1, (t - t0) / ms), e = k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2;
+    set(from + (to - from) * e); k < 1 ? requestAnimationFrame(f) : ok(); }; requestAnimationFrame(f); });
+  box.classList.add("wait"); set(0);
+  const io = new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting) return; io.disconnect();
+    box.classList.replace("wait", "draw"); await wait(2900);
+    if (!mine) await slide(0, 100, 1500); if (!mine) await wait(2200); if (!mine) await slide(100, 50, 1300);
+  }, { threshold: 0.5 });
+  io.observe(box);
+})();
+
+// Demos. Each card with one opens the player; only the open demo runs, and it stops when the player closes or
+// moves on. Every picture in them was made in BlankyUI.
+(() => {
+  const dlg = document.getElementById("demo"); if (!dlg) return;
+  const dstage = document.getElementById("dstage"), hstage = document.getElementById("hstage");
+  const title = document.getElementById("dtitle"), text = document.getElementById("dtext"), kick = document.getElementById("dkicker");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Sharp 1024 px Blankys (their originals from BlankyUI's output folder); b084 has no full-size original.
+  const bk = (id) => "media/blankys/" + (id === "084" ? "" : "big/") + "b" + id + ".webp";
+  const wait = (ms) => new Promise((r) => setTimeout(r, still ? Math.min(ms, 400) : ms));
+  // kit(stage) gives a set of demos that draw on that stage.
+  const kit = (stage) => {
+  const el = (tag, cls, html, parent = stage) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; parent.append(e); return e; };
+  // A blurred copy of a picture fills the stage behind it (square pictures in a wide card).
+  const amb = (...pics) => { const g = el("div", "ds-amb"); stage.prepend(g); const sync = (p) => { if (p.style.opacity !== "0") g.style.backgroundImage = `url("${p.src}")`; };
+    pics.forEach((p) => { new MutationObserver(() => sync(p)).observe(p, { attributes: true, attributeFilter: ["src", "style"] }); sync(p); }); stage.style.background = "#0b0b10"; return g; };
+  const img = (src, cls = "ds-img", parent = stage) => { const i = el("img", cls, null, parent); i.src = src; i.alt = ""; i.decoding = "async"; return i; };
+  const load = (src) => new Promise((r) => { const i = new Image(); i.onload = i.onerror = () => r(); i.src = src; });
+  // A prompt bar that types, then presses its button.
+  const bar = (btn = "Generate") => { const b = el("div", "ds-bar idle"); const t = el("span", "t", "", b); const k = el("span", "b", btn, b); return { b, t, k }; };
+  const type = async (B, str, ok) => { B.b.classList.remove("idle"); B.t.textContent = ""; for (const ch of str) { if (!ok()) return; B.t.textContent += ch; await wait(still ? 0 : 22 + Math.random() * 30); } if (still) B.t.textContent = str; };
+  const press = async (B) => { B.b.classList.add("idle"); B.k.classList.add("press"); await wait(180); B.k.classList.remove("press"); };
+  const fade = (e, v, ms = 600) => { e.style.transition = `opacity ${ms}ms ease`; e.style.opacity = v; };
+  const wipe = (e, ms = 1100) => { e.style.transition = `clip-path ${ms}ms cubic-bezier(.65,0,.25,1)`; e.style.clipPath = "inset(0 0 0 0)"; };
+  const unwipe = (e) => { e.style.transition = "none"; e.style.clipPath = "inset(0 100% 0 0)"; };
+
+  const CITY = "media/show-before-1600.webp";
+  const D = {
+    create: { k: "Make pictures", t: "Type it, get it", p: "Describe it in your own words and press Generate. These are the real prompts behind pictures made in BlankyUI.",
+      async run(ok) {
+        const list = [["media/wall/watch.webp", "A whole tiny city built inside an open antique pocket watch, tilt-shift macro photograph"], ["media/wall/fox.webp", "A tiny red fox cub curled up asleep inside an old porcelain teacup on a mossy forest floor"], ["media/wall/turtle.webp", "A lighthouse built on the shell of a gigantic ancient sea turtle swimming through a stormy ocean at night"]];
+        stage.style.background = "#0b0b10"; const pic = img(list[list.length - 1][0]); pic.style.filter = "brightness(.45)"; const B = bar();
+        for (let i = 0; ok(); i++) {
+          const [src, words] = list[i % list.length]; await load(src);
+          pic.style.transition = "filter .5s"; pic.style.filter = "brightness(.45)"; await type(B, words, ok); if (!ok()) return; await press(B);
+          pic.src = src; pic.style.transition = "none"; pic.style.filter = "blur(30px) saturate(.4) brightness(.6)"; pic.style.opacity = 1;
+          await wait(60); pic.style.transition = "filter 1.8s cubic-bezier(.3,0,.2,1)"; pic.style.filter = "none"; await wait(3600);
+        }
+      } },
+    edit: { k: "Change pictures", t: "Edit in plain words", p: "Say what should change and press Apply. The rest of the picture stays put: the river, the person and the dog.",
+      async run(ok) {
+        const reqs = [["Make it a hundred years after the end of the world. Nature has taken the city back.", "media/show-2-1600.webp"], ["Put a giant ringed planet rising behind the skyline.", "media/show-1-1600.webp"], ["Turn it into a hand-painted anime film scene on a summer evening.", "media/show-3-1600.webp"]];
+        img(CITY); const top = img(reqs[0][1]); unwipe(top); const work = el("i", "ds-work"); const B = bar("Apply edit"); el("span", "ds-tag", "Before");
+        for (let i = 0; ok(); i++) {
+          const [words, src] = reqs[i % reqs.length]; unwipe(top); await load(src); top.src = src;
+          await type(B, words, ok); if (!ok()) return; await press(B);
+          work.classList.add("on"); await wait(1300); work.classList.remove("on"); wipe(top, 1300); await wait(4000);
+        }
+      } },
+    mask: { k: "Change pictures", t: "Mask", p: "Brush over the part to change, say what goes there, and only that part changes.",
+      async run(ok) {
+        img(CITY); const after = img("media/show-1-1600.webp"); after.style.opacity = 0;
+        const cv = el("canvas", "ds-img"); const W = (cv.width = 960), H = (cv.height = 540), c = cv.getContext("2d");
+        const dot = el("i", ""); Object.assign(dot.style, { position: "absolute", zIndex: 3, width: "9cqw", height: "9cqw", marginLeft: "-4.5cqw", marginTop: "-4.5cqw", borderRadius: "50%", boxShadow: "0 0 0 .25cqw #fff, 0 0 0 .5cqw #0006", pointerEvents: "none", opacity: 0 });
+        const B = bar("Apply edit"); await load("media/show-1-1600.webp");
+        while (ok()) {
+          c.clearRect(0, 0, W, H); after.style.transition = "none"; after.style.opacity = 0; cv.style.transition = "none"; cv.style.opacity = 0.55; dot.style.opacity = 1;
+          // Brush back and forth across the sky.
+          const pts = []; for (let k = 0; k <= 60; k++) { const t = k / 60; pts.push([0.08 + 0.84 * ((Math.floor(t * 4) % 2) ? 1 - (t * 4 % 1) : t * 4 % 1), 0.1 + t * 0.32]); }
+          c.strokeStyle = "#ff4664"; c.lineWidth = W * 0.1; c.lineCap = c.lineJoin = "round";
+          for (let k = 1; k < pts.length && ok(); k++) { const [x0, y0] = pts[k - 1], [x1, y1] = pts[k]; c.beginPath(); c.moveTo(x0 * W, y0 * H); c.lineTo(x1 * W, y1 * H); c.stroke(); dot.style.left = x1 * 100 + "%"; dot.style.top = y1 * 100 + "%"; await wait(28); }
+          dot.style.opacity = 0;
+          await type(B, "Put a giant ringed planet in the sky.", ok); if (!ok()) return; await press(B);
+          const soft = document.createElement("canvas"); soft.width = W; soft.height = H; const sc = soft.getContext("2d"); sc.filter = "blur(18px)"; sc.drawImage(cv, 0, 0);
+          const m = `url(${soft.toDataURL()})`; after.style.webkitMaskImage = after.style.maskImage = m; after.style.webkitMaskSize = after.style.maskSize = "100% 100%";
+          fade(cv, 0, 500); fade(after, 1, 1200); await wait(3800);
+        }
+      } },
+    extend: { k: "Change pictures", t: "Frame and Extend", p: "Make a picture wider or taller, and the AI paints what lies past its edges.",
+      async run(ok) {
+        const blur = img("media/lens/photo.webp"); blur.style.filter = "blur(2.4cqw) brightness(.55) saturate(.6)"; const full = img("media/lens/photo.webp");
+        const frame = el("i", ""); Object.assign(frame.style, { position: "absolute", zIndex: 2, border: ".3cqw dashed #fdbf68", borderRadius: ".6cqw", boxShadow: "0 0 0 200cqw #0a0a0ee6", transition: "all 1.6s cubic-bezier(.65,0,.25,1)" });
+        const B = bar("Extend"); const tag = el("span", "ds-tag", "Your picture");
+        while (ok()) {
+          Object.assign(frame.style, { transition: "none", left: "33%", right: "33%", top: "18%", bottom: "28%", opacity: 1 }); full.style.transition = "none"; full.style.clipPath = "inset(18% 33% 28% 33%)"; tag.textContent = "Your picture";
+          await wait(1400); await type(B, "Make it wide, and show the whole harbor.", ok); if (!ok()) return; await press(B);
+          Object.assign(frame.style, { transition: "all 1.6s cubic-bezier(.65,0,.25,1)", left: "0%", right: "0%", top: "0%", bottom: "0%" });
+          full.style.transition = "clip-path 1.6s cubic-bezier(.65,0,.25,1) .5s"; full.style.clipPath = "inset(0 0 0 0)"; await wait(1700); frame.style.opacity = 0; tag.textContent = "Extended"; await wait(3200);
+        }
+      } },
+    cutout: { k: "Change pictures", t: "Cut out", p: "Lift the subject off its background in one click, ready to drop onto anything.",
+      async run(ok) {
+        const bg = el("div", "ds-img ds-paper"), chk = el("div", "ds-img ds-check"); chk.style.opacity = 0;
+        const art = img("media/any/real.webp", "ds-img"); art.style.objectFit = "contain"; art.style.padding = "12cqw 10cqw 16cqw";
+        const B = bar("Cut out"); const list = ["media/any/real.webp", "media/any/clay.webp", "media/any/movie.webp"];
+        for (let i = 0; ok(); i++) {
+          art.src = list[i % list.length]; fade(chk, 0, 1); fade(bg, 1, 1); B.b.classList.add("idle"); B.t.textContent = "Cut out the lettering"; await wait(1600); if (!ok()) return; await press(B);
+          fade(bg, 0, 900); fade(chk, 1, 900); await wait(3000);
+        }
+      } },
+    upscale: { k: "Change pictures", t: "Upscale", p: "Make a picture bigger and sharper, with fine detail added.",
+      async run(ok) {
+        const cv = el("canvas", "ds-img"); cv.width = 160; cv.height = 90; cv.style.imageRendering = "pixelated";
+        const src = "media/wall/turtle.webp"; await load(src); const im = new Image(); im.src = src; await im.decode().catch(() => {});
+        cv.getContext("2d").drawImage(im, 0, 0, 160, 90);
+        const sharp = img(src); const line = el("i", "ds-line"); line.style.opacity = 0; line.style.width = "100%"; line.style.height = ".25cqw"; line.style.top = "0"; line.style.bottom = "auto";
+        const tag = el("span", "ds-tag", "Small"); const B = bar("Upscale 2×");
+        while (ok()) {
+          sharp.style.transition = "none"; sharp.style.clipPath = "inset(0 0 100% 0)"; tag.textContent = "Small"; line.style.opacity = 0;
+          B.b.classList.add("idle"); B.t.textContent = "1184 × 896"; await wait(1800); if (!ok()) return; await press(B);
+          line.style.transition = "none"; line.style.top = "0%"; line.style.opacity = 1; await wait(30);
+          line.style.transition = "top 1.6s cubic-bezier(.5,0,.3,1)"; line.style.top = "100%"; sharp.style.transition = "clip-path 1.6s cubic-bezier(.5,0,.3,1)"; sharp.style.clipPath = "inset(0 0 0 0)";
+          await wait(1650); line.style.opacity = 0; tag.textContent = "Upscaled"; B.t.textContent = "2368 × 1792"; await wait(3000);
+        }
+      } },
+    styles: { k: "Make pictures", t: "Styles", p: "Add a style and the same idea comes out a whole new way. These Blankys were all made in BlankyUI.",
+      async run(ok) {
+        const list = [["002", "a 1930s cartoon"], ["029", "a knitted toy by the fire"], ["070", "folded origami"], ["064", "a woodblock print"], ["092", "a marble statue"], ["056", "a neon sign"], ["065", "crochet"], ["084", "a comic book hero"]];
+        stage.style.background = "#14141c"; const a = img(bk(list[0][0])), b = img(bk(list[1][0]));
+        [a, b].forEach((x) => { x.style.objectFit = "contain"; x.style.padding = "4cqw 0 12cqw"; }); b.style.opacity = 0; amb(a, b); const B = bar(); let front = a, back = b;
+        for (let i = 0; ok(); i++) {
+          const [id, words] = list[i % list.length]; await type(B, "Blanky as " + words, ok); if (!ok()) return; await press(B);
+          back.src = bk(id); await load(back.src); fade(back, 1, 700); fade(front, 0, 700); [front, back] = [back, front]; await wait(2200);
+        }
+      } },
+    camera: { k: "Any angle", t: "Camera: any angle", p: "Turn the camera around something you&#8217;ve made: drag the sphere or pick a ready-made shot.",
+      async run(ok) {
+        stage.style.background = "#14141c";
+        const ids = ["046", "092", "064"], views = [["-l", "Left side", -1], ["", "Front", 0], ["-r", "Right side", 1]];
+        const pic = img("media/blankys/big/b046.webp"); pic.style.objectFit = "contain"; pic.style.padding = "5cqw 30cqw 5cqw 4cqw";
+        const sph = el("div", ""); Object.assign(sph.style, { position: "absolute", right: "7cqw", top: "50%", width: "20cqw", height: "20cqw", marginTop: "-10cqw", borderRadius: "50%", background: "radial-gradient(circle at 35% 30%,#3a3f63,#151829)", boxShadow: "inset 0 0 0 .2cqw #ffffff33" });
+        sph.innerHTML = '<svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%"><ellipse cx="50" cy="50" rx="48" ry="16" fill="none" stroke="#ffffff30"/><ellipse cx="50" cy="50" rx="16" ry="48" fill="none" stroke="#ffffff30"/><ellipse cx="50" cy="50" rx="34" ry="48" fill="none" stroke="#ffffff22"/></svg>';
+        const dot = el("i", "", null, sph); Object.assign(dot.style, { position: "absolute", top: "50%", left: "50%", width: "3cqw", height: "3cqw", margin: "-1.5cqw", borderRadius: "50%", background: "#fdbf68", boxShadow: "0 0 1.5cqw #fdbf68", transition: "left .9s cubic-bezier(.65,0,.25,1)" });
+        const tag = el("span", "ds-tag", "Front");
+        for (let n = 0; ok(); n++) {
+          const id = ids[Math.floor(n / 4) % ids.length], [suf, name, dir] = views[[1, 0, 1, 2][n % 4]];
+          dot.style.left = 50 + dir * 34 + "%"; await wait(500); const src = `media/blankys/b${id}${suf}.webp`; await load(src);
+          pic.style.transition = "opacity .25s"; pic.style.opacity = 0; await wait(250); pic.src = src; pic.style.opacity = 1; tag.textContent = name; await wait(1500);
+        }
+      } },
+    characters: { k: "Characters", t: "Characters", p: "Save someone once, then bring them back anywhere by typing @ and their name.",
+      async run(ok) {
+        stage.style.background = "#14141c";
+        const card = el("div", ""); Object.assign(card.style, { position: "absolute", left: "4cqw", top: "4cqw", zIndex: 3, display: "flex", alignItems: "center", gap: "1.2cqw", padding: "1cqw 1.6cqw 1cqw 1cqw", borderRadius: "1.4cqw", background: "#12121ae6", boxShadow: "0 0 0 1px #ffffff24", font: "700 1.8cqw/1.2 Figtree,sans-serif", color: "#fff" });
+        card.innerHTML = '<img src="media/mascot.svg" alt="" style="width:4.4cqw;height:4.4cqw"><span>@Blanky<br><small style="font-weight:500;color:#aaa;font-size:1.3cqw">Saved character</small></span>';
+        const list = [["011", "@Blanky surfing a huge wave"], ["015", "@Blanky planting a flag on the moon"], ["013", "@Blanky as a brave little knight"], ["007", "@Blanky painting by the river in Paris"]];
+        const pic = img("media/blankys/big/b011.webp"); pic.style.objectFit = "contain"; pic.style.padding = "4cqw 0 12cqw"; pic.style.opacity = 0; amb(pic); const B = bar();
+        for (let i = 0; ok(); i++) {
+          const [id, words] = list[i % list.length]; await type(B, words, ok); if (!ok()) return; await press(B);
+          const src = bk(id); await load(src); fade(pic, 0, 250); await wait(250); pic.src = src; fade(pic, 1, 600); await wait(2600);
+        }
+      } },
+    video: { k: "Video", t: "Make a video", p: "Start from a picture and say what happens next. This clip was made in BlankyUI from the picture you see first.",
+      async run(ok) {
+        const v = el("video", "ds-img"); Object.assign(v, { src: "media/blanky-balloon.mp4", poster: "media/blanky-balloon.webp", muted: true, playsInline: true, loop: true }); v.style.objectPosition = "50% 35%";
+        const B = bar("Make video");
+        while (ok()) {
+          v.pause(); v.currentTime = 0; await type(B, "The balloon Blanky drifts slowly upward over the valley at sunrise. He blinks and smiles.", ok); if (!ok()) return; await press(B);
+          B.b.style.opacity = 0; v.play().catch(() => {}); await wait(9000); B.b.style.opacity = 1;
+        }
+      } },
+    editor: { k: "Video", t: "A video editor, built in", p: "Line up clips, trim them, fade to black, add music and shape its volume, then save an MP4.",
+      async run(ok) {
+        stage.style.background = "#101015";
+        const view = el("div", ""); Object.assign(view.style, { position: "absolute", left: "3cqw", right: "3cqw", top: "3cqw", height: "34cqw", borderRadius: "1.2cqw", overflow: "hidden", background: "#000" });
+        const frame = img("media/blanky-balloon.webp", "ds-img", view); frame.style.objectPosition = "50% 30%"; const black = el("i", "ds-img", null, view); black.style.background = "#000"; black.style.opacity = 0;
+        const tl = el("div", ""); Object.assign(tl.style, { position: "absolute", left: "3cqw", right: "3cqw", top: "39cqw", height: "15cqw", font: "600 1.3cqw/1 Figtree,sans-serif", color: "#cfcac0" });
+        const clips = [["media/blanky-balloon.webp", 36, "Balloon"], ["media/lens/photo.webp", 34, "Harbor"], ["media/wall/turtle.webp", 30, "Turtle"]];
+        tl.innerHTML = '<div style="position:absolute;left:0;right:0;top:0;height:6.4cqw;display:flex;gap:.4cqw">' + clips.map(([s, w, n]) => `<div style="position:relative;width:${w}%;border-radius:.8cqw;overflow:hidden;background:url(${s}) 0 50%/auto 100% repeat-x;box-shadow:inset 0 0 0 .2cqw #fdbf6888"><i style="position:absolute;left:0;top:0;bottom:0;width:16%;background:linear-gradient(to bottom right,#000c 50%,#0000 50.5%)"></i><i style="position:absolute;right:0;top:0;bottom:0;width:16%;background:linear-gradient(to bottom left,#000c 50%,#0000 50.5%)"></i><span style="position:absolute;left:.8cqw;top:.6cqw;padding:.2cqw .6cqw;border-radius:.5cqw;background:#000a;color:#fff">${n}</span></div>`).join("") + '</div>'
+          + '<div style="position:absolute;left:0;right:0;top:7.6cqw;height:6.4cqw;border-radius:.8cqw;background:#1c2a3a;box-shadow:inset 0 0 0 .2cqw #5aa9ff66;overflow:hidden"><svg viewBox="0 0 100 20" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,13 12,6 70,6 86,9 100,18" fill="none" stroke="#ffd166" stroke-width=".8" vector-effect="non-scaling-stroke"/></svg><span style="position:absolute;left:.8cqw;top:.6cqw;color:#cfe6ff">Music</span></div>';
+        const head = el("i", "", null, tl); Object.assign(head.style, { position: "absolute", top: "-.6cqw", bottom: "-.4cqw", width: ".25cqw", background: "#ff5a5a", boxShadow: "0 0 1cqw #ff5a5a" });
+        const t0 = performance.now(), LEN = 12000; let cur = 0;
+        while (ok()) {
+          const p = ((performance.now() - t0) % LEN) / LEN; head.style.left = p * 100 + "%";
+          let a = 0, i = 0; while (i < 2 && p * 100 > a + clips[i][1]) a += clips[i++][1];
+          if (i !== cur) { cur = i; frame.src = clips[i][0]; }
+          const q = (p * 100 - a) / clips[i][1]; black.style.opacity = Math.max(0, 1 - Math.min(q, 1 - q) / 0.16).toFixed(2);
+          await new Promise((r) => requestAnimationFrame(r));
+        }
+      } },
+    compare: { k: "Gallery", t: "Compare and Peek", p: "Drag a line between before and after, or peek back at the original.",
+      async run(ok) {
+        // The harbor photo and its snowy-night edit (the skyline already shows in 02 Change it).
+        img("media/lens/photo.webp"); const top = img("media/lens/snow.webp"); const line = el("i", "ds-line"); el("span", "ds-tag", "Before"); el("span", "ds-tag r", "After");
+        const t0 = performance.now();
+        while (ok()) { const x = 50 + 34 * Math.sin((performance.now() - t0) / 1300); top.style.clipPath = `inset(0 0 0 ${x}%)`; line.style.left = x + "%"; await new Promise((r) => requestAnimationFrame(r)); }
+      } },
+    languages: { k: "Make it yours", t: "8 languages", p: "BlankyUI speaks your language. These are the app&#8217;s own words for its main box and button.",
+      async run(ok) {
+        stage.style.background = "radial-gradient(circle at 50% 40%,#1d2448,#0b0f22)";
+        const L = [["English", "What do you want to see?", "Generate"], ["Deutsch", "Was möchtest du sehen?", "Generieren"], ["Español", "¿Qué quieres ver?", "Generar"], ["Français", "Que voulez-vous voir ?", "Générer"], ["Português (Brasil)", "O que você quer ver?", "Gerar"], ["日本語", "何が見たいですか？", "生成"], ["한국어", "무엇을 그릴까요?", "생성"], ["简体中文", "你想看到什么？", "生成"]];
+        const box = el("div", ""); Object.assign(box.style, { position: "absolute", left: "50%", top: "50%", width: "56cqw", transform: "translate(-50%,-50%)", padding: "3cqw", borderRadius: "2cqw", background: "#12121a", boxShadow: "0 2cqw 6cqw #0009,0 0 0 1px #ffffff1f", font: "500 2cqw/1.3 Figtree,sans-serif", color: "#f1ede5" }); if (innerWidth < 860) Object.assign(box.style, { width: "80cqw", fontSize: "3.4cqw" });
+        box.innerHTML = '<div class="lq" style="font-weight:700;font-size:2.6cqw;margin-bottom:1.6cqw;transition:opacity .3s"></div><div style="height:9cqw;border-radius:1.2cqw;background:#1b1b24;box-shadow:inset 0 0 0 1px #ffffff1a;margin-bottom:1.8cqw"></div><div class="lb" style="display:inline-block;padding:1.2cqw 3cqw;border-radius:1.2cqw;background:#e8a054;color:#1b1206;font-weight:800;transition:opacity .3s"></div>';
+        const tag = el("span", "ds-tag"); const q = box.querySelector(".lq"), b = box.querySelector(".lb");
+        for (let i = 0; ok(); i++) { const [n, a, g] = L[i % L.length]; q.style.opacity = b.style.opacity = 0; await wait(300); q.textContent = a; b.textContent = g; tag.textContent = n; q.style.opacity = b.style.opacity = 1; await wait(1700); }
+      } },
+    colors: { k: "Make it yours", t: "8 fruity color schemes", p: "Pick the colors you like and the whole app follows, Blanky included. These are its own eight schemes.",
+      async run(ok) {
+        const T = [["Original Apricot", "#e8a054", "#1b1206", "#f0b46f", "#8a6a4a"], ["Blueberry Sue", "#5f61ce", "#ffffff", "#a5a6e9", "#5f61ce"], ["Dragon Fruit", "#E61C5D", "#ffffff", "#F9F9FB", "#E61C5D"], ["Blood Orange", "#F26419", "#1d0a02", "#F6AE2D", "#c0283f"], ["Fig", "#B84A62", "#fff5ec", "#E8D8C4", "#B84A62"], ["Passion Fruit", "#F4A200", "#2a1500", "#FFD166", "#7a3b7a"], ["Kiwi", "#84BD00", "#132000", "#D9ED92", "#84BD00"], ["Watermelon", "#FC5168", "#1B201E", "#ff7386", "#74C69D"]];
+        const box = el("div", "fz");
+        box.innerHTML = '<i class="fz-glow"></i><div class="fz-b"><svg viewBox="20 16 204 204" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><path d="M45 145V28Q45 24 49 24H113C150 24 176 41 181 68C185 89 176 107 159 117L155 147Z" fill="var(--bk-face)" stroke="var(--bk-ink)" stroke-width="4.4"/><path d="M54 32H111C125 32 139 35 149 41" fill="none" stroke="var(--bk-hi)" stroke-width="3.1"/><ellipse cx="77" cy="103" rx="7.6" ry="3.9" fill="var(--bk-blush)"/><ellipse cx="149" cy="99" rx="7.6" ry="3.9" fill="var(--bk-blush)"/><ellipse cx="91" cy="77" rx="16.2" ry="18.6" fill="#fff8e7" stroke="var(--bk-ink)" stroke-width="4.1"/><ellipse cx="93" cy="79" rx="8.8" ry="11.4" fill="var(--bk-ink)"/><ellipse cx="90.7" cy="74.8" rx="3.1" ry="3.6" fill="#fff9ec"/><ellipse cx="134" cy="73.5" rx="16.2" ry="18.6" fill="#fff8e7" stroke="var(--bk-ink)" stroke-width="4.1"/><ellipse cx="136" cy="75.5" rx="8.8" ry="11.4" fill="var(--bk-ink)"/><ellipse cx="133.7" cy="71.3" rx="3.1" ry="3.6" fill="#fff9ec"/><path d="M101 100Q112 103.5 124 95Q121.5 111 111 111Q104.2 111 101 100Z" fill="var(--bk-ink)" stroke="var(--bk-ink)" stroke-width="2.5"/><path d="M106.5 107.6Q114 101.7 119.3 104.3Q113 112.3 106.5 107.6Z" fill="var(--bk-blush)"/><path d="M45 133Q45 130 49 130C90 132 127 119 155 110Q159 109 164 111C185 121 196 139 196 161C196 191 177 213 143 216Q138 217 129 217H50Q45 217 45 212Z" fill="var(--bk-blanket)" stroke="var(--bk-ink)" stroke-width="4.4"/><path d="M50 204C75 206 111 209 141 205C165 202 184 192 190 174C186 197 168 213 137 214H50Z" fill="var(--bk-shade)"/><path d="M46.5 134C85 136 128 123 158 112C169 113 178 122 184 133Q168 134 158 125C127 140 87 151 46.7 150Z" fill="var(--bk-fold)"/><path d="M48 149C88 151 125 140 158 125Q168 134 183 133" fill="none" stroke="var(--bk-foldline)" stroke-width="2.6"/><path d="M60 162V199Q60 202 64 202H129C160 202 179 190 181 165C182 156 180 149 175 143" fill="none" stroke="var(--bk-stitch)" stroke-width="3.1" stroke-dasharray="7 6"/><path d="M66 130C64 119 70 116 76 120C79 115 85 117 88 121Q90 130 85 133C79 135 70 134 66 130Z" fill="var(--bk-face)" stroke="var(--bk-ink)" stroke-width="3.5"/><path d="M144 115C143 108 147 103 151 105Q155 100 159 106Q167 104 168 111C166 117 159 120 154 119Q147 120 144 115Z" fill="var(--bk-face)" stroke="var(--bk-ink)" stroke-width="3.5"/></g></svg></div><b class="fz-name"></b><span class="fz-btn">Generate</span><div class="fz-dots">' + T.map((t) => `<i style="background:${t[1]}"></i>`).join("") + "</div>";
+        const name = box.querySelector(".fz-name"), b = box.querySelector(".fz-b"), dots = [...box.querySelectorAll(".fz-dots i")];
+        for (let i = 0; ok(); i++) {
+          const k = i % T.length, [n, a, ink, lf, lb] = T[k];
+          for (const [p, v] of [["--a", a], ["--i", ink], ["--lf", lf], ["--lb", lb]]) box.style.setProperty(p, v);
+          name.textContent = n; dots.forEach((d, j) => d.classList.toggle("on", j === k));
+          b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+          await wait(1900);
+        }
+      } },
+    models: { k: "Under the hood", t: "Browse new models", p: "The Models window: sample pictures, what each model does, its size, and how it will run on your computer, before you download anything.",
+      async run(ok) {
+        const M = [
+          ["media/vice.webp", "Ideogram 4.6 Dev", "2026-12-09", "Generate an image from a text prompt with Ideogram 4.6 open weights (int8). A magic-prompt pass rewrites your caption before sampling, and the model renders long, well-kerned typography.", ["Create", "Edit", "Best for Mask", "Int8", "20.1 GB"], "ok", 1],
+          ["media/clay.webp", "FLUX.2 [Klein] 4B", "2026-01-16", "A smaller foundation model with exceptional quality-to-size ratio. Ideal for local deployment, fine-tuning on limited hardware, and efficient generation and editing.", ["Create", "Edit", "12.5 GB"], "ok", 0],
+          ["media/anime.webp", "Ming Image 0.2 Design", "2026-11-26", "Generate text-heavy design compositions from text prompts using Ming Image 0.2 Design, a 6B model tuned for UI screens, infographics, and posters.", ["Create", "Edit", "Int8", "43.3 GB"], "slow", 1],
+          ["media/movie.webp", "SenseNova U1.6", "2026-11-23", "Turn a written scene into a finished image with SenseNova-U1.6, an 8B multimodal model that understands and generates in one backbone.", ["Create", "Edit", "Int8", "29.4 GB"], "ok", 1],
+          ["media/real.webp", "MiniMax-H3-Image", "2026-11-10", "Generate a photoreal or graphic image from a text prompt with MiniMax-H3-Image, an open-weights model whose single checkpoint handles both text-to-image and image editing.", ["Create", "Edit", "Best for Mask", "Image", "66.6 GB"], "slow", 1],
+          ["media/cyber.webp", "P-H3-Image", "2026-11-03", "Pruna AI's few-step image model built on MiniMax-H3: write a plain-language request and a local prompt upsampler expands it into a detailed scene.", ["Create", "Edit", "Int8", "40.4 GB"], "slow", 0],
+          ["media/sakura.webp", "FLUX 3 Image Klein", "2026-10-15", "Generate images from text prompts using FLUX 3 Image Klein. Ideal for concept art, marketing visuals, and rapid prototyping of scene ideas from written descriptions.", ["Create", "Edit", "21.5 GB"], "ok", 1],
+          ["media/blanky-balloon.webp", "FastPAN2", "2026-12-09", "A world model that simulates how a scene plays out: describe the scene and the action, and it renders the outcome as continuous video.", ["Picture to video", "58.0 GB"], "no", 0],
+          ["media/sketch.webp", "Qwen Image 2.1", "2026-09-20", "The latest open-weight Qwen-Image model. Generation and instruction-based editing share one model with native 2K output, professional typography, and alpha-channel support.", ["Create", "Edit", "Int8", "26.7 GB"], "ok", 1],
+          ["media/zombie.webp", "MOSS-Image", "2026-10-26", "Edit a photo with a short instruction using MOSS-Image and its edit LoRA: the sampler redraws the same frame and only the described change is applied.", ["Edit", "13.3 GB"], "ok", 0],
+          ["media/wall/moon.webp", "Krea-2", "2026-06-24", "Generate images from text prompts using Krea 2, a foundation model built for aesthetic quality and creative control. Ideal for concept art and stylized imagery.", ["Create", "19.1 GB"], "ok", 1],
+          ["media/wall/turtle.webp", "Z-Image-Turbo", "2025-11-27", "An Efficient Image Generation Foundation Model with Single-Stream Diffusion Transformer, supports English & Chinese.", ["Create", "20.8 GB"], "ok", 1],
+        ];
+        const FIT = { ok: ["ok", "Runs well"], slow: ["slow", "Runs slowly"], no: ["no", "Needs a stronger graphics card"] };
+        stage.style.background = "#0e0f14";
+        const win = el("div", "md-win" + (stage.clientWidth < 560 ? " narrow" : ""));
+        win.innerHTML = '<div class="md-head"><b>Models</b><span>Add other open image and video models. Each one runs on this PC through the same hidden engine, with the same controls.</span><i>&#215;</i></div><div class="md-view"><div class="md-grid"></div></div>';
+        const view = win.querySelector(".md-view"), grid = win.querySelector(".md-grid");
+        const btns = M.map(([src, name, date, words, tags, fit, added]) => {
+          const c = el("div", "md-card", null, grid);
+          img(src, "md-pic", c);
+          el("div", "md-t", `<b>${name}</b><span>${date}</span>`, c);
+          el("p", "md-p", words, c);
+          el("span", "md-more", "Show more", c);
+          el("span", "md-link", "&#8599; Model page", c);
+          el("div", "md-tags", tags.map((t) => `<i>${t}</i>`).join("") + `<i class="fit ${FIT[fit][0]}">${FIT[fit][1]}</i>`, c);
+          const b = el("span", "md-btn" + (added ? "" : " add"), added ? "&#10003; Added &#183; use it" : "+ Add &amp; download", c);
+          return b;
+        });
+        const target = btns[1], plain = target.innerHTML;
+        const scrollTo = (y, ms) => { grid.style.transition = `transform ${ms}ms cubic-bezier(.45,0,.3,1)`; grid.style.transform = `translateY(${-y}px)`; return wait(ms); };
+        while (ok()) {
+          target.className = "md-btn add"; target.innerHTML = plain; target.style.removeProperty("--p");
+          await scrollTo(0, 10); await wait(1300); if (!ok()) break;
+          target.classList.add("press"); await wait(220); target.classList.remove("press");
+          target.className = "md-btn dl"; const sizes = ["12.5", "9.1", "5.8", "2.6", "0.4"];
+          for (let i = 0; i < sizes.length && ok(); i++) { target.style.setProperty("--p", (i / (sizes.length - 1)) * 100 + "%"); target.innerHTML = `Downloading &#183; ${sizes[i]} GB left`; await wait(650); }
+          target.className = "md-btn"; target.innerHTML = "&#10003; Added &#183; use it"; await wait(1400); if (!ok()) break;
+          const max = Math.max(0, grid.scrollHeight - view.clientHeight);
+          await scrollTo(max, 7000); await wait(1500); if (!ok()) break;
+          await scrollTo(0, 5000); await wait(600);
+        }
+      } },
+    anysize: { k: "Make pictures", t: "Any size and shape", p: "Pick a shape before you make it: square, wide, tall for a phone, ultra-wide, or the exact size of your screen.",
+      async run(ok) {
+        const blur = img("media/lens/photo.webp"); blur.style.filter = "blur(2.6cqw) brightness(.45) saturate(.6)";
+        const box = el("div", ""); Object.assign(box.style, { position: "absolute", left: "50%", top: "53%", zIndex: 2, overflow: "hidden", borderRadius: "1cqw", boxShadow: "0 0 0 .3cqw #fdbf68, 0 2cqw 5cqw #000a", transform: "translate(-50%,-50%)", transition: "width 1s cubic-bezier(.65,0,.25,1), height 1s cubic-bezier(.65,0,.25,1)" });
+        img("media/lens/photo.webp", "ds-img", box); const tag = el("span", "ds-tag");
+        const S = [["Square", "1:1", 1], ["Wide", "16:9", 16 / 9], ["Phone wallpaper", "9:16", 9 / 16], ["Ultra-wide", "21:9", 21 / 9], ["Your screen", "2560 × 1440", 16 / 9]];
+        for (let i = 0; ok(); i++) { const [n, r, ar] = S[i % S.length]; const w = Math.min(84, 46 * ar); box.style.width = w + "cqw"; box.style.height = w / ar + "cqw"; tag.textContent = n + " · " + r; await wait(1900); }
+      } },
+    shootout: { k: "Make pictures", t: "Shoot-out", p: "One prompt, several models, side by side. Keep the one you like best. These three were made in BlankyUI.",
+      async run(ok) {
+        stage.style.background = "#101016";
+        const row = el("div", ""); Object.assign(row.style, { position: "absolute", left: "4cqw", right: "4cqw", top: "5cqw", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "2cqw" });
+        const ids = ["056", "053", "048"], names = ["Model 1", "Model 2", "Model 3"], secs = ["14 s", "22 s", "9 s"];
+        const tiles = ids.map((id, i) => { const t = el("div", "", null, row); Object.assign(t.style, { position: "relative", aspectRatio: "1", borderRadius: "1.4cqw", overflow: "hidden", background: "#1b1b24", boxShadow: "0 0 0 1px #ffffff1a", transition: "box-shadow .4s, transform .4s" });
+          const im = img(bk(id), "ds-img", t); im.style.opacity = 0;
+          const lb = el("span", "", names[i], t); Object.assign(lb.style, { position: "absolute", left: "1cqw", bottom: "1cqw", padding: ".5cqw 1cqw", borderRadius: ".8cqw", background: "#000b", color: "#fff", font: "700 1.5cqw/1 Figtree,sans-serif" });
+          const w = el("i", "ds-work", null, t); return { t, im, lb, w }; });
+        const B = bar();
+        while (ok()) {
+          tiles.forEach((x, i) => { x.im.style.transition = "none"; x.im.style.opacity = 0; x.t.style.boxShadow = "0 0 0 1px #ffffff1a"; x.t.style.transform = "none"; x.lb.textContent = names[i]; });
+          await type(B, "Blanky made of light", ok); if (!ok()) return; await press(B);
+          tiles.forEach((x) => x.w.classList.add("on"));
+          for (const k of [2, 0, 1]) { await wait(700); if (!ok()) return; const x = tiles[k]; x.w.classList.remove("on"); x.im.style.transition = "opacity .6s"; x.im.style.opacity = 1; x.lb.textContent = names[k] + " · " + secs[k]; }
+          await wait(900); const win = tiles[0]; win.t.style.boxShadow = "0 0 0 .35cqw #fdbf68, 0 0 3cqw #fdbf6866"; win.t.style.transform = "scale(1.04)"; win.lb.textContent = "★ Keep this one"; await wait(2800);
+        }
+      } },
+    ten: { k: "Make pictures", t: "Up to 10 at once", p: "Ask for ten and get ten, each a little different. Lock the seed when you want one back exactly.",
+      async run(ok) {
+        stage.style.background = "#101016";
+        const grid = el("div", ""); Object.assign(grid.style, { position: "absolute", left: "8cqw", right: "8cqw", top: "3cqw", display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: "1.2cqw" });
+        const ids = ["006", "007", "009", "011", "013", "015", "017", "021", "036", "080"];
+        const cells = ids.map((id) => { const c = el("div", "", null, grid); Object.assign(c.style, { aspectRatio: "1", borderRadius: "1cqw", overflow: "hidden", background: "#1d1d27" }); const im = img(bk(id), "ds-img", c); im.style.position = "static"; im.style.opacity = 0; im.style.transform = "scale(.85)"; return im; });
+        const B = bar("Generate 10");
+        while (ok()) {
+          cells.forEach((im) => { im.style.transition = "none"; im.style.opacity = 0; im.style.transform = "scale(.85)"; });
+          await type(B, "Blanky having the best day ever", ok); if (!ok()) return; await press(B);
+          for (const im of cells) { await wait(260); if (!ok()) return; im.style.transition = "opacity .4s, transform .5s cubic-bezier(.3,1.5,.5,1)"; im.style.opacity = 1; im.style.transform = "none"; }
+          await wait(3000);
+        }
+      } },
+    mcp: { k: "AI assistants", t: "Works with your AI assistant", p: "Turn it on, connect an assistant that speaks MCP, and ask in chat. The pictures are made in BlankyUI, on your computer. These two were made exactly this way.",
+      async run(ok) {
+        stage.style.background = "#efe6d4";
+        const chat = el("div", ""); Object.assign(chat.style, { position: "absolute", left: "50%", top: "4cqw", bottom: "4cqw", width: "58cqw", transform: "translateX(-50%)", display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: "1.4cqw", padding: "3cqw", borderRadius: "2cqw", background: "#fffaf0", boxShadow: "0 2cqw 6cqw #0003", font: "500 calc(var(--k) * 1.8cqw)/1.4 Figtree,sans-serif", color: "#1d1a16", overflow: "hidden" }); if (innerWidth < 860) Object.assign(chat.style, { width: "84cqw", padding: "2cqw" });
+        const say = (who, html) => { const m = el("div", "", html, chat); Object.assign(m.style, { maxWidth: "80%", padding: "1.2cqw 1.8cqw", borderRadius: "1.6cqw", alignSelf: who === "me" ? "flex-end" : "flex-start", background: who === "me" ? "#1d1a16" : "#f0e6d4", color: who === "me" ? "#fff" : "#1d1a16", animation: "dopen .35s ease" }); while (chat.children.length > 6) chat.firstChild.remove(); return m; };
+        const ex = [["Make a picture of a fox asleep in a teacup", "media/wall/fox.webp"], ["Now a 1950s travel poster for weekend trips to the moon", "media/wall/moon.webp"]];
+        for (let i = 0; ok(); i++) {
+          if (i % 2 === 0) chat.innerHTML = "";
+          const [q, src] = ex[i % 2]; say("me", q); await wait(900); if (!ok()) return;
+          const a = say("bot", "Working in <b>BlankyUI</b>&#8230;"); await wait(1500); if (!ok()) return;
+          a.innerHTML = `Done! Made in <b>BlankyUI</b>, on your computer.<img src="${src}" alt="" style="display:block;margin-top:1cqw;width:100%;max-height:18cqw;object-fit:cover;border-radius:1cqw">`; await wait(3200);
+        }
+      } },
+    gallery: { k: "Gallery", t: "A gallery that keeps up", p: "Everything you make, sorted by day. Search your prompts, star the best ones, and show only what you want to see.",
+      async run(ok) {
+        const narrow = innerWidth < 860;
+        const app = el("div", "g-app" + (narrow ? " narrow" : ""));
+        app.innerHTML = '<div class="g-top"><span class="g-back">&#8592; Back</span><b class="g-title">Gallery</b><span class="g-count"></span>'
+          + '<span class="g-pills m"><i class="on">All</i><i>Pictures</i><i>&#9654; Videos</i></span>'
+          + '<span class="g-pills r"><i class="on">All</i><i>&#9733; 1+</i><i>&#9733; 3+</i><i>&#9733; 5</i><i>Rejected</i></span>'
+          + '<span class="g-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="g-q"></span></span></div>'
+          + '<div class="g-grid"><div class="g-day">Today <span>248</span></div><div class="g-cols"></div></div>';
+        const cols = app.querySelector(".g-cols"), count = app.querySelector(".g-count"), search = app.querySelector(".g-search"), q = app.querySelector(".g-q");
+        const rate = [...app.querySelectorAll(".g-pills.r i")];
+        // [picture, the words it was made from, stars, is it a Blanky, is it a video]
+        const T = [
+          ["media/wall/watch.webp", "A whole tiny city built inside an open antique pocket watch, tilt-shift macro photograph", 5],
+          ["media/blankys/big/b070.webp", "Blanky as folded origami", 0, 1],
+          ["media/wall/fox.webp", "A tiny red fox cub curled up asleep inside an old porcelain teacup on a mossy forest floor", 0],
+          ["media/blankys/big/b092.webp", "Blanky as a marble statue", 3, 1],
+          ["media/blanky-desk.webp", "Blanky the plush mascot sitting on a desk at night, hugging a glowing computer, with a mountain lake painting on the screen", 0, 1],
+          ["media/blanky-balloon.webp", "The balloon Blanky drifts slowly upward over the valley at sunrise", 4, 1, 1],
+          ["media/wall/moon.webp", "A 1950s travel poster for weekend trips to the moon", 5],
+          ["media/blankys/big/b029.webp", "Blanky as a knitted toy by the fire", 0, 1],
+          ["media/lens/neon.webp", "The harbor as a neon cyberpunk town at night in the rain", 0],
+          ["media/blankys/b084.webp", "Blanky as a comic book hero", 5, 1],
+          ["media/wall/turtle.webp", "A lighthouse built on the shell of a gigantic ancient sea turtle swimming through a stormy ocean at night", 3],
+          ["media/blankys/big/b056.webp", "Blanky as a neon sign", 0, 1],
+          ["media/wall/rain.webp", "An anime girl with headphones under a red umbrella on a rainy neon street", 4],
+          ["media/blankys/big/b011.webp", "Blanky surfing a huge wave", 0, 1],
+          ["media/lens/sketch.webp", "The harbor as a pencil sketch", 5],
+          ["media/blankys/big/b065.webp", "Blanky as crochet", 0, 1],
+          ["media/lens/snow.webp", "The harbor on a snowy winter night", 0],
+          ["media/blankys/big/b013.webp", "Blanky as a brave little knight", 3, 1],
+          ["media/lens/clay.webp", "The harbor as a claymation set", 0],
+          ["media/blankys/big/b002.webp", "Blanky as a 1930s cartoon", 0, 1],
+        ];
+        const tiles = T.map(([src, words, stars, blanky, video]) => {
+          const t = el("div", "g-t in", null, cols); t.innerHTML = `<img src="${src}" alt="" decoding="async"><span class="g-cap">${words}</span><span class="g-rate"><b>&#9733;</b><b>&#9733;</b><b>&#9733;</b><b>&#9733;</b><b>&#9733;</b></span>` + (video ? '<span class="g-play">&#9654;</span>' : "");
+          const badge = el("span", "g-star", "", t);
+          const set = (n) => { badge.innerHTML = "&#9733; " + n; badge.style.display = n > 0 ? "" : "none"; };
+          return { t, stars, blanky, set, now: stars };
+        });
+        const ptr = el("i", "g-ptr");
+        const at = (t) => { const r = t.getBoundingClientRect(), s = stage.getBoundingClientRect(); ptr.style.left = ((r.left - s.left + r.width * 0.55) / s.width) * 100 + "%"; ptr.style.top = ((r.top - s.top + r.height * 0.5) / s.height) * 100 + "%"; };
+        const show = async (keep, n) => { cols.style.opacity = 0; await wait(260); tiles.forEach((x) => x.t.classList.toggle("hide", !keep(x))); count.textContent = n; cols.style.opacity = 1; };
+        const pill = (i) => rate.forEach((r, k) => r.classList.toggle("on", k === i));
+        const fox = tiles[2];
+        while (ok()) {
+          tiles.forEach((x) => { x.t.classList.add("in"); x.t.classList.remove("hide", "hov"); x.now = x.stars; x.set(x.stars); x.t.querySelectorAll(".g-rate b").forEach((b) => b.classList.remove("f")); });
+          q.textContent = "Search prompts and models"; search.classList.remove("on"); pill(0); count.textContent = "248 items"; ptr.style.opacity = 0;
+          await wait(300);
+          for (const x of tiles) { if (!ok()) return; x.t.classList.remove("in"); await wait(40); }
+          await wait(900); if (!ok()) return;
+          // Point at a picture: its words show; give it five stars.
+          ptr.style.transition = "none"; at(tiles[7].t); await wait(30); ptr.style.transition = ""; ptr.style.opacity = 1; at(fox.t); await wait(800);
+          fox.t.classList.add("hov"); await wait(1500);
+          for (const b of fox.t.querySelectorAll(".g-rate b")) { if (!ok()) return; b.classList.add("f"); await wait(120); }
+          await wait(500); fox.now = 5; fox.set(5); fox.t.classList.remove("hov"); ptr.style.opacity = 0; await wait(900); if (!ok()) return;
+          // Search the words every picture was made from.
+          search.classList.add("on"); q.textContent = "";
+          for (const ch of "Blanky") { if (!ok()) return; q.textContent += ch; await wait(110); }
+          await show((x) => x.blanky, "41 of 248"); await wait(2600); if (!ok()) return;
+          // Only the five-star ones.
+          q.textContent = "Search prompts and models"; search.classList.remove("on"); pill(3);
+          await show((x) => x.now === 5, "12 of 248"); await wait(2600); if (!ok()) return;
+          pill(0); await show(() => true, "248 items"); await wait(1600);
+        }
+      } },
+    face: { k: "Characters", t: "The same face, every time", p: "Characters and the Maintain face switch keep your hero looking like themselves, wherever they go. All three were made in BlankyUI.",
+      async run(ok) {
+        stage.style.background = "#14141c";
+        const row = el("div", ""); Object.assign(row.style, { position: "absolute", left: "5cqw", right: "5cqw", top: "50%", transform: "translateY(-50%)", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "2.4cqw" });
+        const L = [["015", "On the moon"], ["011", "On a wave"], ["007", "Painting in Paris"]];
+        const tiles = L.map(([id, words]) => {
+          const t = el("figure", "", null, row); Object.assign(t.style, { margin: 0, position: "relative", borderRadius: "1.6cqw", overflow: "hidden", aspectRatio: "1", boxShadow: "0 0 0 1px #ffffff1a", transition: "transform .5s cubic-bezier(.3,1.4,.5,1), box-shadow .4s, opacity .4s", opacity: ".55" });
+          const im = img(bk(id), "ds-img", t);
+          const c = el("figcaption", "", words, t); Object.assign(c.style, { position: "absolute", left: "1cqw", bottom: "1cqw", padding: ".5cqw 1cqw", borderRadius: ".8cqw", background: "#000b", color: "#fff", font: "700 calc(var(--k) * 1.4cqw)/1 Figtree,sans-serif" });
+          return t;
+        });
+        const tag = el("span", "ds-tag", "@Blanky");
+        for (let i = 0; ok(); i++) {
+          tiles.forEach((t, k) => { const on = k === i % 3; t.style.opacity = on ? 1 : 0.55; t.style.transform = on ? "scale(1.06)" : "none"; t.style.boxShadow = on ? "0 0 0 .3cqw #00978d, 0 2cqw 4cqw #0008" : "0 0 0 1px #ffffff1a"; });
+          await wait(1900);
+        }
+      } },
+  };
+  return D;
+  };
+  const META = kit(document.createElement("div"));
+  const order = ["create", "styles", "anysize", "shootout", "ten", "edit", "mask", "extend", "cutout", "upscale", "characters", "face", "video", "editor", "gallery", "compare", "models", "mcp", "colors", "languages"].filter((k) => META[k]), count = document.getElementById("dcount");
+  // With reduced motion, a stage on the page shows its first moments and then holds still; only the player keeps going.
+  const runOn = (where, key, ok, hold = true) => { where.innerHTML = ""; where.removeAttribute("style"); const d = kit(where)[key]; if (!d) return; const t0 = performance.now(); d.run(still && hold ? () => ok() && performance.now() - t0 < 2500 : ok).catch(() => {}); };
+
+  // One demo plays at a time: the one in the open player, or else the stage most in view. Anything off screen,
+  // or in a hidden tab, stops.
+  let token = 0, live = null, liveKey = "";
+  const stages = [];
+  const hush = () => document.querySelectorAll("main video").forEach((v) => v.pause());
+  const pick = () => {
+    if (dlg.open || document.hidden) { if (live) { live = null; token++; hush(); } return; }
+    let best = null, br = 0.3;
+    for (const s of stages) if (s.ratio > br) { best = s; br = s.ratio; }
+    // Two cards side by side play together; anywhere else, only the one most in view.
+    const team = best ? stages.filter((s) => s === best || (best.group && s.group === best.group && s.ratio > 0.3)) : [];
+    const key = team.map((s) => stages.indexOf(s)).join();
+    if (live && key === liveKey) return;
+    live = best; liveKey = key; const me = ++token; hush(); team.forEach((s) => s.go(me));
+  };
+  const seen = new IntersectionObserver((es) => { es.forEach((e) => { const s = stages.find((x) => x.root === e.target); if (s) s.ratio = e.isIntersecting ? e.intersectionRatio : 0; }); pick(); }, { threshold: [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1] });
+  const add = (s) => { s.ratio = 0; stages.push(s); seen.observe(s.root); };
+
+  // The hero plays a few demos in turn; "Open this demo" opens the one showing.
+  const HERO = ["create", "mask", "characters", "video", "gallery"];
+  const CHAPTER = { create: "01 · Make it", mask: "02 · Change it", characters: "03 · Turn it", video: "04 · Move it", gallery: "05 · Keep it" };
+  const hname = document.getElementById("hname");
+  let heroAt = 0;
+  add({ root: hstage, go: async (me) => {
+    while (me === token) {
+      const key = HERO[heroAt % HERO.length]; hname.textContent = CHAPTER[key] || META[key].t; hstage.dataset.key = key;
+      runOn(hstage, key, () => me === token);
+      await wait(still ? 4000 : 8500);
+      if (me !== token) return;
+      heroAt++;
+    }
+  } });
+
+  // Each group's stage: it moves through its features by itself (a line fills beside the one showing) until
+  // someone picks one; then it stays on that one.
+  const DUR = { video: 14000, create: 11000, edit: 10500, mask: 10000, blanky: 13000, gallery: 13000 };
+  document.querySelectorAll("[data-show]").forEach((root) => {
+    const picks = [...root.querySelectorAll(".pick")], scr = root.querySelector(".dstage"), big = root.querySelector(".big");
+    const keys = picks.length ? picks.map((p) => p.dataset.key) : [root.dataset.show];
+    let at = 0, pinned = still || keys.length < 2, run = 0;
+    picks.forEach((p, i) => p.style.setProperty("--dur", (DUR[keys[i]] || 9000) + "ms"));
+    const mark = () => {
+      picks.forEach((p, i) => { p.classList.toggle("on", i === at); p.classList.toggle("pinned", pinned); p.querySelector("button").setAttribute("aria-pressed", i === at); });
+      const on = picks[at]; if (on && !pinned) { on.classList.remove("on"); void on.offsetWidth; on.classList.add("on"); }
+      if (big) big.dataset.demo = keys[at];
+    };
+    const s = { root, group: root.closest(".pair-cards"), go: async (me) => {
+      while (me === token) {
+        const mine = ++run; mark();
+        runOn(scr, keys[at], () => me === token && mine === run);
+        if (pinned) return;
+        await wait(DUR[keys[at]] || 9000);
+        if (me !== token || mine !== run) return;
+        at = (at + 1) % keys.length;
+      }
+    } };
+    picks.forEach((p, i) => p.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      at = i; pinned = true;
+      if (live === s && !dlg.open) s.go(token); else { mark(); if (!dlg.open) { live = s; s.go(++token); } }
+    }));
+    mark(); add(s);
+  });
+
+  // The player: a bigger stage for one demo at a time, with Next and Play all.
+  let cur = null, auto = 0;
+  const play = (key, keepAuto) => {
+    const d = META[key]; if (!d) return; if (!keepAuto) { clearTimeout(auto); auto = 0; }
+    cur = key; kick.textContent = d.k; title.innerHTML = d.t; text.innerHTML = d.p;
+    count.textContent = (auto ? "Playing all \u00b7 " : "") + (order.indexOf(key) + 1) + " of " + order.length;
+    if (!dlg.open) dlg.showModal();
+    live = null; const me = ++token; hush();
+    runOn(dstage, key, () => me === token && dlg.open, false);
+  };
+  const step = (n) => play(order[(order.indexOf(cur) + n + order.length) % order.length]);
+  const playAll = (i = 0) => { auto = setTimeout(() => { if (dlg.open && auto) playAll(i + 1); }, 9000); play(order[i % order.length], true); };
+  document.getElementById("playall").onclick = () => playAll(0);
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-demo]"); if (!t || dlg.contains(t)) return;
+    if (e.target.closest("a")) return;
+    e.preventDefault(); play(t.dataset.demo);
+  });
+  document.getElementById("dclose").onclick = () => dlg.close();
+  document.getElementById("dnext").onclick = () => step(1);
+  document.getElementById("dprev").onclick = () => step(-1);
+  // The close event can arrive after the next demo has already opened; then it belongs to nothing.
+  dlg.addEventListener("close", () => { if (dlg.open) return; clearTimeout(auto); auto = 0; token++; live = null; dstage.innerHTML = ""; pick(); });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  addEventListener("keydown", (e) => { if (!dlg.open) return; if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+  document.getElementById("hopen").onclick = () => play(hstage.dataset.key || "create");
+  document.addEventListener("visibilitychange", pick);
+})();
+
+// One turn of the mouse wheel glides on to the next stop: each chapter's start and each big block in it (the owner,
+// Dec 19: the page is long and scrolling it all by wheel wore out a finger). A stop never jumps past unseen content:
+// a block taller than the screen is stepped through a screen at a time. Computer and mouse wheel only; touchpads,
+// keys, phones and reduced motion scroll as usual, and an open dialog or a sideways card row is left alone.
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const fits = matchMedia("(min-width: 1024px) and (min-height: 640px)"), PAD = 128;
+  let gliding = false, until = 0;
+  const stops = () => {
+    const out = [0];
+    document.querySelectorAll("section.cat.chap").forEach((sec) => {
+      out.push(sec.getBoundingClientRect().top + scrollY - PAD + 72);
+      [...sec.children].forEach((k, i) => { if (i > 0 && k.offsetHeight > 200 && !k.matches(".seam")) out.push(k.getBoundingClientRect().top + scrollY - PAD); });
+    });
+    const end = document.querySelector(".end"); if (end) out.push(end.getBoundingClientRect().top + scrollY - 64);
+    out.push(document.documentElement.scrollHeight - innerHeight);
+    const sorted = [...new Set(out.map((v) => Math.max(0, Math.round(v))))].sort((a, b) => a - b), kept = [];
+    sorted.forEach((v) => { if (!kept.length || v - kept[kept.length - 1] > innerHeight * 0.35) kept.push(v); }); // no tiny nudges
+    return kept;
+  };
+  addEventListener("wheel", (e) => {
+    if (!fits.matches || e.ctrlKey || e.shiftKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (document.querySelector("dialog[open]")) return;
+    const firm = e.deltaMode !== 0 || Math.abs(e.deltaY) >= 40;
+    if (!firm) return; // a touchpad's small, smooth steps keep scrolling as usual
+    e.preventDefault();
+    if (gliding && performance.now() < until) return;
+    const y = scrollY, h = innerHeight, dir = Math.sign(e.deltaY), list = stops();
+    let to = dir > 0 ? list.find((v) => v > y + 8) : [...list].reverse().find((v) => v < y - 8);
+    if (to === undefined) return;
+    if (Math.abs(to - y) > h * 0.9) to = y + dir * h * 0.8; // never skip what hasn't been seen yet
+    gliding = true; until = performance.now() + 900;
+    scrollTo({ top: to, behavior: "smooth" });
+    const done = () => { gliding = false; removeEventListener("scrollend", done); };
+    addEventListener("scrollend", done); setTimeout(done, 900);
+  }, { passive: false });
+})();
+</script>
+</body>
+</html>

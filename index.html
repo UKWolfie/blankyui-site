@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BlankyUI · No cloud, no fuss. Make anything.</title>
+<meta name="description" content="Make and edit pictures and videos with AI on your own Windows computer. Type what you want and press Generate. Free to download." />
+<!-- Shown when someone shares the link. The picture's address must be the full one, so it works once the site is at blankyui.com. -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="BlankyUI: No cloud, no fuss. Make anything." />
+<meta property="og:description" content="Make and edit pictures and videos with AI on your own Windows computer. Free to download." />
+<meta property="og:image" content="https://blankyui.com/media/share.jpg" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Blanky, torn open to show himself as a clay puppet, beside the words No cloud, no fuss. Make anything." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="media/mascot.svg" />
+<!-- The first Blanky in the tear is drawn by the script, so the browser is told about it up front. -->
+<link rel="preload" as="image" href="media/clay.webp" fetchpriority="high" />
+<link rel="preload" as="font" href="media/fonts/fredoka-latin.woff2" type="font/woff2" crossorigin />
+<link rel="preload" as="font" href="media/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<style>
+@font-face{font-family:Fredoka;src:url(media/fonts/fredoka-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Figtree;src:url(media/fonts/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap}
+/* Colors from Sanzo Wada's "A Dictionary of Color Combinations" (1933). Blanky's amber is Wada's Cream Yellow,
+   so every combination used here contains it:
+   No. 295  Cream Yellow #fdbf68 · Yellow #fff200 · Blue #006eb8 · Dull Violet Black #1e0e3f
+   No. 267  Cream Yellow · Yellow Orange #f99d1b · Benzol Green #00978d · Blue
+   No. 122  Carmine #cc1236 · Cream Yellow · Benzol Green
+   No. 215  Cream Yellow · Blue · Eupatorium Purple #bf5892
+   No. 193  Grenadine Pink #f48067 · Naples Yellow #fbe6a0 · Light Porcelain Green #00908a
+   The night is Wada's Deep Indigo #051230, lifted a little. */
+:root{--cream:#fdbf68;--yellow:#fff200;--blue:#006eb8;--violet:#1e0e3f;--orange:#f99d1b;--green:#00978d;--carmine:#cc1236;--purple:#bf5892;--grenadine:#f48067;--naples:#fbe6a0;--porcelain:#00908a;--indigo:#051230;
+  --bg:#0a0f24;--panel:#141a38;--line:#2b335e;--fg:#f6f1e7;--soft:#bcc1d8;--amber:var(--cream);--ink:#1f1206;--paper:#f1ebdd;--ph:#1a2147;--gut:clamp(20px,5.5vw,80px)}
+*{box-sizing:border-box}
+html{color-scheme:dark;scrollbar-color:#454d78 var(--bg);scroll-behavior:smooth}html,body{overflow-x:clip}
+::selection{background:var(--amber);color:var(--ink)}p{text-wrap:pretty}.bu{font-family:Fredoka,sans-serif;font-weight:700;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 Figtree,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc,var(--amber));outline-offset:3px}
+header{position:fixed;inset:0 0 auto;z-index:6;display:flex;align-items:center;gap:28px;height:64px;padding:0 max(var(--gut),calc((100% - 1280px)/2));font-size:15px;transition:background .3s,box-shadow .3s}
+header nav{display:flex;gap:28px;margin-left:auto}
+header a{min-height:44px;display:flex;align-items:center;text-decoration:none;color:var(--soft)}header a:hover{color:var(--fg)}
+header .logo{font:600 20px/1 Fredoka,sans-serif;color:var(--fg)}header .logo b{color:var(--amber);font-weight:600}
+header .get{padding:0 18px;border-radius:10px;background:var(--amber);color:var(--ink);font-weight:600}header .get:hover{color:var(--ink);background:#ffd292}
+header .logo,header .get{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+header:not(.moved) nav{background:#0a0f24b8;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:999px;padding:4px 10px;box-shadow:0 0 0 1px #ffffff14}
+@media (max-width:1023px){header:not(.moved) nav{background:#0b1640f2;padding:8px;border-radius:16px}}
+header.moved{background:#0a0f24d4;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 #ffffff14}header.on .logo,header.on .get{opacity:1;visibility:visible}
+
+/* The opening. Behind it, a soft glow of whichever Blanky is in the tear, so the whole screen changes with him. */
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:min(100svh,56vw) minmax(0,1fr);min-height:100svh;align-items:center;overflow:hidden;background:var(--bg)}
+.glow{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.glow i{position:absolute;left:-14%;top:-25%;width:80%;height:150%;background:50% 40%/cover;filter:blur(64px) saturate(1.8) brightness(1.25);opacity:0;transition:opacity 1.2s ease}
+.glow i.on{opacity:.75}
+.glow::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 95% at 24% 52%,#0a0f2400 0,#0a0f2480 50%,var(--bg) 88%)}
+.torn{position:relative;height:100svh;min-height:560px;perspective:1300px}
+.torn svg{position:absolute;left:0;top:50%;width:100%;height:100%;min-height:100%;transform:translateY(-50%) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));overflow:visible}
+/* About as tall as the words beside him. On very tall windows he moves up, so the tear still starts at the top edge. */
+@media (min-width:1024px){.torn svg{top:min(50%,.7*min(100svh,56vw));transform:translateY(-50%) scale(.82) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}}
+.copy{padding:96px max(var(--gut),calc(50vw - 640px)) 56px 8px}.copy>*{max-width:600px}
+.copy>*{animation:rise .9s cubic-bezier(.2,.75,.2,1) both}.copy>:nth-child(2){animation-delay:.06s}.copy>:nth-child(3){animation-delay:.12s}.copy>:nth-child(4){animation-delay:.18s}.copy>:nth-child(n+5){animation-delay:.24s}
+@keyframes rise{from{transform:translateY(22px)}}
+.wm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font:600 22px/1 Fredoka,sans-serif;letter-spacing:-.01em;margin:0 0 22px}
+.wm b{color:var(--amber);font-weight:600}.wm .slogan{font:500 15px/1.2 Figtree,sans-serif;letter-spacing:0;color:var(--soft);padding-left:14px;border-left:1px solid var(--line)}
+h1{font:600 clamp(40px,4.7vw,64px)/1 Fredoka,sans-serif;letter-spacing:-.015em;margin:0 0 20px;text-wrap:balance}
+.any{color:var(--style,var(--amber));transition:color .9s ease}
+.lede{margin:0 0 30px;color:var(--soft);max-width:46ch;font-size:18px}
+.box{border:1px solid #ffffff1f;border-radius:14px;background:#141a38d0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:16px}
+.typed{min-height:3.1em;margin:0 0 12px;font-size:17px}
+.typed::after{content:"";display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-.18em;background:var(--amber);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.thumbs{display:grid;grid-template-columns:repeat(9,minmax(0,56px));gap:8px;flex:1 1 100%}
+.thumbs button{aspect-ratio:1;padding:0;border-radius:9px;border:2px solid transparent;background:#000 center/cover;cursor:pointer;opacity:.6;transition:opacity .15s,border-color .15s,transform .2s}
+.thumbs button:hover{opacity:1;transform:translateY(-2px)}.thumbs button[aria-pressed=true]{opacity:1;border-color:var(--amber)}
+.gen{flex:1;position:relative;overflow:hidden;border:1px solid #6b5436;border-radius:10px;background:#2a241c;color:var(--amber);font:600 16px Figtree;padding:0 22px;height:46px;cursor:pointer}
+.gen:hover{background:#3a2f22}.gen i{position:absolute;inset:0;background:#75501f;transform:scaleX(0);transform-origin:0 50%}
+.gen span{position:relative} .gen.busy span{color:#fff}
+.play{flex:none;width:46px;height:46px;padding:0;border:0;border-radius:10px;background:none;color:var(--soft);cursor:pointer}.play:hover{color:var(--fg);background:var(--ph)}.play svg{display:block;width:22px;height:22px;margin:auto;fill:currentColor}.play .go,.play[data-on=false] .stop{display:none}.play[data-on=false] .go{display:block}
+.note{margin:10px 2px 0;font-size:14px;color:var(--soft);min-height:1.5em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 12px}
+.acts a{display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none}
+.dl{background:var(--amber);color:var(--ink)} .dl:hover{background:#ffd292}
+.phone .dl,.phone .get,.send{display:none!important}.phone .send{display:inline-flex!important;border:0;background:var(--amber);color:var(--ink);font:600 17px Figtree;cursor:pointer;align-items:center;justify-content:center;height:52px;padding:0 24px;border-radius:12px}
+.beta{border:1px solid #ffffff40} .beta:hover{background:#ffffff14}
+.fits{margin:0;font-size:14px;color:var(--soft)}.fits a{color:var(--fg);text-underline-offset:3px}.fits a:hover{color:var(--amber)}
+
+/* Below the opening. Each section is a sheet of colored paper, torn at the top where it meets the one above.
+   --sbg/--sfg are its paper and ink; --acc is its accent; the rest follow. */
+h2{font:600 clamp(32px,3.5vw,52px)/1.05 Fredoka,sans-serif;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h3{font:600 22px/1.25 Fredoka,sans-serif;letter-spacing:-.015em;margin:0 0 6px}
+.sec{position:relative;display:flex;flex-direction:column;padding:88px 0 56px;background:var(--sbg);color:var(--sfg);--sbg:var(--bg);--sfg:var(--fg);--ssoft:var(--soft);--acc:var(--amber);--acc-ink:var(--ink);--sph:var(--ph);--sline:var(--line);--spanel:var(--panel)}
+.t-blue{--sbg:var(--blue);--sfg:#fff;--ssoft:#eef5fc;--acc:var(--cream);--acc-ink:var(--indigo);--sph:#0b5f9e;--sline:#ffffff4d;--spanel:#0a63a6}
+.t-violet{--sbg:var(--violet);--sfg:#f7f0ff;--ssoft:#cfc5e4;--acc:var(--cream);--acc-ink:var(--indigo);--sph:#2c1a55;--sline:#4a3577;--spanel:#2a1850}
+.t-carmine{--sbg:var(--carmine);--sfg:#fff;--ssoft:#ffe7ea;--acc:var(--cream);--acc-ink:#3a0610;--sph:#a90d2d;--sline:#ffffff55;--spanel:#b30f2f}
+.t-naples{--sbg:var(--naples);--sfg:var(--violet);--ssoft:#4b3d5e;--acc:var(--porcelain);--acc-ink:#fff;--sph:#f3d886;--sline:#1e0e3f26;--spanel:#f6dc90;color-scheme:light}
+.t-green{--sbg:var(--green);--sfg:var(--indigo);--ssoft:var(--indigo);--acc:var(--indigo);--acc-ink:var(--cream);--sph:#00857c;--sline:#05123040;--spanel:#14a297;color-scheme:light}
+.t-cream{--sbg:var(--cream);--sfg:var(--indigo);--ssoft:#3c2a12;--acc:var(--indigo);--acc-ink:var(--cream);--sph:#f3b257;--sline:#05123033;--spanel:#f7c97f;color-scheme:light}
+.blend{position:absolute;left:0;right:0;top:0;height:clamp(80px,16vh,180px);z-index:0;pointer-events:none}
+.wrap{width:min(100% - 2*var(--gut),1280px);margin-inline:auto;flex:1;display:flex;flex-direction:column;min-height:0}
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:end;margin-bottom:32px}
+.head p,.split p,.two p{margin:0;color:var(--ssoft);max-width:46ch}
+.fill{flex:1;min-height:0}
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:16px;border-radius:14px;background:var(--sph);color:var(--ssoft);font-size:14px;line-height:1.4;overflow:hidden}
+.ph b{font-weight:600;color:var(--sfg)}
+button,.acts a,.get{transition:background .15s,color .15s,border-color .15s,translate .15s}
+.acts a:hover,.gen:hover,.get:hover{translate:0 -1px}.acts a:active,.gen:active,.get:active{translate:0 1px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}.w>span{display:inline-block}
+
+/* Drag to compare. The top picture is torn along --x: its pale paper edge shows, and it throws a shadow on the one below. */
+.cmp{position:relative;overflow:hidden;background:var(--panel);cursor:ew-resize;touch-action:pan-y;user-select:none;--x:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .was{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .fiber{position:absolute;inset:0;background:var(--paper);pointer-events:none;clip-path:inset(0 100% 0 0)}
+.cmp .shade{position:absolute;top:0;bottom:0;left:var(--x);width:38px;background:linear-gradient(90deg,#0009,#0000);pointer-events:none}
+.cmp[data-top=right] .shade{left:auto;right:calc(100% - var(--x));background:linear-gradient(270deg,#000a,#0000)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:0;pointer-events:none;z-index:2}
+.cmp .bar svg{position:absolute;left:0;top:56%;width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--paper);box-shadow:0 6px 22px #0008}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.cmp:has(input:focus-visible)::before{content:"";position:absolute;inset:6px;z-index:4;border:3px solid var(--amber);border-radius:10px;box-shadow:0 0 0 3px var(--bg),inset 0 0 0 3px var(--bg);pointer-events:none}
+.cmp .tag{position:absolute;top:50%;z-index:3;padding:4px 12px;border-radius:8px;background:#0a0f24d9;font-size:14px;font-weight:600;pointer-events:none;transition:opacity .2s}
+.cmp .tag.a{left:14px}.cmp .tag.b{right:14px}
+
+.change{background:#05070f}
+.change .cmp{position:absolute;inset:0}
+.change .cmp::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(#0a0f24 0,#0a0f24b0 16%,#0a0f2400 36%,#0a0f2400 66%,#0a0f24d0 100%)}
+.change .cmp img{object-position:50% 100%}
+.change .wrap{position:relative;z-index:3;justify-content:space-between;pointer-events:none}.change .head p{color:var(--fg)}
+.says{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;pointer-events:auto}
+.says button{display:flex;flex-direction:column;justify-content:space-between;gap:10px;text-align:left;font:500 15px/1.42 Figtree;color:#dfe2ee;background:#0f1430e6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:2px solid transparent;border-radius:14px;padding:14px 16px;cursor:pointer}
+.says button:hover{color:var(--fg);background:#1a2147f0}.says button[aria-pressed=true]{color:var(--fg);border-color:var(--amber)}
+.says .took{display:flex;align-items:center;gap:8px;font:600 13px/1.2 Figtree;color:var(--amber);letter-spacing:.01em}.says .took::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+
+/* ComfyUI against BlankyUI: the ComfyUI paper is torn off and rolled up, left to right. */
+#nodes .wrap{flex:none}#nodes .head{margin-bottom:24px}
+.stage{position:relative;flex:none;width:min(100% - 2*var(--gut),calc((100svh - 250px)*16/9),1600px);aspect-ratio:16/9;margin:0 auto;border-radius:18px;box-shadow:0 40px 90px #000a,0 0 0 1px #ffffff1a;background:#16181d}
+.shot{position:absolute;inset:0}
+.shot.missing img{display:none}
+.shot.missing::after{content:attr(data-missing);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 52% 0 6%;text-align:center;font:500 16px/1.45 Figtree;color:#c6cad8}
+.shot.missing{background:radial-gradient(90% 80% at 30% 50%,#1d2550,#0a0f24)}
+.shot.was.missing{background:#1b1c20 radial-gradient(#ffffff26 1px,#0000 1.6px) 0 0/22px 22px}
+.shot.was.missing::after{padding:0 6% 0 52%;color:#9aa0ad}
+.stage .tag{top:auto;bottom:16px}
+.roll{position:absolute;left:var(--x);top:0;bottom:0;width:clamp(40px,4.2vw,62px);margin-left:calc(clamp(40px,4.2vw,62px) * -.6);z-index:2;pointer-events:none;filter:drop-shadow(-10px 0 16px #000b)}
+.roll b{position:absolute;inset:12px 0 0;border-radius:0 0 50% 50%/0 0 12px 12px;background:linear-gradient(90deg,#9d927b,#f7f2e6 24%,#efe8d8 50%,#b9af99 80%,#6f6654)}
+.roll .end-on{position:absolute;top:0;left:0;width:100%;height:24px}
+.roll .grip{position:absolute;left:50%;top:56%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--ink);box-shadow:0 4px 18px #0009}
+
+/* It all happens on your computer: two lines that slide apart as you pass. */
+.yours .wrap{justify-content:center;gap:clamp(40px,9svh,96px)}
+.huge{font-size:clamp(52px,min(12.4vw,22svh),190px);line-height:.95;letter-spacing:-.015em;margin-top:4px;color:var(--acc)}
+.huge .ln{display:block;white-space:nowrap}.huge .ln+.ln{text-align:right}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.facts p{margin:0;font-size:18px;line-height:1.5;max-width:34ch;color:var(--ssoft)}.facts h3{font-size:26px;display:flex;align-items:center;gap:12px}
+.facts h3::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--chip)}
+.facts>div:nth-child(1){--chip:var(--cream)}.facts>div:nth-child(2){--chip:var(--yellow)}.facts>div:nth-child(3){--chip:var(--purple)}
+
+/* The picture wall: real pictures, each with the exact words typed. */
+.wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.pic{position:relative;display:block;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--sph);color:#fff;text-align:left;cursor:pointer;font:inherit}
+.pic .im{position:absolute;inset:0;overflow:hidden}
+.pic img{position:absolute;inset:-4% 0;width:100%;height:108%;object-fit:cover;display:block;transition:scale 1s cubic-bezier(.2,.7,.2,1)}
+.pic:hover img{scale:1.04}
+.pic .cap{position:absolute;inset:auto 0 0;padding:56px 20px 18px;background:linear-gradient(#0000,#000000d9 58%);font-size:15px;line-height:1.45;transform:translateY(101%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pic .cap::before{content:"Typed";display:block;margin-bottom:4px;font:700 11px/1 Figtree;letter-spacing:.12em;text-transform:uppercase;color:var(--cream)}
+.pic:hover .cap,.pic:focus-visible .cap,.pic[aria-pressed=true] .cap{transform:none}
+.pic.whale{grid-column:span 8;aspect-ratio:16/9}.pic.poster{grid-column:span 4}.pic.poster img{object-position:50% 20%}
+.pic.leopard{grid-column:span 7;aspect-ratio:16/9}.pic.cat{grid-column:span 5}
+.pic.perfume{grid-column:span 5}.pic.hiker{grid-column:span 7;aspect-ratio:16/9}
+.wall-note{margin:18px 0 0;font-size:15px;color:var(--ssoft)}
+
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px}.split h2{margin-bottom:20px}.split p{font-size:18px}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px}.two>div{display:flex;flex-direction:column}.two .ph{flex:1;margin-top:20px;border:2px dashed #ffffff6b;background:#00000024;color:var(--ssoft)}.two .ph.vid{padding:0;border:0;box-shadow:0 30px 60px #3a061040}.ph.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.ph.vid .soon{position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:8px;background:#0a0f24d9;color:var(--fg);font-size:14px}.ph.vid .soon b{color:var(--fg)}
+
+.steps{display:flex;flex-direction:column;gap:4px;margin-top:32px}
+.steps button{text-align:left;display:grid;grid-template-columns:40px 1fr;padding:18px 16px 18px 12px;border:0;border-radius:12px;background:none;color:var(--ssoft);font:16px/1.5 Figtree;cursor:pointer}
+.steps i{font:600 26px/1.1 Fredoka;font-style:normal;color:var(--ssoft)}.steps b{display:block;font:600 22px/1.25 Fredoka;color:var(--sfg);margin-bottom:4px}
+.steps button:hover{background:#1e0e3f0d}.steps button[aria-pressed=true]{background:var(--sph)}.steps [aria-pressed=true] i{color:var(--acc)}
+.split.even{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px}
+.shots.ph{padding:0;scroll-margin:80px 0 16px;background:var(--violet);box-shadow:0 30px 70px #1e0e3f40}.shots video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}.shots video.on{visibility:visible}.shots .play{position:absolute;top:28px;right:28px;background:#0a0f24b8;color:#fff}.shots .play:hover{background:#2b3038}
+
+/* Blanky looks up over the bottom of the screen and answers. */
+
+.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.cards button{grid-column:span 3;height:clamp(84px,14svh,128px);border-radius:14px;border:2px solid transparent;background:var(--spanel);color:var(--ssoft);font:600 clamp(44px,8svh,64px)/1 Fredoka;letter-spacing:-.015em;cursor:pointer}.cards small{font:500 18px Figtree;letter-spacing:0;margin-left:6px}
+.cards .other{grid-column:span 4;height:52px;font:600 17px Figtree;letter-spacing:0}
+.cards button:hover{color:var(--sfg);background:var(--sph)}.cards button[aria-pressed=true]{color:var(--sfg);border-color:var(--acc);background:linear-gradient(160deg,#fdbf6824,#0000 60%),var(--spanel)}
+.answer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:stretch;min-height:clamp(300px,44svh,440px)}.answer>div:first-child{align-self:center}.answer h3{font-size:30px;line-height:1.15;margin-bottom:10px}.answer p,.answer ol{margin:0;font-size:18px;color:var(--ssoft);max-width:44ch}.answer ol{padding-left:1.3em}.answer li{margin-bottom:6px}.answer li::marker{color:var(--amber)}.answer b{color:var(--sfg);font-weight:600}
+.pc{position:relative;margin:0;border-radius:14px;overflow:hidden;background:var(--sph)}.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pc figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 12px;border-radius:8px;background:#0a0f24d9;font-size:14px;color:var(--fg)}
+.tm{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#191919}.tm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 100%}
+.needs{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px 24px;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--sline);font-size:16px;color:var(--ssoft)}.needs dt,.needs dd{display:inline;margin:0}.needs dt{color:var(--sfg);font-weight:600}.needs dt::after{content:" "}
+
+.maker{margin-top:40px}.maker img{display:block;width:100%;aspect-ratio:3/2;max-height:340px;object-fit:cover;object-position:30% 60%;border-radius:16px;margin-bottom:18px}.maker h3{font-size:26px}.split .maker p{font-size:17px;color:var(--ssoft)}
+.faq details{border-bottom:1px solid var(--sline)}.faq summary{padding:18px 0;font:600 clamp(20px,2.6svh,26px)/1.3 Fredoka;cursor:pointer}.faq summary:hover{color:var(--amber)}.faq summary::marker{color:var(--amber)}.faq details p{font-size:17px;margin:0;padding:0 0 22px;max-width:60ch;color:var(--ssoft)}
+
+/* The end: a parade of Blankys, then the download. */
+#join{padding-top:96px;gap:48px}#join.free{min-height:0;padding-bottom:36px}
+.parade{display:flex;flex-direction:column;gap:14px;overflow:hidden;margin-inline:-80px;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
+.lane{display:flex;width:max-content;animation:lane 90s linear infinite;animation-play-state:paused}.lane.rev{animation-direction:reverse;animation-duration:110s}
+.run .lane{animation-play-state:running}
+.lane img{display:block;margin-right:14px;width:clamp(104px,10.5vw,148px);height:auto;aspect-ratio:1;border-radius:20px;box-shadow:0 10px 24px #3c2a1233}
+@keyframes lane{to{transform:translateX(-50%)}}
+.parade-note{margin:-30px 0 0;text-align:center;font:600 15px/1.4 Figtree;color:var(--ssoft)}
+.end{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:end}
+.end h2{font-size:clamp(44px,6.6vw,104px);line-height:.95;letter-spacing:-.015em}.end p{color:var(--ssoft);font-size:20px;max-width:40ch;margin:0}
+.t-cream .dl{background:var(--indigo);color:var(--cream)}.t-cream .dl:hover{background:#18295c}.t-cream .beta{border-color:#05123066}.t-cream .beta:hover{background:#0512301a}.t-cream .phone .send,.phone .t-cream .send{background:var(--indigo);color:var(--cream)}
+.end .fits{font-size:15px;margin:0;max-width:56ch;color:var(--ssoft)}
+.foot{display:flex;flex-wrap:wrap;gap:8px 28px;padding-top:28px;margin-top:40px;border-top:1px solid var(--sline);font-size:14px;color:var(--ssoft)}.foot span{margin-right:auto;align-self:center}.foot a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}.foot a:hover{color:var(--sfg)}
+.made{flex-basis:100%;margin:0;font-weight:600;color:var(--sfg)}
+
+@media (min-width:1024px) and (min-height:640px){.sec{height:100svh;padding:104px 0 40px;overflow:hidden}.sec.free{height:auto;min-height:100svh;overflow:visible;padding-bottom:88px}}
+@media (min-width:1024px) and (max-height:720px){.sec{padding:88px 0 28px}.head{margin-bottom:24px}.answer h3{font-size:26px;margin-bottom:6px}.answer li{margin-bottom:2px}.answer p,.answer ol{font-size:17px}.needs{margin-top:14px;padding-top:14px}.steps{margin-top:20px}.steps button{padding-block:14px}.talk{gap:14px}.says-he{min-height:0;padding-block:16px}.ai{padding-top:14px}}
+@media (min-width:1024px) and (max-height:780px){.copy{padding-top:68px;padding-bottom:20px}.typed{min-height:1.6em}}
+@media (max-width:1023px){.hero{grid-template-columns:minmax(0,1fr)}.torn{height:min(92vw,42svh);min-height:0;overflow:hidden;-webkit-mask:linear-gradient(#000 90%,#0000);mask:linear-gradient(#000 90%,#0000)}.glow i{left:-20%;top:-10%;width:140%;height:60%}.copy{padding:16px var(--gut) 48px;max-width:none;display:flex;flex-direction:column}.copy>*{width:100%}.copy .acts{order:1;margin-top:0}.copy .fits{order:2}.copy .box{order:3;margin-top:32px}.copy .note{order:4}.copy .lede{margin-bottom:22px}header nav{display:none}header .get{margin-left:auto}h1{font-size:clamp(38px,10vw,72px)}
+.head,.split,.split.even,.two{grid-template-columns:minmax(0,1fr);gap:20px}.split .ph.fill,.two .ph{min-height:clamp(230px,56vw,440px)}
+.change .wrap{display:contents}.change .head,.change .says{width:min(100% - 2*var(--gut),1280px);margin-inline:auto}.change .head{order:1;margin-bottom:20px}.change .cmp{order:2;position:relative;inset:auto;aspect-ratio:3/2;width:min(100% - 2*var(--gut),1280px);margin-inline:auto;border-radius:14px}.change .cmp::after{content:none}.change .cmp img{object-position:50%}.change .says{order:3;margin-top:12px}.change .tag{top:14px}.change .head p{color:var(--soft)}.change{background:var(--bg)}
+.stage{width:min(100% - 2*var(--gut),1280px);border-radius:12px}.shot.missing::after{font-size:13px}
+.huge .ln{white-space:normal}.huge .ln+.ln{text-align:left}
+.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.pic,.pic.whale,.pic.poster,.pic.leopard,.pic.cat,.pic.perfume,.pic.hiker{grid-column:auto;aspect-ratio:auto;display:flex;flex-direction:column;background:none;border-radius:14px}.pic .im{position:relative;aspect-ratio:16/9;border-radius:14px}.pic.poster .im{aspect-ratio:3/4}.pic.whale{grid-column:1/-1}.pic .cap{position:static;transform:none;background:none;padding:10px 2px 6px;color:var(--ssoft);font-size:14px}
+.faqs>div:first-child,.walk>div:first-child{display:contents!important}.faqs .maker{order:3;margin-top:24px}.walk .ph.fill{order:1;min-height:0;aspect-ratio:1;width:min(100%,620px);margin-inline:auto}.walk .steps{order:2;margin-top:0}.needs{grid-template-columns:minmax(0,1fr)}.answer .ph,.answer .pc{min-height:220px}.answer{min-height:0}.tm{align-self:center}.tm img{position:static;display:block;height:auto}
+.chat .ai{order:2}.says-he::after{left:56%;bottom:auto;top:calc(100% - 2px);width:30px;height:30px;clip-path:polygon(0 0,100% 0,60% 100%)}.ai{margin-top:0}
+.end{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.acts a,.acts .send{flex:1 1 100%;justify-content:center}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.thumbs button{aspect-ratio:auto;height:64px;background-position:50% 30%}.says,.facts,.answer{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:minmax(0,1fr)}.cards button{grid-column:span 6;height:92px;font-size:48px}.cards .other{grid-column:span 12}.stage .tag{display:none}.roll .grip{width:40px;height:40px;margin:-20px}.wm .slogan{border:0;padding:0;flex-basis:100%}.parade-note{margin-top:-24px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.typed::after{animation:none}.copy>*{animation:none}.lane{animation:none}.parade{overflow-x:auto}.glow i{transition:none}}
+
+/* Showcase on big screens: short buttons along the bottom keep the person and dog in view; the exact words sit under the heading. */
+.says .short{display:none;font:600 16px/1.25 Figtree;color:var(--fg)}
+.change .said{display:none}
+@media (min-width:1024px) and (min-height:640px){
+.change .said{display:block;margin-top:14px;padding:12px 16px;border-left:3px solid var(--amber);border-radius:0 12px 12px 0;background:#0a0f24b8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 16px/1.45 Figtree;color:var(--fg)}
+.says{width:min(100%,860px);margin-inline:auto}
+.says button{padding:11px 16px;gap:4px;justify-content:center}
+.says .short{display:block}.says .words{display:none}
+}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.vid .soon{right:14px;line-height:1.4}
+
+/* Review fixes: readable subheads on Blue and step numbers on Naples; the video section's side text. */
+.t-blue .facts h3{color:#fff8e7}
+.t-naples .steps [aria-pressed=true] i{color:#00706b}
+#video .more{display:flex;flex-direction:column;justify-content:center;gap:6px}
+#video .more h3{margin-top:18px}
+#video .more h3:first-child{margin-top:0}
+#join:hover .lane,#join:focus-within .lane{animation-play-state:paused!important}
+.rise .w>span{display:inline-block;transform:translateY(115%) rotate(3deg);transition:transform .6s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*30ms)}
+.rise.in .w>span{transform:none}
+
+/* The floating BlankyUI window over ComfyUI. */
+.float{position:relative;flex:none;width:min(100% - 2*var(--gut),calc((100svh - 345px)*16/9),1280px);margin:8px auto 0;perspective:1600px}
+.tilt{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#16181d;box-shadow:0 50px 100px #000c,0 0 0 1px #ffffff26,0 0 80px #ffb84d1f;transform-style:preserve-3d;will-change:transform;cursor:crosshair;touch-action:pan-y}
+.tilt img,.tilt canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tilt.live .over{visibility:hidden}
+.tilt .tag{position:absolute;top:auto;bottom:14px;z-index:3;padding:4px 12px;border-radius:8px;background:#0a0f24d9;color:var(--fg);font-size:14px;font-weight:600;pointer-events:none;transition:opacity .3s}
+.tilt .tag.a{left:14px}.tilt .tag.b{right:14px;opacity:0}
+.float.peeking .tag.b{opacity:1}
+.floor{position:absolute;left:8%;right:8%;bottom:-38px;height:40px;border-radius:50%;background:radial-gradient(closest-side,#000a,#0000);filter:blur(6px);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.float{animation:bob 6s ease-in-out infinite}.float .floor{animation:floor 6s ease-in-out infinite}}
+@keyframes bob{50%{translate:0 -10px}}
+@keyframes floor{50%{transform:scale(.92);opacity:.7}}
+.peek{display:block;margin:30px auto 0;padding:10px 18px;border-radius:999px;border:1.5px solid #ffffff40;background:#ffffff0d;color:var(--fg);font:600 15px/1.2 Figtree;cursor:pointer}
+.peek:hover{background:#ffffff1f}.peek[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
+@media (max-width:1023px){.float{width:min(100% - 2*var(--gut),1280px)}.tilt{border-radius:12px}}
+
+/* Drift: slow contour lines and little floating pieces behind each section; the pieces lean with the mouse. */
+.drift{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;color:var(--driftc,#ffffff2b)}
+.sec>.wrap,.sec>.float,.sec>.peek,.sec>.stage{position:relative;z-index:1}
+.t-naples,.t-green,.t-cream{--driftc:#05123030}
+.drift svg.topo{position:absolute;left:-10%;top:-10%;width:120%;height:120%}
+.drift .bit{position:absolute;left:var(--x);top:var(--y);translate:calc(var(--mx,0) * var(--d) * 1px) calc(var(--my,0) * var(--d) * 1px);transition:translate .9s cubic-bezier(.2,.8,.2,1)}
+.drift .bit>i{display:block;animation:bob-bit var(--t,9s) ease-in-out infinite alternate;animation-delay:var(--w,0s)}
+.bit .ring{width:var(--s);height:var(--s);border:1.5px solid currentColor;border-radius:50%}
+.bit .dot{width:var(--s);height:var(--s);border-radius:50%;background:var(--amber);opacity:.55;box-shadow:0 0 18px var(--amber)}
+.bit .plus{width:var(--s);height:var(--s);background:linear-gradient(currentColor,currentColor) 50%/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.5px 100% no-repeat}
+.bit .node{width:calc(var(--s) * 2.6);height:var(--s);border:1.5px solid currentColor;border-radius:8px;position:relative}
+.bit .node::after{content:"";position:absolute;left:100%;top:50%;width:calc(var(--s) * 1.4);height:calc(var(--s) * .9);border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:0 14px 0 0}
+@keyframes bob-bit{to{transform:translateY(-18px) rotate(8deg)}}
+@keyframes topo{to{transform:translate(-3%,2%) rotate(1.5deg)}}
+@media (prefers-reduced-motion:no-preference){.drift svg.topo{animation:topo 50s ease-in-out infinite alternate}}
+@media (prefers-reduced-motion:reduce){.drift .bit>i{animation:none}}
+@media (max-width:1023px){.drift .bit:nth-child(n+6){display:none}}
+/* The poster sets the first row's height so none of its lettering is cut off. */
+.pic.poster{aspect-ratio:800/1058}.pic.poster img{object-position:50% 50%}.pic.whale{aspect-ratio:auto}.pic.whale img{object-position:62% 50%}
+@media (max-width:1023px){.pic.poster{aspect-ratio:auto}.pic.poster .im{aspect-ratio:800/1058}}
+
+/* Will it run: big, short answers; each picture fades in. */
+.answer h3{font-size:clamp(28px,2.9vw,42px);line-height:1.08;letter-spacing:-.02em;margin-bottom:12px;text-wrap:balance}
+.answer p{font-size:clamp(18px,1.5vw,22px)}
+.answer p.note{margin-top:14px;font-size:15px;opacity:.8}
+.answer>div:first-child,.answer .pc img{animation:runs-in .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes runs-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.answer>div:first-child,.answer .pc img{animation:none}}
+
+/* Jelly buttons: the bending shape behind the label carries the fill and edge. */
+.jellied{position:relative;isolation:isolate;background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.jread,.jread *{transition:none!important}
+.jellied svg.jelly{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none}
+.jellied svg.jelly path{fill:var(--jf);stroke:var(--js);transition:filter .15s}
+
+
+/* "anything" as lettering in the current style. */
+.any.art{position:relative;display:inline-block;color:transparent!important;transition:none}
+.any.art::after{content:"";position:absolute;left:0;right:0;top:-.1em;bottom:-.24em;background:var(--anyimg) 50% 55%/contain no-repeat;pointer-events:none}
+.any.swap::after{animation:any-in .5s cubic-bezier(.2,.9,.3,1.3)}
+.any[data-style=sketch]::after{filter:brightness(1.9) contrast(1.1)}
+
+@keyframes any-in{from{opacity:0;transform:scale(.86) translateY(.06em)}}
+@media (prefers-reduced-motion:reduce){.any.swap::after{animation:none}}
+
+
+
+/* The crowd that watches you: each parade Blanky has looking-left and looking-right pictures on top. */
+.lane .face{position:relative;display:block;flex:none;margin-right:14px;width:clamp(104px,10.5vw,148px);aspect-ratio:1;border-radius:20px;overflow:hidden;box-shadow:0 10px 24px #3c2a1233}
+.lane .face img{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;box-shadow:none}
+.lane .face .l,.lane .face .r{opacity:0;transition:opacity .22s ease}
+.lane .face.look-l .l,.lane .face.look-r .r{opacity:1}
+
+
+/* The gallery is a bento box on a computer. Each picture keeps its own spot; the one you point at grows from where
+   it sits (its outer corner stays put) and the others shrink back to make room. */
+@media (min-width:1024px) and (min-height:640px){
+#wall .head{margin-bottom:20px}
+#wall .wall.bento{display:grid;gap:12px;height:calc(100svh - 250px);transition:grid-template-columns .6s cubic-bezier(.45,0,.2,1),grid-template-rows .6s cubic-bezier(.45,0,.2,1)}
+#wall .bento .pic{aspect-ratio:auto!important;margin:0;min-width:0;min-height:0;transition:box-shadow .3s}
+#wall .bento .pic.poster{grid-column:1;grid-row:1/3}
+#wall .bento .pic.whale{grid-column:2;grid-row:1}
+#wall .bento .pic.leopard{grid-column:3;grid-row:1}
+#wall .bento .pic.cat{grid-column:2;grid-row:2}
+#wall .bento .pic.anime2{grid-column:3;grid-row:2}
+#wall .bento .pic img{inset:0;height:100%;object-position:var(--f,50% 50%);transition:object-position .6s cubic-bezier(.45,0,.2,1),scale 1s cubic-bezier(.2,.7,.2,1)}
+#wall .bento .pic.big img{object-position:50% 50%;scale:1!important}
+#wall .bento .poster{--f:50% 30%}#wall .bento .whale{--f:50% 42%}#wall .bento .leopard{--f:42% 48%}#wall .bento .cat{--f:40% 55%}#wall .bento .anime2{--f:52% 60%}
+#wall .bento .pic.big{z-index:1;box-shadow:0 18px 50px #0007}
+#wall .bento .pic:not(.big) .cap{transform:translateY(101%)}
+}
+@media (min-width:1024px) and (min-height:640px){#runs .answer{min-height:clamp(240px,34svh,380px)}#runs .head{margin-bottom:18px}#runs .cards{margin-bottom:14px}}
+
+/* The section menu: every part of the page, one click away. The part you're in is marked. */
+header nav{gap:clamp(12px,1.5vw,22px);font-size:14px}
+header nav a{position:relative;white-space:nowrap;opacity:.78;transition:opacity .2s}
+header nav a:hover,header nav a[aria-current=true]{opacity:1}
+header nav{position:relative;gap:4px!important}
+header nav a{padding:7px 10px;border-radius:999px;z-index:1}
+header nav .pill{position:absolute;left:0;top:50%;height:32px;margin-top:-16px;width:var(--pw,0);transform:translateX(var(--px,0));border-radius:999px;background:#ffb84d2e;box-shadow:inset 0 0 0 1px #ffb84d66;opacity:0;transition:transform .55s cubic-bezier(.34,1.45,.5,1),width .55s cubic-bezier(.34,1.45,.5,1),opacity .3s;pointer-events:none}
+header nav.has .pill{opacity:1}
+header nav .pill.wob{animation:wob .55s cubic-bezier(.3,.7,.3,1)}
+@keyframes wob{0%{scale:1 1}30%{scale:1.12 .78}60%{scale:.96 1.08}100%{scale:1 1}}
+header nav a[aria-current=true]{color:var(--cream)}
+header .menu{display:none}
+@media (max-width:1180px){header nav{font-size:13px}header nav a{padding:7px 7px}}
+@media (max-width:1023px){
+header .menu{display:block;margin-left:auto;min-height:44px;padding:8px 16px;border:1px solid #ffffff38;border-radius:999px;background:#0512308c;color:inherit;font:600 14px/1 Figtree;cursor:pointer}
+header nav#secnav{position:absolute;top:60px;right:var(--gut);display:none;flex-direction:column;gap:2px;margin:0;padding:8px;min-width:200px;border-radius:16px;background:#0b1640f2;box-shadow:0 18px 50px #0008;font-size:16px}
+header.open nav#secnav{display:flex}
+header nav#secnav a{padding:10px 12px;border-radius:10px;opacity:1}
+header nav#secnav a[aria-current=true]{background:#ffffff14}
+header nav#secnav .pill{display:none}
+}
+
+/* Ask Blanky demo: the real app, a question typed into his box, his answer, then the camera pulls back and an
+   arrow points at the button he named. Everything inside the camera is laid out in the app's own pixels
+   (1920 wide), using container units, so it scales as one picture. */
+.askdemo{position:relative;width:min(100%,calc((100svh - 300px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;border-radius:18px;overflow:hidden;background:#0b0b0e;box-shadow:0 30px 80px -30px #000c,0 0 0 1px #ffffff1f;container-type:inline-size}
+.askdemo .cam{position:absolute;inset:0;transform-origin:0 0;transition:transform 1.25s cubic-bezier(.65,0,.25,1);will-change:transform}
+.askdemo .cam>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.askarrow{position:absolute;width:calc(34 / 1920 * 100%);height:calc(44 / 1080 * 100%);opacity:0;pointer-events:none}
+.askarrow svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 .42cqw #ffb84db3)}
+.askarrow.up svg{transform:rotate(180deg)}
+.askarrow path{fill:none;stroke:#ffb84d;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.askarrow.on{opacity:1;animation:askbounce 1s infinite}
+@keyframes askbounce{0%,100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}
+.askring{position:absolute;border-radius:calc(10 / 19.2 * 1cqw);box-shadow:0 0 0 .13cqw #ffb84d,0 0 1.15cqw .31cqw #ffb84d8c;opacity:0;pointer-events:none}
+.askring.on{opacity:1;animation:askspotin .22s ease-out both,askbreathe 1.4s ease-in-out .22s infinite}
+@keyframes askspotin{0%{transform:scale(1.35);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes askbreathe{50%{opacity:.55}}
+.askpanel{position:absolute;left:calc(1450 / 1920 * 100%);top:calc(548 / 1080 * 100%);width:calc(440 / 1920 * 100%);height:calc(466 / 1080 * 100%);display:flex;flex-direction:column;border-radius:.85cqw;border:1px solid #ffb84d99;background:#141418;box-shadow:0 0 0 .05cqw #ffb84d33,0 0 1.4cqw #ffb84d55,0 1.6cqw 4.6cqw -1.6cqw #000;font:500 .72cqw/1.5 Figtree,system-ui,sans-serif;color:#e9e6df;overflow:hidden;text-align:left}
+.ap-top{display:flex;align-items:center;gap:.6cqw;padding:.7cqw .85cqw;border-bottom:1px solid #ffffff17}
+.ap-top img{width:1.6cqw;height:1.6cqw}
+.ap-top div{flex:1;min-width:0;display:flex;flex-direction:column}.ap-top b{font-size:.76cqw;font-weight:700}.ap-top span{font-size:.6cqw;color:#9b978e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-top i{font-style:normal;color:#9b978e;font-size:.9cqw}
+.ap-list{flex:1;display:flex;flex-direction:column;gap:.6cqw;padding:.8cqw .85cqw;overflow:hidden;justify-content:flex-end}
+.ap-msg{max-width:86%;padding:.45cqw .7cqw;border-radius:.7cqw;animation:apin .35s cubic-bezier(.2,.8,.2,1)}
+.ap-msg.me{align-self:flex-end;background:#ffb84d;color:#2a1a05;border-bottom-right-radius:.2cqw}
+.ap-msg.him{align-self:flex-start;background:#22222a;border-bottom-left-radius:.2cqw}
+.ap-msg.him.thinking{color:#9b978e}
+.ap-msg .chip{display:inline-flex;align-items:center;margin:0 .1cqw;padding:.02cqw .4cqw;border-radius:.35cqw;border:1px solid #ffffff33;background:#2c2c35;font-weight:700;font-size:.66cqw;white-space:nowrap}
+.ap-msg .chip.lit{border-color:#ffb84d;box-shadow:0 0 0 .1cqw #ffb84d55;color:#ffcf85}
+@keyframes apin{from{opacity:0;transform:translateY(.4cqw)}}
+.ap-input{position:relative;display:flex;align-items:center;gap:.1cqw;margin:.55cqw;padding:.55cqw .7cqw;border-radius:.65cqw;border:1px solid #ffffff1f;background:#1b1b21;min-height:2.1cqw}
+.ap-input.typing{border-color:#ffb84d99}
+.ap-ph{position:absolute;left:.7cqw;color:#6f6b64}.ap-input.typing .ap-ph{display:none}
+.ap-caret{width:.08cqw;height:.9cqw;background:#ffb84d;opacity:0}.ap-input.typing .ap-caret{opacity:1;animation:apblink 1s steps(1) infinite}
+@keyframes apblink{50%{opacity:0}}
+.ap-send{margin-left:auto;display:grid;place-items:center;width:1.25cqw;height:1.25cqw;border-radius:50%;background:#ffb84d;color:#2a1a05;font-size:.7cqw}
+@media (max-width:700px){.askdemo{width:100%;border-radius:12px}.askpanel{font-size:.95cqw}.ap-msg .chip{font-size:.88cqw}.ap-top b{font-size:1cqw}}
+
+/* What shows through the goo is ComfyUI, lifted a little so its colored wires read against the dark app. */
+.tilt .under{filter:brightness(1.3) saturate(1.35) contrast(1.05)}
+
+/* It all happens on your computer: a shorter band, not a whole screen. The heading steps down; the three facts
+   get big zeros and larger, plainer text; a BlankyUI picture sits beside them. */
+#yours.yours{height:auto!important;min-height:0!important;padding:110px 0 96px}
+#yours .yin{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,4vw,64px);align-items:center}
+#yours .huge{font-size:clamp(40px,5.2vw,80px);line-height:1;letter-spacing:-.015em;margin:0 0 30px}
+#yours .huge .ln+.ln{text-align:left}
+#yours .facts{display:flex;flex-direction:column;gap:20px}
+#yours .facts>div{display:flex;align-items:flex-start;gap:20px}
+#yours .facts h3{display:block;margin:6px 0 4px;font-size:clamp(22px,1.9vw,28px);color:#fff}
+#yours .facts h3::before{content:none}
+#yours .facts p{margin:0;font-size:clamp(18px,1.35vw,20px);line-height:1.45;color:#eef5fc;max-width:40ch}
+#yours .zero{flex:none;width:1.1em;font:700 clamp(56px,5vw,76px)/.9 Fredoka,sans-serif;color:#ffe14d;text-align:center;text-shadow:0 4px 0 #0003}
+#yours .ypic{margin:0;position:relative;rotate:1.5deg;transition:rotate .6s cubic-bezier(.2,.8,.2,1)}
+#yours .ypic:hover{rotate:0deg}
+#yours .ypic img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 30px 70px -24px #0009,0 0 0 6px #ffffff24}
+#yours .ypic figcaption{margin-top:12px;font-size:15px;color:#eef5fc}
+@media (max-width:1023px){#yours.yours{padding:80px 0 64px}#yours .yin{grid-template-columns:minmax(0,1fr)}#yours .ypic{rotate:0deg}}
+
+/* MCP: a card that floats over the corner of the Ask Blanky demo, with a tiny chat playing in it. */
+.askwrap{position:relative;width:min(100%,calc((100svh - 300px) * 16 / 9));margin:0 auto}
+.askwrap .askdemo{width:100%}
+.mcp{position:absolute;left:-28px;bottom:-26px;z-index:3;width:min(340px,40%);padding:16px 18px 16px;border-radius:18px;background:#fffaf0;color:#1d1a16;box-shadow:0 24px 60px -18px #000a,0 0 0 1px #0000000f;animation:mcpbob 5s ease-in-out infinite;text-align:left}
+@keyframes mcpbob{50%{transform:translateY(-8px) rotate(-.6deg)}}
+.mcp-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mcp-top b{font:700 17px/1.2 Fredoka,sans-serif}
+.mcp-badge{flex:none;padding:4px 9px;border-radius:8px;background:#1d1a16;color:#ffd166;font:800 13px/1 Fredoka,sans-serif;letter-spacing:.06em}
+.mcp-chat{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;font-size:14px;line-height:1.35}
+.mcp-chat p{margin:0;max-width:92%;padding:7px 11px;border-radius:12px}
+.mcp-chat .u{align-self:flex-end;background:#1d1a16;color:#fff;border-bottom-right-radius:4px;animation:mcpu 9s infinite}
+.mcp-chat .a{align-self:flex-start;min-height:22px;background:#f0e6d4;border-bottom-left-radius:4px;animation:mcpa 9s infinite}
+.mcp-chat .done{display:flex;align-items:center;gap:8px;animation:mcpdone 9s infinite}
+.mcp-chat .done img{width:38px;height:28px;object-fit:cover;border-radius:6px;flex:none}
+.mcp-chat .dots{display:inline-flex;gap:3px;animation:mcpdots 9s infinite}
+.mcp-chat .dots i{width:6px;height:6px;border-radius:50%;background:#8a7f6f;animation:mcpdot 1s infinite}
+.mcp-chat .dots i:nth-child(2){animation-delay:.15s}.mcp-chat .dots i:nth-child(3){animation-delay:.3s}
+@keyframes mcpu{0%,4%{opacity:0;transform:translateY(6px)}9%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes mcpa{0%,14%{opacity:0;transform:translateY(6px)}19%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes mcpdots{0%,38%{display:inline-flex}39%,100%{display:none}}
+@keyframes mcpdone{0%,38%{display:none}39%,100%{display:flex}}
+@keyframes mcpdot{50%{opacity:.3;transform:translateY(-2px)}}
+.mcp-say{margin:0;font-size:14px;line-height:1.45;color:#4a443c}
+@media (prefers-reduced-motion:reduce){.mcp,.mcp-chat *{animation:none!important}.mcp-chat .dots{display:none}.mcp-chat .done{display:flex}}
+@media (max-width:1023px){.mcp{position:relative;left:auto;bottom:auto;width:auto;margin:18px 0 0;animation:none}}
+
+/* Then make it move: picture to video on the left, and the built-in video editor shown working on the right. */
+#video .vgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;flex:1;min-height:0}
+#video .vleft,#video .vright{display:flex;flex-direction:column;min-height:0}
+#video h3{margin:0 0 4px;font-size:clamp(22px,1.8vw,26px)}
+#video .vleft>p,#video .vright>p{margin:0;color:var(--ssoft);max-width:52ch}
+#video .vleft .ph.vid{flex:1;margin-top:16px;min-height:220px}
+.ved{flex:1;display:flex;flex-direction:column;gap:10px;margin-top:16px;padding:12px;border-radius:18px;background:#101015;box-shadow:0 30px 60px -20px #000c,0 0 0 1px #ffffff17;min-height:0}
+.ved-view{position:relative;flex:1;min-height:120px;border-radius:10px;overflow:hidden;background:#000}
+.ved-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.ved-black{position:absolute;inset:0;background:#000;opacity:0}
+.ved-time{position:absolute;right:10px;bottom:8px;padding:3px 8px;border-radius:6px;background:#000a;color:#fff;font:600 12px/1 ui-monospace,monospace}
+.ved-tl{position:relative;display:flex;flex-direction:column;gap:6px;font-size:11px;color:#9b978e}
+.ved-ruler{display:flex;justify-content:space-between;margin-left:64px;padding-bottom:2px;border-bottom:1px solid #ffffff14;font:500 10px/1 ui-monospace,monospace}
+.ved-track{display:flex;align-items:center;gap:8px}
+.ved-track>b{flex:none;width:56px;font-weight:600;color:#c9c4ba}
+.ved-lane{flex:1;display:flex;gap:3px;height:46px}
+.ved-clip{position:relative;width:var(--w);border-radius:7px;overflow:hidden;background:var(--img) 0 50%/auto 100% repeat-x;box-shadow:inset 0 0 0 1.5px #ffb84d88}
+.ved-clip span{position:absolute;left:6px;top:4px;padding:1px 6px;border-radius:5px;background:#000a;color:#fff;font-weight:600}
+.ved-clip .fin,.ved-clip .fout{position:absolute;top:0;bottom:0;width:18%;pointer-events:none}
+.ved-clip .fin{left:0;background:linear-gradient(to bottom right,#000c 50%,#0000 50.5%)}
+.ved-clip .fout{right:0;background:linear-gradient(to bottom left,#000c 50%,#0000 50.5%)}
+.ved-audio{position:relative;flex:1;border-radius:7px;background:#1c2a3a;box-shadow:inset 0 0 0 1.5px #5aa9ff66;overflow:hidden}
+.ved-audio svg{position:absolute;inset:0;width:100%;height:100%}
+.ved-audio .wave{stroke:#5aa9ff88;stroke-width:3}
+.ved-audio .vol{fill:none;stroke:#ffd166;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.ved-audio circle{fill:#ffd166}
+.ved-audio span{position:absolute;left:6px;top:4px;color:#cfe6ff;font-weight:600}
+.ved-head{position:absolute;top:0;bottom:-4px;left:calc(64px + (100% - 64px) * var(--p,0));width:2px;background:#ff5a5a;box-shadow:0 0 8px #ff5a5a}
+.ved-head::before{content:"";position:absolute;top:-2px;left:-5px;border:6px solid transparent;border-top:8px solid #ff5a5a}
+.vswap{margin:12px 0 0!important;font-size:15px}.vswap b{color:var(--sfg)}
+@media (max-width:1023px){#video .vgrid{grid-template-columns:minmax(0,1fr)}.ved-view{min-height:200px}}
+
+/* All features: an outlined link beside Download, and a big band after the video section pointing to features.html. */
+/* All features: a still amber outline beside Download (critique, Dec 19: the pulse and shine pulled eyes away from Download). */
+header .allf{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;height:40px;margin-left:8px;padding:0 14px;border:1.5px solid var(--amber);border-radius:10px;background:#fdbf6838;color:#ffe6bf;font-weight:700;white-space:nowrap;text-decoration:none;transition:background .2s,color .2s}
+header .allf:hover{background:var(--amber);color:var(--ink)}
+header .get{display:flex;align-items:center;height:40px}
+@media (max-width:1380px){header{gap:16px}header nav{font-size:13px}header nav a{padding:7px 7px}}
+@media (max-width:1180px){header .allf{padding:0 11px;margin-left:0}}
+@media (max-width:1023px){header .allf{margin-left:auto;height:44px;order:2}header .menu{order:3;margin-left:0!important}}
+/* A narrow desktop window has Download too: three buttons don't fit, and Sections lists everything. */
+@media (max-width:560px){html:not(.phone) header .allf{display:none}}
+header .allf .sh{display:none}
+@media (max-width:420px){header .allf .al{display:none}header .allf .sh{display:inline}}
+#more.morefeat{height:auto!important;min-height:0!important;padding:96px 0 104px;background:linear-gradient(160deg,#1e0e3f,#0a0f24 70%);text-align:center}
+#more .mf-kick{margin:0 0 12px;color:var(--amber);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+#more .wrap{display:flex;flex-direction:column;align-items:center}
+#more h2{margin:0 auto 34px;max-width:26ch;font-size:clamp(30px,3.6vw,54px);line-height:1.08;text-wrap:balance}
+#more .mf-go{align-self:center;width:auto}
+#more .mf-go{display:inline-flex;align-items:center;gap:12px;padding:22px 40px;border-radius:18px;background:var(--amber);color:var(--ink);font:700 clamp(20px,1.8vw,26px)/1 Fredoka,sans-serif;text-decoration:none;box-shadow:0 18px 50px -14px #fdbf6888}
+#more .mf-go span{transition:transform .25s}
+#more .mf-go:hover span{transform:translateX(6px)}
+
+/* Review fixes */
+.cards-label{margin:0 0 10px;font-weight:600;font-size:15px;color:var(--ssoft)}
+.needs .nd-k{grid-column:1/-1;margin:0 0 4px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ssoft)}
+.mcp{transition:opacity .35s,translate .45s cubic-bezier(.2,.8,.2,1)}.mcp.dodge{opacity:0;translate:-24px 24px;pointer-events:none}
+.peek{min-height:44px}
+h3{text-wrap:balance}
+@media (prefers-reduced-motion:reduce){.askarrow.on,.askring.on{animation:none!important}.askdemo .cam{transition:none!important}}
+@media (max-width:1023px){.pic .cap{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:0;margin-bottom:6px}.pic[aria-pressed=true] .cap{display:block}}
+/* The film: as big as the screen allows under its heading, with the play button inside the portal. */
+.film{justify-content:center}.film .head{margin-bottom:28px}
+.reel{position:relative;width:min(100%,calc((100svh - 300px)*16/9));margin-inline:auto;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 50px 120px -40px #000,0 0 0 1px #ffffff1f}
+.reel video{display:block;width:100%;height:100%;object-fit:cover}.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.filmgo{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}
+.filmgo i{display:grid;place-items:center;width:clamp(72px,9vw,124px);aspect-ratio:1;border-radius:50%;background:var(--amber);color:var(--ink);box-shadow:0 14px 50px #0009;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.filmgo svg{width:52%;fill:currentColor}.filmgo:hover i,.filmgo:focus-visible i{transform:scale(1.1)}.filmgo:focus-visible{outline:3px solid var(--fg);outline-offset:-6px;border-radius:28px}
+.reel.on .filmgo{display:none}
+@media (max-width:1023px){.reel{width:100%;border-radius:16px}}
+.seam{position:absolute;left:0;right:0;top:0;z-index:2;height:0;border-top:3px dashed var(--seamc,#ffffff2e);pointer-events:none}
+.t-naples,.t-green,.t-cream,.t-amber{--seamc:#0512303d}
+@media (min-width:1024px){.copy>.acts{margin-bottom:28px}}
+.torn{cursor:pointer}.torn:focus-visible{outline-offset:-6px}
+/* One main button (solid amber; ink on the light bands) and one second button (an outline) everywhere (critique, Dec 19). */
+.beta{border:1.5px solid #ffffff40;background:transparent;color:inherit}.beta:hover{border-color:var(--amber);color:var(--amber);background:transparent}
+.t-cream .beta{border-color:#05123066}.t-cream .beta:hover{border-color:var(--indigo);color:var(--indigo);background:transparent}
+header .allf{border-color:#ffffff40;background:transparent;color:var(--fg)}header .allf:hover{border-color:var(--amber);background:transparent;color:var(--amber)}
+.mf-go{font:700 18px/1 Fredoka,sans-serif;padding:0 28px;height:56px;border-radius:12px;box-shadow:0 14px 40px -12px #fdbf6899}.mf-go:hover{background:#ffd292}
+.mf-kick{letter-spacing:0;text-transform:none;font:600 20px/1.3 Fredoka,sans-serif}
+.copy-r{opacity:.7}
+</style>
+</head>
+<body>
+<header id="top"><a class="logo" href="#hero">Blanky<b>UI</b></a><button class="menu" id="menu" aria-expanded="false" aria-controls="secnav">Sections</button><nav aria-label="Sections" id="secnav"><i class="pill" aria-hidden="true"></i><a href="#change">Change it</a><a href="#help">Ask Blanky</a><a href="#nodes">ComfyUI</a><a href="#wall">Gallery</a><a href="#video">Video</a><a href="#runs">Will it run?</a><a href="#questions">Questions</a></nav><a class="allf" href="features.html"><span class="al">All features</span><span class="sh">Features</span></a><a class="get" href="#join">Download</a></header>
+<main class="hero" id="hero">
+  <div class="glow" id="glow" aria-hidden="true"><i></i><i></i></div>
+  <div class="torn"><noscript><img src="media/mascot.svg" alt="Blanky" style="position:absolute;inset:15% 10%;width:80%;height:70%;object-fit:contain" /></noscript><svg id="art" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Blanky, BlankyUI's mascot. The paper is torn down his middle, and behind it he appears in other art styles."></svg></div>
+  <div class="copy">
+    <p class="wm"><span>Blanky<b>UI</b></span><span class="slogan">The comfy way to use ComfyUI</span></p>
+    <h1>No cloud, no fuss. Make <span class="any">anything</span>.</h1>
+    <p class="lede">A free Windows app that makes pictures and videos on your own computer, with the best open AI models.</p>
+    <div class="acts"><a class="dl" href="#">Download for Windows</a><button class="send">Send the link to my computer</button><a class="beta" href="features.html">See all features</a></div>
+    <div class="box">
+      <p class="typed" id="typed">Blanky as a claymation puppet, in a tiny clay garden</p>
+      <div class="row"><div class="thumbs" id="thumbs" role="group" aria-label="Styles"></div><button class="play" id="play" data-on="true" aria-label="Pause the changing styles"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="go" d="M8 5l11 7-11 7z"/></svg></button><button class="gen" id="gen"><i id="bar"></i><span>Generate</span></button></div>
+    </div>
+    <p class="note">Every Blanky in the tear, and every AI picture on this site, was made in <span class="bu">BlankyUI</span>.</p>
+    <p class="fits">Free, for Windows 10 or 11. You need a graphics card with 8 GB of its own memory, and 16 GB of computer memory. <a href="#runs">Will it run on my computer?</a></p>
+  </div>
+</main>
+
+<!-- THE FILM. Nothing downloads until someone presses play; it pauses when scrolled away. -->
+<section class="sec snap film" id="film"><div class="wrap">
+  <div class="head"><h2>See what it can do.</h2><p>A minute and a half, best with the sound on. Every AI picture and clip in it was made in <span class="bu">BlankyUI</span>.</p></div>
+  <!-- The film plays from YouTube: put the video's id (the letters after "v=") in data-youtube. While it's empty, our own copy plays.
+       Nothing is asked of YouTube until someone presses play. -->
+  <div class="reel" id="reel" data-youtube="">
+    <video id="sizzle" src="media/sizzle.mp4" poster="media/sizzle.webp" width="1920" height="1080" preload="none" playsinline aria-label="The BlankyUI film, a minute and a half, with music"></video>
+    <button class="filmgo" id="filmgo" aria-label="Play the film"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg></i></button>
+  </div>
+</div></section>
+
+<!-- JUST SAY WHAT TO CHANGE. Everything for the showcase lives here:
+     the before picture is <img class="was">; each button is one change, with its picture (data-src, data-srcset), its
+     description for screen readers (data-alt), a short label (data-short) and, as its text, the exact words typed.
+     The button marked aria-pressed="true" is the one shown first, and its picture is also <img id="after">. -->
+<section class="sec change snap" id="change">
+  <div class="cmp" id="cmp" data-top="left">
+    <img id="after" loading="lazy" fetchpriority="low" src="media/show-2-1600.webp" srcset="media/show-2-1600.webp 1600w, media/show-2-2560.webp 2560w" sizes="100vw" alt="The same view a hundred years later: the towers covered in jungle with waterfalls, in golden light" />
+    <div class="was"><img loading="lazy" fetchpriority="low" src="media/show-before-1600.webp" srcset="media/show-before-1600.webp 1600w, media/show-before-2560.webp 2560w" sizes="100vw" alt="A city skyline across a river at blue hour, a person and a dog on the grassy bank looking at it" /></div>
+    <span class="shade"></span><span class="fiber"></span>
+    <span class="tag a">Before</span><span class="tag b">After</span><span class="bar"><svg viewBox="0 0 52 52" fill="none" stroke="#22140a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 18l-8 8 8 8M32 18l8 8-8 8"/></svg></span>
+    <input type="range" id="cut" min="0" max="100" step="5" value="50" aria-label="Drag between before and after" />
+  </div>
+  <div class="wrap">
+    <div class="head"><h2>Just say what to change.</h2><p>One picture, three requests in plain words. Drag across to compare. To change just one part, brush over it first.</p><p class="said" id="said" aria-live="polite"></p></div>
+    <div class="says" id="says" role="group" aria-label="The exact words typed">
+      <button data-src="media/show-1-1600.webp" data-srcset="media/show-1-1600.webp 1600w, media/show-1-2560.webp 2560w" data-alt="The same view with a huge ringed planet rising behind the towers, glowing in the river" data-short="Add a giant planet" aria-pressed="false">Put a giant ringed planet rising behind the skyline, so big it fills half the sky. Its rings cut across the sky and it glows in the river.</button>
+      <button data-src="media/show-2-1600.webp" data-srcset="media/show-2-1600.webp 1600w, media/show-2-2560.webp 2560w" data-alt="The same view a hundred years later: the towers covered in jungle with waterfalls, in golden light" data-short="A hundred years later" aria-pressed="true">Make it a hundred years after the end of the world. Nature has taken the city back: jungle on every tower, waterfalls pouring out of them, golden morning light. Keep the river, the person and the dog exactly where they are.</button>
+      <button data-src="media/show-3-1600.webp" data-srcset="media/show-3-1600.webp 1600w, media/show-3-2560.webp 2560w" data-alt="The same view as a hand-painted anime scene under pink and orange summer clouds" data-short="Make it anime" aria-pressed="false">Turn it into a hand-painted anime film scene on a summer evening, with huge glowing clouds and a pink and orange sky.</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec t-green snap rip-top" id="help"><div class="wrap">
+  <div class="head"><h2>Stuck? Ask Blanky.</h2><p>He lives in the app and runs on your processor, so your graphics card stays free for pictures. Ask in plain words: he answers, then points at the button to press. Prefer your own AI assistant? <a href="features.html#extras">It can drive <span class="bu">BlankyUI</span> too</a>.</p></div>
+  <div class="askwrap">
+  <div class="askdemo" id="askdemo" role="img" aria-label="A demo of Ask Blanky inside BlankyUI: a question is typed, Blanky answers, and an arrow points at the button he named.">
+    <div class="cam" id="askcam">
+      <img src="media/blankyui-app.webp" width="1920" height="1080" loading="lazy" alt="" />
+      <div class="askarrow" id="askarrow" aria-hidden="true"><svg viewBox="0 0 54 74"><path d="M27 2 V58"/><path d="M6 42 L27 68 L48 42"/></svg></div>
+      <i class="askring" id="askring" aria-hidden="true"></i>
+      <div class="askpanel" aria-hidden="true">
+        <div class="ap-top"><img src="media/mascot.svg" alt="" /><div><b>Ask Blanky</b><span>Runs on your processor, not the graphics card</span></div><i>&#215;</i></div>
+        <div class="ap-list" id="aplist"><div class="ap-msg me">What does Enhance do?</div><div class="ap-msg him">It turns a short idea into a detailed prompt for the model you picked.</div></div>
+        <div class="ap-input"><span id="aptyped"></span><span class="ap-caret"></span><span class="ap-ph" id="apph">How do I&#8230;?</span><b class="ap-send">&#8593;</b></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div></section>
+
+<section class="sec snap" id="nodes"><div class="wrap">
+  <div class="head"><h2>All of ComfyUI’s power. None of the spaghetti.</h2><p><span class="bu">BlankyUI</span> runs ComfyUI, the engine many AI artists use, under the hood. Brush over the window to see the same job underneath.</p></div>
+</div>
+  <!-- The BlankyUI window floats and tilts toward the pointer. Brushing over it paints it away, showing the same job in ComfyUI underneath; it heals by itself. -->
+  <div class="float" id="float">
+    <div class="tilt" id="tilt">
+      <img class="under" src="media/comfyui-nodes.webp" width="3200" height="1800" loading="lazy" alt="ComfyUI: dozens of boxes joined by tangled lines, with the finished picture small in a box near the end" />
+      <img class="over" src="media/blankyui-app.webp" width="1920" height="1080" loading="lazy" alt="The same job in BlankyUI: one sentence, the Generate button and the finished picture, big in the middle" />
+      <canvas id="paint" aria-hidden="true"></canvas>
+      <span class="tag a">BlankyUI</span><span class="tag b" id="peekTag">ComfyUI, underneath</span>
+    </div>
+    <i class="floor" aria-hidden="true"></i>
+  </div>
+  <button class="peek" id="peek" aria-pressed="false">Show what’s underneath</button>
+</section>
+
+<section class="sec yours t-blue rip-top" id="yours">
+  <div class="wrap yin">
+    <div class="ytext">
+      <h2 class="huge"><span class="ln">It all happens</span> <span class="ln">on your computer.</span></h2>
+      <div class="facts">
+        <div><b class="zero">0</b><div><h3>pictures uploaded</h3><p>Everything is made and saved on your own computer.</p></div></div>
+        <div><b class="zero">0</b><div><h3><span class="bu">BlankyUI</span> accounts</h3><p>A few models ask for a free sign-up with their makers.</p></div></div>
+        <div><b class="zero">0</b><div><h3>credits per picture</h3><p>Make as many as you like. No daily limit.</p></div></div>
+      </div>
+    </div>
+    <figure class="ypic"><img src="media/blanky-desk.webp" width="1400" height="1060" loading="lazy" alt="Blanky the plush mascot sitting on a desk at night, hugging a glowing computer, with a mountain lake painting on the screen" /><figcaption>On a computer like yours.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec snap t-violet rip-top" id="wall"><div class="wrap">
+  <div class="head"><h2>Made in <span class="bu">BlankyUI</span>.</h2><p>Every one of these started as a sentence. Point at a picture, or tap it, to read the exact words typed.</p></div>
+  <div class="wall" id="pics">
+    <button class="pic poster" aria-pressed="false"><span class="im"><img src="media/wall/moon.webp" width="800" height="1058" loading="lazy" alt="A 1950s travel poster: THE MOON in big cream letters, a silver rocket rising over a seaside town toward a glowing crescent moon, and the line Weekend trips leave every Friday" /></span><span class="cap">A vintage 1950s travel poster that reads "THE MOON" in huge cream letters across the top and "Weekend trips leave every Friday" along the bottom. A sleek silver rocket lifts off from a seaside town at dusk toward a giant glowing moon, families waving from the pier, gulls, palm trees. Limited screen-print colors: deep teal, coral, cream and gold.</span></button>
+    <button class="pic whale" aria-pressed="false"><span class="im"><img src="media/wall/turtle.webp" width="1600" height="898" loading="lazy" alt="A lighthouse on the shell of a giant sea turtle swimming through a stormy sea at night, its beam cutting through the rain, a small fishing boat beside it" /></span><span class="cap">A lighthouse built on the shell of a gigantic ancient sea turtle swimming through a stormy ocean at night. The lighthouse beam cuts through heavy rain, huge dark waves break around the turtle's head, tiny warm windows glow in the lighthouse tower, a small fishing boat in the foreground for scale.</span></button>
+    <button class="pic leopard" aria-pressed="false"><span class="im"><img src="media/wall/watch.webp" width="1400" height="788" loading="lazy" alt="A tiny city of rooftops, trees and a train built among the brass gears inside an open pocket watch, with a little hot-air balloon above" /></span><span class="cap">A whole tiny city built inside an open antique pocket watch, tilt-shift macro photograph. Little trams, trees and rooftops wind around the brass gears, which rise like hills; warm streetlights are coming on at dusk and a tiny hot-air balloon floats above the watch face.</span></button>
+    <button class="pic cat" aria-pressed="false"><span class="im"><img src="media/wall/fox.webp" width="1100" height="826" loading="lazy" alt="A red fox cub asleep in a flowered porcelain teacup on moss, with little white flowers and soft forest light" /></span><span class="cap">A tiny red fox cub curled up asleep inside an old porcelain teacup on a mossy forest floor, morning dew on the moss, soft sunbeams through the trees, little white flowers around the cup. Macro wildlife photograph, every whisker sharp.</span></button>
+    <button class="pic anime2" aria-pressed="false"><span class="im"><img src="media/wall/rain.webp" width="1100" height="832" loading="lazy" alt="An anime girl with headphones under a red umbrella on a rainy neon-lit street at night, a black cat at her feet" /></span><span class="cap">anime girl with headphones standing under a red umbrella in a rainy neon-lit city street at night, glowing shop signs reflected in puddles, a small black cat at her feet, cinematic lighting, detailed anime film background</span></button>
+  </div>
+</div></section>
+
+<section class="sec snap rip-top" id="video"><div class="wrap">
+  <div class="head"><h2>Then make it move.</h2><p>Turn a picture into a clip, put someone new into a video, or somewhere new, then cut it all together in the built-in video editor. Video is in beta, so expect a few rough edges.</p></div>
+  <div class="vgrid">
+    <div class="vleft"><h3>Picture to video</h3><p>Start from any picture and describe what happens next.</p><div class="ph vid"><video id="balloon" src="media/blanky-balloon.mp4" poster="media/blanky-balloon.webp" width="640" height="640" muted loop playsinline preload="none" aria-label="The balloon Blanky drifts upward over the valley at sunrise, blinks, looks around and smiles"></video><span class="soon"><b>Typed:</b> “The hot-air balloon Blanky drifts slowly upward over the valley at sunrise. He blinks, smiles and looks around happily …”</span></div></div>
+    <div class="vright">
+      <h3>A video editor, built in</h3><p>Line up your clips, trim them, fade to black, add music and shape its volume. No other app needed.</p>
+      <div class="ved" id="ved" role="img" aria-label="BlankyUI's video editor: three clips on a timeline with fades between them, music underneath with its volume line, and a playhead moving across">
+        <div class="ved-view"><img id="vedframe" src="media/lens/photo.webp" width="640" height="640" loading="lazy" alt="" /><i class="ved-black" id="vedblack"></i><span class="ved-time" id="vedtime">0:00</span></div>
+        <div class="ved-tl" id="vedtl">
+          <div class="ved-ruler"><span>0:00</span><span>0:05</span><span>0:10</span><span>0:15</span></div>
+          <div class="ved-track"><b>Video 1</b><div class="ved-lane">
+            <div class="ved-clip" style="--w:36%;--img:url(media/blanky-balloon.webp)"><i class="fin"></i><i class="fout"></i><span>Balloon</span></div>
+            <div class="ved-clip" style="--w:34%;--img:url(media/lens/photo.webp)"><i class="fin"></i><i class="fout"></i><span>Harbor</span></div>
+            <div class="ved-clip" style="--w:30%;--img:url(media/wall/turtle.webp)"><i class="fin"></i><i class="fout"></i><span>Turtle</span></div>
+          </div></div>
+          <div class="ved-track"><b>Music</b><div class="ved-lane"><div class="ved-audio"><svg viewBox="0 0 1000 48" preserveAspectRatio="none" aria-hidden="true"><path class="wave" d="M0 17.7V30.3M8 16.3V31.7M17 13.8V34.2M25 14.0V34.0M34 11.0V37.0M42 10.8V37.2M50 11.8V36.2M59 8.9V39.1M67 11.7V36.3M76 9.7V38.3M84 12.3V35.7M92 13.0V35.0M101 12.8V35.2M109 13.4V34.6M118 16.4V31.6M126 17.6V30.4M134 15.6V32.4M143 13.0V35.0M151 12.2V35.8M160 11.6V36.4M168 7.6V40.4M176 11.9V36.1M185 6.9V41.1M193 10.2V37.8M202 11.4V36.6M210 12.1V35.9M218 12.1V35.9M227 11.6V36.4M235 15.0V33.0M244 15.9V32.1M252 17.5V30.5M261 15.9V32.1M269 13.9V34.1M277 14.0V34.0M286 13.0V35.0M294 11.5V36.5M303 8.3V39.7M311 9.4V38.6M319 10.1V37.9M328 8.9V39.1M336 10.4V37.6M345 12.2V35.8M353 11.7V36.3M361 13.9V34.1M370 16.4V31.6M378 17.5V30.5M387 15.6V32.4M395 13.0V35.0M403 11.5V36.5M412 12.0V36.0M420 7.5V40.5M429 11.4V36.6M437 9.4V38.6M445 7.5V40.5M454 11.4V36.6M462 10.3V37.7M471 13.3V34.7M479 12.2V35.8M487 13.8V34.2M496 16.1V31.9M504 17.3V30.7M513 15.8V32.2M521 13.4V34.6M529 12.0V36.0M538 10.6V37.4M546 10.2V37.8M555 7.3V40.7M563 6.3V41.7M571 9.2V38.8M580 8.6V39.4M588 12.5V35.5M597 10.6V37.4M605 12.4V35.6M613 13.4V34.6M622 15.9V32.1M630 17.4V30.6M639 15.7V32.3M647 13.3V34.7M655 14.0V34.0M664 11.1V36.9M672 11.6V36.4M681 11.4V36.6M689 11.5V36.5M697 7.5V40.5M706 11.5V36.5M714 11.6V36.4M723 11.9V36.1M731 11.7V36.3M739 15.4V32.6M748 16.4V31.6M756 17.2V30.8M765 14.9V33.1M773 12.9V35.1M782 10.8V37.2M790 11.9V36.1M798 10.3V37.7M807 10.0V38.0M815 6.7V41.3M824 6.4V41.6M832 11.4V36.6M840 11.9V36.1M849 12.6V35.4M857 13.8V34.2M866 14.6V33.4M874 16.3V31.7M882 17.3V30.7M891 16.1V31.9M899 13.9V34.1M908 12.6V35.4M916 10.5V37.5M924 7.5V40.5M933 8.1V39.9M941 8.8V39.2M950 8.4V39.6M958 8.6V39.4M966 12.6V35.4M975 9.9V38.1M983 12.1V35.9M992 13.9V34.1M1000 16.2V31.8"/><polyline class="vol" points="0,30 120,14 700,14 860,22 1000,44"/><circle cx="120" cy="14" r="5"/><circle cx="700" cy="14" r="5"/><circle cx="860" cy="22" r="5"/></svg><span>Sunrise theme</span></div></div></div>
+          <i class="ved-head" id="vedhead"></i>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div></section>
+
+<section class="sec morefeat rip-top" id="more"><div class="wrap">
+  <p class="mf-kick">And that&#8217;s only the start.</p>
+  <h2>Any camera angle. Your own characters. Cut-outs. Upscaling. Painting past the edges.<br />See everything <span class="bu">BlankyUI</span> can do.</h2>
+  <a class="mf-go" href="features.html">See all features</a>
+</div></section>
+
+<section class="sec snap rip-top" id="runs"><div class="wrap">
+  <div class="head"><h2>Will it run on my computer?</h2><p>If your graphics card has 8 GB of its own memory or more, yes. You don’t need a high-end computer. Pick yours, or the nearest number below it.</p></div>
+  <p class="cards-label">Your graphics card&#8217;s own memory</p>
+  <div class="cards" id="cards" role="group" aria-label="Your graphics card’s own memory"><button data-yes="Yes. You’re good to go." data-why="Pictures just take a little longer." data-src="media/runs/8gb.webp" data-alt="Blanky happily pedaling a little red bicycle down a sunny country lane" aria-pressed="true">8<small>GB</small></button><button data-yes="Yes, with most models." data-why="Only the very biggest ones run slowly." data-src="media/runs/12gb.webp" data-alt="Blanky in goggles zipping along a seaside road on a mint-green scooter" aria-pressed="false">12<small>GB</small></button><button data-yes="Yes, comfortably." data-why="Pictures and short videos feel easy." data-src="media/runs/16gb.webp" data-alt="Blanky in sunglasses driving a red convertible along a mountain road at sunset" aria-pressed="false">16<small>GB</small></button><button data-yes="Yes. Everything." data-why="Even the largest models and longer videos." data-src="media/runs/24gb.webp" data-alt="Blanky riding a shiny rocket up through the clouds into a starry sky" aria-pressed="false">24+<small>GB</small></button><button class="other" data-yes="Not yet." data-why="BlankyUI needs a graphics card with at least 8 GB of its own memory." data-src="media/runs/less.webp" data-alt="Blanky perched on a toy tricycle far too small for him, smiling sheepishly" aria-pressed="false">Less than 8 GB</button><button class="other" data-yes="Should work. Not tested yet." data-why="Some kinds of graphics cards get their own setup and haven’t been tested yet. Tell us how it goes." data-src="media/runs/amd.webp" data-alt="Blanky the explorer with a lantern and a map at the edge of a misty jungle" aria-pressed="false">A different kind of card</button><button class="other" data-yes="Let’s find out." data-why="" data-src="" data-alt="" aria-pressed="false">I’m not sure</button></div>
+  <div class="answer" id="answer" aria-live="polite"><div><h3>Yes. You’re good to go.</h3><p>Pictures just take a little longer.</p><p class="note">Every model in the app is labeled for your computer, so you know before you download.</p></div><figure class="pc"><img src="media/runs/8gb.webp" alt="Blanky happily pedaling a little red bicycle down a sunny country lane" /></figure></div>
+  <dl class="needs"><p class="nd-k">Also needed</p><div><dt>Windows</dt><dd>10 or 11, 64-bit</dd></div><div><dt>Computer memory (RAM)</dt><dd>16 GB, or better 32 GB</dd></div><div><dt>Free disk space</dt><dd>40 GB, or better 100 GB</dd></div></dl>
+</div></section>
+
+<section class="sec free rip-top" id="questions"><div class="wrap"><div class="split even faqs">
+  <div><h2>Questions</h2><div class="maker"><img src="media/blanky-armchair.webp" width="900" height="900" loading="lazy" alt="Blanky as a soft plush toy in a velvet armchair, with a cat asleep beside him" /><h3>Meet Blanky</h3><p>ComfyUI is powerful, but it looks like a plate of spaghetti. Blanky is the friendly blanket thrown over it: he keeps all that tucked away, so you just type and press Generate.</p></div></div>
+  <div class="faq">
+    <details name="q" open><summary>Is it free?</summary><p>Yes. <span class="bu">BlankyUI</span> is free, and made for the fun of it. There&#8217;s no account to make and nothing to pay per picture.</p></details>
+    <details name="q"><summary>Why does Windows warn me about it?</summary><p>BlankyUI isn’t signed yet, and Windows warns about unsigned apps. Use the download button on this page, then choose More info and Run anyway.</p></details>
+    <details name="q"><summary>Do my pictures leave my computer?</summary><p>No. Pictures and videos are made and saved on your computer, and you only need the internet for downloads. If you connect an AI assistant through MCP, it sees only your chat and small previews of the pictures it makes.</p></details>
+    <details name="q"><summary>Do I need to know ComfyUI?</summary><p>No. <span class="bu">BlankyUI</span> sets it up and runs it for you. If you already use ComfyUI, you can import your own workflows.</p></details>
+    <details name="q"><summary>Does it work on a Mac, or with any graphics card?</summary><p>There’s no Mac version yet. Most graphics cards with 8 GB of their own memory should work, but only some kinds have been tested so far. If yours gives you trouble, tell us.</p></details>
+    <details name="q"><summary>How much disk space does it need?</summary><p>Start with at least 40 GB free. 100 GB is better, because a single model can take 20 GB or more.</p></details>
+    <details name="q"><summary>Were these pictures really made in <span class="bu">BlankyUI</span>?</summary><p>Yes. Every AI picture on this site was made in <span class="bu">BlankyUI</span>, on one computer. Only the screenshots of the apps weren’t.</p></details>
+  </div>
+</div></div></section>
+
+<footer class="sec free t-cream rip-top" id="join">
+  <div class="parade" id="parade" aria-hidden="true"><div class="lane"></div><div class="lane rev"></div></div>
+  
+  <div class="wrap">
+    <div class="end">
+      <h2>Come and get comfy.</h2>
+      <div><p><span class="bu">BlankyUI</span> is free, and what you tell us shapes what gets built next.</p>
+      <div class="acts"><a class="dl" href="#">Download for Windows</a><button class="send">Send the link to my computer</button><a class="beta" href="features.html">See all features</a></div><p class="fits">Install it, pick a model it suggests, and type. The first start downloads about 2 GB, plus a model. Windows may warn you the first time: choose More info, then Run anyway.</p></div>
+    </div>
+    <div class="foot"><p class="made">Every AI picture on this site was made in <span class="bu">BlankyUI</span>.</p><span><span class="bu">BlankyUI</span> · blankyui.com</span><a href="support/">Support Blanky</a><a href="mailto:bug@blankyui.com">Report a bug</a><a href="#hero">Back to top</a><span class="copy-r">&#169; 2026 UKWolfie. All rights reserved.</span></div>
+  </div>
+</footer>
+<script>
+// Each picture was made in BlankyUI from the same drawing. x, y, w place it so its eyes sit on the drawing's (240 x 240 box).
+const STYLES = [
+  { id: "clay", src: "media/clay.webp", text: "Blanky as a claymation puppet, in a tiny clay garden", x: -27, y: -18.5, w: 284 },
+  { id: "zombie", src: "media/zombie.webp", text: "Blanky as a zombie vampire, in a foggy graveyard", x: 1.8, y: 1.3, w: 236.7 },
+  { id: "sakura", src: "media/sakura.webp", text: "Blanky in a modern anime, under cherry blossom", x: -2.4, y: -7.2, w: 230 },
+  { id: "sketch", src: "media/sketch.webp", text: "Blanky as a pencil sketch, in an old sketchbook", x: -1.1, y: 2.3, w: 240.6 },
+  { id: "cyber", src: "media/cyber.webp", text: "Blanky as a cyberpunk robot, neon and rain", x: -1, y: 0, w: 240 },
+  { id: "real", src: "media/real.webp", text: "Blanky as a real, living creature, deep in a misty forest", x: 2.6, y: 1.7, w: 227 },
+  { id: "movie", src: "media/movie.webp", text: "Blanky as the star of a 3D animated film", x: 1.8, y: -4.2, w: 226 },
+  { id: "anime", src: "media/anime.webp", text: "Blanky in a 90s anime, under a sunset sky", x: -1, y: -2, w: 241 },
+  { id: "vice", src: "media/vice.webp", text: "Blanky on the cover of a sunny crime game", x: 0.7, y: 1.4, w: 242 },
+];
+const small = (s) => `media/${s.id}-small.jpg`;
+// Fetched while its words are typed, so it's there when the tear fills.
+const fetched = {};
+const fetchStyle = (s) => (fetched[s.id] ??= (() => { const im = new Image(); im.src = s.src; return im.decode().catch(() => {}); })());
+const BASE = `<g stroke="#382723" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M45 145V28Q45 24 49 24H113C150 24 176 41 181 68C185 89 176 107 159 117L155 147Z" fill="#ffc36d"/><path d="M54 32H111C125 32 139 35 149 41" fill="none" stroke="#ffe2a0" stroke-width="3.1"/><g stroke="none" fill="#ed9868"><ellipse cx="77" cy="103" rx="7.6" ry="3.9"/><ellipse cx="149" cy="99" rx="7.6" ry="3.9"/></g><ellipse cx="91" cy="77" rx="16.2" ry="18.6" fill="#fff8e7"/><ellipse cx="134" cy="73.5" rx="16.2" ry="18.6" fill="#fff8e7"/><g stroke="none" fill="#382723"><ellipse cx="93" cy="79" rx="8.8" ry="11.4"/><ellipse cx="136" cy="75.5" rx="8.8" ry="11.4"/></g><g stroke="none" fill="#fff9ec"><ellipse cx="90.7" cy="74.8" rx="3.1" ry="3.6"/><ellipse cx="133.7" cy="71.3" rx="3.1" ry="3.6"/></g><path d="M101 100Q112 103.5 124 95Q121.5 111 111 111Q104.2 111 101 100Z" fill="#382723" stroke-width="2.5"/><path d="M106.5 107.6Q114 101.7 119.3 104.3Q113 112.3 106.5 107.6Z" fill="#ed997b" stroke="none"/><path d="M45 133Q45 130 49 130C90 132 127 119 155 110Q159 109 164 111C185 121 196 139 196 161C196 191 177 213 143 216Q138 217 129 217H50Q45 217 45 212Z" fill="#a36e4e"/><path d="M50 204C75 206 111 209 141 205C165 202 184 192 190 174C186 197 168 213 137 214H50Z" fill="#89583f" stroke="none"/><path d="M46.5 134C85 136 128 123 158 112C169 113 178 122 184 133Q168 134 158 125C127 140 87 151 46.7 150Z" fill="#c48b63" stroke="none"/><path d="M48 149C88 151 125 140 158 125Q168 134 183 133" fill="none" stroke="#784d38" stroke-width="2.6"/><path d="M60 162V199Q60 202 64 202H129C160 202 179 190 181 165C182 156 180 149 175 143" fill="none" stroke="#ffdfa0" stroke-width="3.1" stroke-dasharray="7 6"/><path d="M66 130C64 119 70 116 76 120C79 115 85 117 88 121Q90 130 85 133C79 135 70 134 66 130Z" fill="#ffc36d" stroke-width="3.5"/><path d="M144 115C143 108 147 103 151 105Q155 100 159 106Q167 104 168 111C166 117 159 120 154 119Q147 120 144 115Z" fill="#ffc36d" stroke-width="3.5"/></g>`;
+
+// The tear: two ragged edges (a slow wander, small rips, fine fibers), with the paper's pale core showing outside them.
+// It stops behind the roll: below that, the paper is still whole.
+const END = 190;
+let seed = 11;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const edge = (x, side) => {
+  const hole = [], core = [];
+  let drift = 0, w = 4;
+  for (let y = -111.5; y <= 332; y += 1.5) {
+    drift += (rnd() - 0.5) * 1.5; drift *= 0.95;
+    w += (rnd() - 0.5) * 1.5; w = Math.min(7.5, Math.max(1.4, w));
+    const at = x + Math.sin(y / 31 + side) * 3.4 + drift + (rnd() - 0.5) * 0.7;
+    if (y <= END) { hole.push([at, y]); core.push([at + side * w, y + (rnd() - 0.5) * 0.5]); }
+  }
+  return { hole, core };
+};
+const L = edge(73, -1), R = edge(153, 1);
+const path = (a, b) => "M" + [...a, ...[...b].reverse()].map((p) => p.map((n) => n.toFixed(2)).join(" ")).join("L") + "Z";
+const HOLE = path(L.hole, R.hole), CORE = path(L.core, R.core);
+// The strip torn off him, rolled up with his colors on the outside (made in Blender: npm run paper-roll in BlankyUI-video).
+const ROLL = `<g id="roll"><image href="media/paper-roll.webp" x="40" y="150" width="150" height="90"/></g>`;
+const img = (id) => `<image id="${id}" preserveAspectRatio="none"/>`;
+const art = document.getElementById("art");
+// #ripc is the tear itself: on load it runs down him from the top, and the roll rides down with it, growing as it rolls.
+art.innerHTML = `<defs><clipPath id="hole"><path d="${HOLE}"/></clipPath><clipPath id="wipe"><rect id="wr" x="-40" y="-112" width="320" height="0"/></clipPath><clipPath id="ripc"><path id="rr" d="M-40 -112H280V330H-40Z"/></clipPath>
+  <filter id="deep" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="3.2"/></filter>
+  <filter id="noise" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence id="nt" type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="1" result="n"/><feColorMatrix in="n" type="matrix" values="2.4 0 0 0 -0.7 0 2.4 0 0 -0.7 0 0 2.4 0 -0.7 0 0 0 0 1" result="cn"/><feGaussianBlur id="nb" in="SourceGraphic" stdDeviation="9" result="b"/><feComposite id="nc" in="b" in2="cn" operator="arithmetic" k1="0" k2="0" k3="1" k4="0"/></filter></defs>
+  ${BASE}<g clip-path="url(#ripc)"><path d="${CORE}" fill="#f1ebdd"/>
+  <g clip-path="url(#hole)"><rect x="-40" y="-112" width="320" height="430" fill="#0a0b0d"/><g id="depth">${img("now")}<g clip-path="url(#wipe)">${img("next")}</g></g>
+  <path id="scan" d="M-40 0H280" stroke="#fff3d6" stroke-width="1.6" opacity="0"/><path d="${HOLE}" fill="none" stroke="#000" stroke-width="7" opacity=".6" filter="url(#deep)" transform="translate(2 1)"/></g></g>${ROLL}`;
+const $ = (id) => document.getElementById(id);
+const put = (el, s) => { el.setAttribute("href", s.src); const pad = s.w * 400 / 1024; el.setAttribute("x", s.x); el.setAttribute("y", s.y - pad); el.setAttribute("width", s.w); el.setAttribute("height", s.w + pad * 2); };
+
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let cur = 0, run = 0, made = 0, auto = !still, heroSeen = true;
+
+// The glow behind the opening and the color of "anything" follow whichever Blanky is in the tear.
+const glows = [...$("glow").children]; let gi = 0;
+const tints = {};
+const tintOf = (s) => (tints[s.id] ??= new Promise((ok) => {
+  const im = new Image();
+  im.onload = () => {
+    const c = document.createElement("canvas"); c.width = c.height = 16;
+    const x = c.getContext("2d"); x.drawImage(im, 0, 0, 16, 16);
+    const d = x.getImageData(0, 0, 16, 16).data; let best = null, score = -1;
+    for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i + 1], b = d[i + 2], hi = Math.max(r, g, b), lo = Math.min(r, g, b), sc = (hi ? (hi - lo) / hi : 0) * hi; if (sc > score) { score = sc; best = [r, g, b]; } }
+    const [r, g, b] = best.map((v) => v / 255), hi = Math.max(r, g, b), lo = Math.min(r, g, b), dd = hi - lo || 1;
+    const h = hi === r ? ((g - b) / dd) % 6 : hi === g ? (b - r) / dd + 2 : (r - g) / dd + 4;
+    ok(score < 40 ? null : `hsl(${Math.round((h * 60 + 360) % 360)} 90% 72%)`);
+  };
+  im.onerror = () => ok(null); im.src = small(s);
+}));
+// The word "anything" is drawn in the same style as the Blanky in the tear (each made in BlankyUI). The real word
+// stays underneath for screen readers and search; the drawing shows once it has loaded.
+const anyArt = {};
+const anyWord = async (s) => {
+  const src = `media/any/${s.id}.webp`;
+  await (anyArt[s.id] ??= new Promise((ok) => { const im = new Image(); im.onload = () => ok(true); im.onerror = () => ok(false); im.src = src; }));
+  if (STYLES[cur] !== s || !(await anyArt[s.id])) return;
+  const el = document.querySelector(".any"); el.style.setProperty("--anyimg", `url(${src})`); el.dataset.style = s.id;
+  el.classList.add("art"); el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap");
+};
+const mood = async (s) => {
+  anyWord(s);
+  const next = glows[gi ^ 1]; next.style.backgroundImage = `url(${small(s)})`;
+  glows[gi].classList.remove("on"); next.classList.add("on"); gi ^= 1;
+  const t = await tintOf(s); document.querySelector(".hero").style.setProperty("--style", t || "var(--amber)");
+};
+
+const mark = (i) => [...$("thumbs").children].forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+const bar = (p) => ($("bar").style.transform = `scaleX(${p})`);
+const playing = (on) => { auto = on; $("play").dataset.on = on; $("play").setAttribute("aria-label", on ? "Pause the changing styles" : "Play the changing styles"); };
+const write = async (i, me) => {
+  const t = STYLES[i].text; cur = i; mark(i); fetchStyle(STYLES[i]);
+  if (!still) for (let n = 1; n < t.length; n++) { if (me !== run) return; $("typed").textContent = t.slice(0, n); await wait(17); }
+  if (me === run) $("typed").textContent = t;
+};
+// Makes the words in the box, whatever is showing. The same style again is drawn afresh from an empty tear.
+async function make(me) {
+  const s = STYLES[cur], LONG = END + 112;
+  $("typed").textContent = s.text;
+  await fetchStyle(s); if (me !== run) return;
+  mood(s);
+  if (still) { put($("now"), s); made = cur; return; }
+  $("now").style.opacity = made === cur ? 0 : 1;
+  put($("next"), s); $("gen").classList.add("busy"); $("scan").setAttribute("opacity", 1);
+  const t0 = performance.now(), D = 780; denoise($("next"), 1000);
+  await new Promise((done) => (function f() {
+    if (me !== run) return done();
+    const p = Math.min(1, (performance.now() - t0) / D), e = 1 - (1 - p) ** 3;
+    bar(p); $("wr").setAttribute("height", e * LONG); $("scan").setAttribute("transform", `translate(0 ${e * LONG - 112})`);
+    p < 1 ? requestAnimationFrame(f) : done();
+  })());
+  if (me !== run) return;
+  put($("now"), s); made = cur; calm();
+}
+// A picture forms out of colored static, like a real render: noise first, then a blur that sharpens into the picture.
+const denoise = (el, ms) => new Promise((done) => {
+  if (still) return done();
+  const nt = $("nt"), nb = $("nb"), nc = $("nc"), t0 = performance.now();
+  el.setAttribute("filter", "url(#noise)");
+  (function f() {
+    const p = Math.min(1, (performance.now() - t0) / ms), q = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+    nt.setAttribute("seed", (Math.random() * 999) | 0);
+    nc.setAttribute("k2", q.toFixed(3)); nc.setAttribute("k3", (1 - q).toFixed(3)); nb.setAttribute("stdDeviation", (9 * (1 - q) ** 1.6).toFixed(2));
+    if (p < 1) requestAnimationFrame(f); else { el.removeAttribute("filter"); done(); }
+  })();
+});
+const calm = () => { $("now").style.opacity = 1; $("wr").setAttribute("height", 0); $("scan").setAttribute("opacity", 0); $("gen").classList.remove("busy"); bar(0); };
+const start = () => { calm(); return ++run; };
+async function pick(i) { const me = start(); await write(i, me); await wait(still ? 0 : 200); if (me === run) await make(me); }
+// Shows each style once, then rests on the first. Any click on the box stops it. It waits while the opening is off screen.
+let tourId = 0;
+async function tour() {
+  const id = ++tourId; // a newer tour (a click on Blanky) takes over from this one
+  for (let k = 0; k < STYLES.length && auto; k++) {
+    while (!heroSeen && auto) await wait(400);
+    if (!auto || id !== tourId) return;
+    await pick((cur + 1) % STYLES.length); const me = run; await wait(2100); if (me !== run || id !== tourId) return;
+  }
+  if (id === tourId) playing(false);
+}
+STYLES.forEach((s, i) => { const b = document.createElement("button"); b.style.backgroundImage = `url(${small(s)})`; b.setAttribute("aria-label", s.text); b.onclick = () => { playing(false); pick(i); }; $("thumbs").append(b); });
+$("gen").onclick = () => { playing(false); make(start()); };
+$("play").onclick = () => { const on = !auto; playing(on); if (on) tour(); else { start(); $("typed").textContent = STYLES[cur].text; if (made !== cur) make(run); } };
+put($("now"), STYLES[0]); $("typed").textContent = STYLES[0].text; mark(0); mood(STYLES[0]);
+// Clicking the big torn Blanky renders the next style straight away and sets the styles playing again.
+(() => {
+  const torn = document.querySelector(".torn");
+  torn.tabIndex = 0; torn.setAttribute("role", "button"); torn.setAttribute("aria-label", "Show Blanky in the next style");
+  const go = () => { if (still) return pick((cur + 1) % STYLES.length); playing(true); tour(); };
+  torn.addEventListener("click", go);
+  torn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+})();
+new IntersectionObserver(([e]) => (heroSeen = e.isIntersecting)).observe($("hero"));
+
+// The first second: the paper tears open down his middle and the roll comes down with it. Then the styles start.
+(async () => {
+  if (still) { $("play").hidden = true; return; }
+  const rr = $("rr"), roll = $("roll");
+  const at = (y, p) => {
+    rr.setAttribute("d", `M-40 -112H280V${(y - 18).toFixed(1)}L150 ${(y - 6).toFixed(1)}L121 ${(y - 1).toFixed(1)}L113 ${y.toFixed(1)}L104 ${(y - 2).toFixed(1)}L76 ${(y - 7).toFixed(1)}L-40 ${(y - 18).toFixed(1)}Z`);
+    const k = 0.3 + 0.7 * p;
+    roll.setAttribute("transform", `translate(115 ${(195 + Math.min(y, END) - END).toFixed(1)}) scale(${k.toFixed(3)}) translate(-115 -195)`); // the tear runs on past the roll; the roll itself stops at its place, no jump back
+    roll.style.opacity = Math.min(1, p * 6);
+  };
+  at(-112, 0);
+  await Promise.race([fetchStyle(STYLES[0]), wait(1200)]);
+  await wait(120);
+  denoise($("now"), 1500);
+  const t0 = performance.now(), D = 950;
+  await new Promise((done) => (function f() {
+    const p = Math.min(1, (performance.now() - t0) / D), e = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
+    at(-112 + e * (END + 112 + 30), e); // runs a little past the roll, so its V point disappears behind it
+    p < 1 ? requestAnimationFrame(f) : done();
+  })());
+  roll.removeAttribute("transform");
+  await wait(650);
+  if (run === 0 && auto) tour();
+})();
+
+// He tilts toward the pointer, and the Blanky inside the tear moves a little the other way, so it looks deep.
+if (!still && matchMedia("(pointer: fine)").matches) {
+  const torn = document.querySelector(".torn"); let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  const step = () => {
+    cx += (tx - cx) * 0.07; cy += (ty - cy) * 0.07;
+    torn.style.setProperty("--ry", (cx * 9).toFixed(2) + "deg"); torn.style.setProperty("--rx", (-cy * 7).toFixed(2) + "deg");
+    $("depth").setAttribute("transform", `translate(${(-cx * 9).toFixed(2)} ${(-cy * 7).toFixed(2)})`);
+    raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002 ? requestAnimationFrame(step) : 0;
+  };
+  $("hero").addEventListener("pointermove", (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; if (!raf) raf = requestAnimationFrame(step); });
+  $("hero").addEventListener("pointerleave", () => { tx = ty = 0; if (!raf) raf = requestAnimationFrame(step); });
+}
+
+// A Windows download is no use on a phone, so there the main button sends the link instead.
+if (/Android|iPhone|iPad|Mobile/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add("phone");
+document.querySelectorAll(".send").forEach((b) => (b.onclick = async () => {
+  const url = location.href.split(/[?#]/)[0], say = b.textContent;
+  if (navigator.share) return navigator.share({ title: "BlankyUI", url }).catch(() => {});
+  try { await navigator.clipboard.writeText(url); b.textContent = "Link copied"; setTimeout(() => (b.textContent = say), 2000); }
+  catch { location.href = `mailto:?subject=BlankyUI&body=${encodeURIComponent(url)}`; }
+}));
+
+const press = (row, on) => [...row.children].forEach((x) => x.setAttribute("aria-pressed", x === on));
+
+// The torn edge of a compare box: a ragged line along --x, and the paper's pale fibers on the torn side.
+function tear(box) {
+  const was = box.querySelector(".was"), fib = box.querySelector(".fiber"), right = box.dataset.top === "right", pts = [];
+  let d = 0, w = 5;
+  for (let y = -1; y <= 101; y += 0.7) {
+    d = (d + (rnd() - 0.5) * 3.4) * 0.93; w = Math.min(10, Math.max(2.5, w + (rnd() - 0.5) * 2.2));
+    pts.push([Math.sin(y / 4.3) * 2.6 + d + (rnd() - 0.5) * 1.4, y, w]);
+  }
+  const at = ([x, y], dx = 0) => `calc(var(--x) + ${(x + dx).toFixed(1)}px) ${y.toFixed(1)}%`;
+  const line = pts.map((p) => at(p)).join(",");
+  was.style.clipPath = right ? `polygon(${line},100% 101%,100% -1%)` : `polygon(0 -1%,${line},0 101%)`;
+  fib.style.clipPath = `polygon(${line},${[...pts].reverse().map((p) => at(p, (right ? -1 : 1) * p[2])).join(",")})`;
+}
+// A drag-to-compare box; it sweeps in by itself the first time it's on screen.
+function compare(box, { from = 100, to = 42, low = 0, high = 100, ms = 1600, when = 0.55, wait = 0, swing = null, follow = false, say = (v) => `${Math.round(v)}% before` } = {}) {
+  const range = box.querySelector("input"), a = box.querySelector(".tag.a"), b = box.querySelector(".tag.b");
+  let at = 50, frame = 0;
+  tear(box);
+  const set = (v) => { at = Math.min(high, Math.max(low, v)); range.value = at; range.setAttribute("aria-valuetext", say(at)); box.style.setProperty("--x", at + "%"); if (a) a.style.opacity = at < 14 ? 0 : 1; if (b) b.style.opacity = at > 86 ? 0 : 1; };
+  const glide = (from, to, ms) => {
+    cancelAnimationFrame(frame);
+    if (still) return set(to);
+    const t0 = performance.now();
+    (function f() { const p = Math.min(1, (performance.now() - t0) / ms), e = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2; set(from + (to - from) * e); if (p < 1) frame = requestAnimationFrame(f); })();
+  };
+  const under = (e) => { const r = box.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 100; };
+  // With swing set, it keeps gliding back and forth by itself while on screen, so someone who only scrolls past still
+  // sees both sides. Touching it stops that for good.
+  let held = false, onScreen = false, swingTimer = 0;
+  const stopSwing = () => { held = true; clearInterval(swingTimer); };
+  let lastScroll = 0;
+  if (swing && !still) {
+    let side = 0;
+    swingTimer = setInterval(() => { if (held || !onScreen || document.hidden || performance.now() - lastScroll < 700) return; side = 1 - side; glide(at, swing[side], 1500); }, 2700);
+    new IntersectionObserver(([e]) => (onScreen = e.isIntersecting), { threshold: 0.4 }).observe(box);
+  }
+  // With follow set, the divider moves with the page: it starts on the before side as the box comes up, sits in the
+  // middle when the box fills the screen, and moves to the after side as it leaves. Scrolling back reverses it.
+  if (follow && !still) {
+    let raf = 0;
+    addEventListener("scroll", () => { if (held || raf) return; raf = requestAnimationFrame(() => {
+      raf = 0; const r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = (innerHeight - r.top) / (innerHeight + r.height); cancelAnimationFrame(frame); lastScroll = performance.now(); set(100 - p * 100);
+    }); }, { passive: true });
+  }
+  box.onpointerdown = (e) => { if (e.button) return; stopSwing(); box.setPointerCapture(e.pointerId); glide(at, under(e), 180); };
+  box.onpointermove = (e) => { if (box.hasPointerCapture(e.pointerId)) { cancelAnimationFrame(frame); set(under(e)); } };
+  range.oninput = () => { stopSwing(); cancelAnimationFrame(frame); set(+range.value); };
+  range.min = low; range.max = high; set(still ? to : from);
+  if (!follow || still) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); setTimeout(() => glide(from, to, ms), wait); } }, { threshold: when }).observe(box);
+  return glide;
+}
+const sweep = compare($("cmp"), { from: 100, to: 38, ms: 1900, swing: [14, 86], follow: true });
+// A stitched seam, like Blanky's blanket, at the top of every section after the opening (critique, Dec 19:
+// it replaced drifting contour lines and floating rings that did no job and competed with the demos).
+document.querySelectorAll(".sec").forEach((sec, si) => { if (si === 0 || sec.id === "change") return; const i = document.createElement("i"); i.className = "seam"; i.setAttribute("aria-hidden", "true"); sec.prepend(i); });
+// ComfyUI under BlankyUI: the window floats and leans toward the pointer. Moving over it melts holes in it like goo,
+// showing ComfyUI underneath; the goo closes up again by itself. Scrolling it into view, blobs swell and part over
+// the left half, then close as the window settles.
+(() => {
+  const box = $("float"), tilt = $("tilt"), cv = $("paint"), over = tilt.querySelector(".over"), btn = $("peek");
+  const ctx = cv.getContext("2d");
+  // The goo is drawn small (soft circles, blurred, then cut at a threshold so neighbours melt together) and
+  // scaled up as the hole in the BlankyUI picture.
+  // The goo is a field worked out on a small grid: every blob is a jelly-bean shape (stretched along the way you
+  // move, wobbling at the edge) and blobs near each other melt together. The hole is the part of the field over a
+  // threshold; its outline is traced as a smooth thin line at full size.
+  const MW = 240, MH = 135, g = document.createElement("canvas"), F = new Float32Array(MW * MH), hole = new ImageData(MW, MH);
+  g.width = MW; g.height = MH;
+  const gx = g.getContext("2d");
+  let ready = false, last = null, shown = false, auto = 0, touched = false, looping = false, scrollGoo = 0;
+  let rx = 0, ry = 0, tx = 0, ty = 0, tilting = false, sweepIfReady = () => {};
+  const blobs = []; let travel = 0;
+  const fit = () => { const d = Math.max(1.5, Math.min(devicePixelRatio || 1, 2)); cv.width = Math.round(tilt.offsetWidth * d); cv.height = Math.round(tilt.offsetHeight * d); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; if (ready) draw(performance.now()); };
+  const full = () => { ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; ctx.drawImage(over, 0, 0, cv.width, cv.height); };
+  const start = () => { if (ready) return; ready = true; fit(); tilt.classList.add("live"); sweepIfReady(); };
+  over.complete && over.naturalWidth ? start() : over.addEventListener("load", start, { once: true });
+  addEventListener("resize", fit);
+  // Scroll blobs: where they sit (as parts of the width and height) and how big they swell.
+  const PARTS = [[0.16, 0.32, 1], [0.36, 0.62, 1.25], [0.22, 0.86, 0.8], [0.06, 0.58, 0.9], [0.48, 0.24, 0.7], [0.5, 0.86, 0.55]];
+  const T = 0.3;
+  const stamp = (cx, cy, R, ang, ax, ay, w1, p1, w2, p2, now) => {
+    const ext = R * Math.max(ax, ay) * 1.3, x0 = Math.max(0, Math.floor(cx - ext)), x1 = Math.min(MW - 1, Math.ceil(cx + ext)), y0 = Math.max(0, Math.floor(cy - ext)), y1 = Math.min(MH - 1, Math.ceil(cy + ext));
+    const co = Math.cos(ang), si = Math.sin(ang), wob = now * 0.0009, c1 = Math.cos(p1 + wob), s1 = Math.sin(p1 + wob), c2 = Math.cos(p2 - wob), s2 = Math.sin(p2 - wob), lim = R * R * 1.7;
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const dx = x - cx, dy = y - cy, u = (dx * co + dy * si) / ax, v = (-dx * si + dy * co) / ay, d2 = u * u + v * v;
+      if (d2 > lim) continue;
+      // Edge wobble: three and two lobes around the bean, from the direction (u, v) without trig per cell.
+      const n = Math.sqrt(d2) || 1, c = u / n, sn = v / n, c3 = 4 * c * c * c - 3 * c, s3 = 3 * sn - 4 * sn * sn * sn, c2a = c * c - sn * sn, s2a = 2 * c * sn;
+      const rr = R * (1 + w1 * (s3 * c1 + c3 * s1) + w2 * (s2a * c2 + c2a * s2)), q = d2 / (rr * rr);
+      if (q < 1) F[y * MW + x] += (1 - q) * (1 - q);
+    }
+  };
+  function draw(now) {
+    F.fill(0);
+    let any = false;
+    for (let i = blobs.length - 1; i >= 0; i--) {
+      const b = blobs[i], p = (now - b.t) / b.life;
+      if (p >= 1) { blobs.splice(i, 1); continue; }
+      const e = Math.min(1, (now - b.t) / 220), grow = 0.55 + 0.45 * (1 - (1 - e) * (1 - e)), R = b.r * MW * 1.9 * Math.pow(1 - p, 0.75) * grow;
+      stamp(b.x * MW, b.y * MH, R, b.a, b.ax, b.ay, b.w1, b.p1, b.w2, b.p2, now); any = true;
+    }
+    if (scrollGoo > 0.01) {
+      PARTS.forEach(([x, y, k], i) => stamp((x + 0.025 * Math.sin(now / 900 + i)) * MW, (y + 0.03 * Math.cos(now / 760 + i * 2)) * MH, 0.3 * k * scrollGoo * MW, i * 1.1 + now / 4000, 1.35, 0.85, 0.12, i, 0.07, i * 2, now));
+      any = true;
+    }
+    full();
+    if (any) {
+      const d = hole.data;
+      for (let p = 0, i = 3; p < F.length; p++, i += 4) d[i] = Math.max(0, Math.min(255, (F[p] - T) * 2600));
+      gx.putImageData(hole, 0, 0);
+      ctx.globalCompositeOperation = "destination-out"; ctx.drawImage(g, 0, 0, cv.width, cv.height);
+      ctx.globalCompositeOperation = "source-over";
+      const sx = cv.width / MW, sy = cv.height / MH, X = (x) => (x + 0.5) * sx, Y = (y) => (y + 0.5) * sy;
+      ctx.beginPath();
+      for (let j = 0; j < MH - 1; j++) for (let i = 0; i < MW - 1; i++) {
+        const A = F[j * MW + i], B = F[j * MW + i + 1], C = F[(j + 1) * MW + i + 1], E = F[(j + 1) * MW + i];
+        const k = (A > T ? 8 : 0) | (B > T ? 4 : 0) | (C > T ? 2 : 0) | (E > T ? 1 : 0);
+        if (k === 0 || k === 15) continue;
+        const top = () => [i + (T - A) / (B - A), j], right = () => [i + 1, j + (T - B) / (C - B)], bot = () => [i + (T - E) / (C - E), j + 1], left = () => [i, j + (T - A) / (E - A)];
+        const seg = (p, q) => { ctx.moveTo(X(p[0]), Y(p[1])); ctx.lineTo(X(q[0]), Y(q[1])); };
+        switch (k) {
+          case 1: case 14: seg(left(), bot()); break;
+          case 2: case 13: seg(bot(), right()); break;
+          case 3: case 12: seg(left(), right()); break;
+          case 4: case 11: seg(top(), right()); break;
+          case 6: case 9: seg(top(), bot()); break;
+          case 7: case 8: seg(left(), top()); break;
+          case 5: seg(top(), right()); seg(left(), bot()); break;
+          case 10: seg(left(), top()); seg(bot(), right()); break;
+        }
+      }
+      ctx.lineWidth = Math.max(1.5, cv.width / tilt.offsetWidth * 1.6); ctx.lineCap = ctx.lineJoin = "round"; ctx.strokeStyle = "#ffc94f"; ctx.stroke();
+    }
+    box.classList.toggle("peeking", any || shown);
+    return any;
+  }
+  const loop = (now) => { if (shown) { looping = false; return; } if (draw(now)) requestAnimationFrame(loop); else looping = false; };
+  const kick = () => { if (!looping && ready && !shown) { looping = true; requestAnimationFrame(loop); } };
+  // A move leaves a trail of goo blobs, closer together the faster you go.
+  const stroke = (x, y) => {
+    if (!ready || shown) return;
+    const now = performance.now(), dx = last ? x - last[0] : 0, dy = last ? y - last[1] : 0, ang = Math.atan2(dy * 0.5625, dx);
+    // The trail swells and thins as it goes, like poured jelly: a slow wave plus a little chance.
+    travel += Math.hypot(dx, dy * 0.5625);
+    const swell = 0.85 + 0.28 * Math.sin(travel * 9) + 0.1 * Math.sin(travel * 23 + 1.3);
+    const add = (px, py) => { blobs.push({ x: px, y: py, r: (0.04 + Math.random() * 0.008) * swell, a: ang + (Math.random() - 0.5) * 0.6, ax: 1.25 + Math.random() * 0.5, ay: 0.7 + Math.random() * 0.25,
+      w1: 0.08 + Math.random() * 0.1, p1: Math.random() * 6.3, w2: 0.04 + Math.random() * 0.07, p2: Math.random() * 6.3, t: now, life: still ? 400 : 900 + Math.random() * 600 }); if (blobs.length > 90) blobs.shift(); };
+    if (last) { const n = Math.min(8, Math.ceil(Math.hypot(dx, dy * 0.5625) / 0.03)); for (let i = 1; i <= n; i++) add(last[0] + (dx * i) / n, last[1] + (dy * i) / n); }
+    else add(x, y);
+    last = [x, y]; kick();
+  };
+  const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+  tilt.addEventListener("pointermove", (e) => { touched = true; cancelAnimationFrame(auto); stroke(...at(e)); });
+  tilt.addEventListener("pointerleave", () => (last = null));
+  tilt.addEventListener("pointerup", () => (last = null));
+  // The lean follows the pointer anywhere over the section, and eases back when it leaves.
+  if (!still) {
+    const lean = () => { rx += (tx - rx) * 0.08; ry += (ty - ry) * 0.08; tilt.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`; if (Math.abs(tx - rx) + Math.abs(ty - ry) > 0.02) requestAnimationFrame(lean); else tilting = false; };
+    const aim = (x, y) => { tx = x; ty = y; if (!tilting) { tilting = true; requestAnimationFrame(lean); } };
+    $("nodes").addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const r = tilt.getBoundingClientRect(); aim(-((e.clientY - r.top) / r.height - 0.5) * 9, ((e.clientX - r.left) / r.width - 0.5) * 14); });
+    $("nodes").addEventListener("pointerleave", () => aim(0, 0));
+    // The first time it's on screen, an unseen pointer wanders across once to show the idea.
+    let seen = false, swept = false;
+    sweepIfReady = () => {
+      if (!seen || !ready || swept) return; swept = true;
+      setTimeout(() => {
+        if (touched) return;
+        const t0 = performance.now();
+        (function f(t) { if (touched) return; const p = Math.min(1, (t - t0) / 2600); stroke(0.18 + 0.64 * p, 0.5 + 0.22 * Math.sin(p * Math.PI * 2.2)); if (p < 1) auto = requestAnimationFrame(f); else last = null; })(t0);
+      }, 600);
+    };
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { seen = true; o.disconnect(); sweepIfReady(); } }, { threshold: 0.6 }).observe(tilt);
+    // Scrolling it into view: the goo swells over the left half, then closes as the window settles.
+    let rq = 0;
+    const swell = () => { rq = 0; const r = $("nodes").getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) { scrollGoo = 0; return; }
+      const k = Math.min(1, Math.max(0, (innerHeight - r.top) / innerHeight)); scrollGoo = Math.pow(Math.sin(k * Math.PI), 1.4); if (scrollGoo > 0.01) kick(); };
+    addEventListener("scroll", () => { if (!rq) rq = requestAnimationFrame(swell); }, { passive: true });
+  }
+  // For keyboards, screen readers and anyone who'd rather not brush: show the whole ComfyUI screen, then back.
+  btn.onclick = () => {
+    shown = !shown; btn.setAttribute("aria-pressed", shown); btn.textContent = shown ? "Back to BlankyUI" : "Show what’s underneath";
+    box.classList.toggle("peeking", shown); last = null;
+    if (shown) { ctx.clearRect(0, 0, cv.width, cv.height); over.style.visibility = "hidden"; } else { over.style.visibility = ""; blobs.length = 0; draw(performance.now()); }
+  };
+})();
+
+// Just say what to change: each button shows its picture.
+const says = [...$("says").children];
+says.forEach((b, i) => {
+  const words = document.createElement("span"); words.className = "words"; words.append(...b.childNodes);
+  const short = document.createElement("span"); short.className = "short"; short.textContent = b.dataset.short || "";
+  b.append(short, words);
+  const say = () => { $("said").textContent = "\u201C" + words.textContent.trim() + "\u201D"; };
+  if (b.getAttribute("aria-pressed") === "true") say();
+  b.show = async () => {
+    press($("says"), b); say();
+    const im = new Image(); im.srcset = b.dataset.srcset; im.sizes = "100vw"; im.src = b.dataset.src;
+    await im.decode().catch(() => {}); if (b.getAttribute("aria-pressed") !== "true") return;
+    $("after").srcset = b.dataset.srcset; $("after").src = b.dataset.src; $("after").alt = b.dataset.alt; sweep(100, 30, 900);
+  };
+  b.onclick = () => { saysChosen = true; $("said").setAttribute("aria-live", "polite"); b.show(); };
+});
+// On its own it moves through the three requests while on screen, until someone picks one.
+let saysChosen = false;
+if (!still) {
+  let seen = false;
+  $("said").setAttribute("aria-live", "off");
+  new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.5 }).observe($("cmp"));
+  setInterval(() => { if (saysChosen || !seen || document.hidden) return; const at = says.findIndex((b) => b.getAttribute("aria-pressed") === "true"); says[(at + 1) % says.length].show(); }, 5400);
+}
+
+
+// The picture wall: a tap shows a picture's words (pointing at it does the same on a computer).
+$("pics").onclick = (e) => { const b = e.target.closest(".pic"); if (!b) return; const on = b.getAttribute("aria-pressed") !== "true"; [...$("pics").children].forEach((x) => x.setAttribute("aria-pressed", x === b && on)); };
+// Jelly buttons, the same as in the app: as the mouse comes near, the button's edge bulges out to meet it; with the
+// mouse on it, the near edge is pushed out a little; leaving, it clings and stretches, then lets go and springs back.
+// The shape is drawn behind the label, so the layout never moves. Mouse only, and not with reduced motion.
+if (!still && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const NEAR = 150, SPREAD = 26, INSIDE = 0.3, SQUISH = 1.5, STIFF = 260, DAMP = 11, N = 72;
+  const outline = (w, h, r) => {
+    r = Math.min(r, w / 2, h / 2);
+    const sw = w - 2 * r, sh = h - 2 * r, arc = (Math.PI / 2) * r, total = 2 * sw + 2 * sh + 4 * arc, pts = [];
+    for (let i = 0; i < N; i++) {
+      let d = (i / N) * total; const seg = (len) => (d <= len ? true : ((d -= len), false));
+      if (seg(sw)) pts.push({ x: r + d, y: 0, nx: 0, ny: -1 });
+      else if (seg(arc)) { const a = -Math.PI / 2 + d / r; pts.push({ x: w - r + Math.cos(a) * r, y: r + Math.sin(a) * r, nx: Math.cos(a), ny: Math.sin(a) }); }
+      else if (seg(sh)) pts.push({ x: w, y: r + d, nx: 1, ny: 0 });
+      else if (seg(arc)) { const a = d / r; pts.push({ x: w - r + Math.cos(a) * r, y: h - r + Math.sin(a) * r, nx: Math.cos(a), ny: Math.sin(a) }); }
+      else if (seg(sw)) pts.push({ x: w - r - d, y: h, nx: 0, ny: 1 });
+      else if (seg(arc)) { const a = Math.PI / 2 + d / r; pts.push({ x: r + Math.cos(a) * r, y: h - r + Math.sin(a) * r, nx: Math.cos(a), ny: Math.sin(a) }); }
+      else if (seg(sh)) pts.push({ x: 0, y: h - r - d, nx: -1, ny: 0 });
+      else { const a = Math.PI + Math.min(d, arc) / r; pts.push({ x: r + Math.cos(a) * r, y: r + Math.sin(a) * r, nx: Math.cos(a), ny: Math.sin(a) }); }
+    }
+    return pts;
+  };
+  const smooth = (p) => { const mid = (a, b) => `${((a.x + b.x) / 2).toFixed(2)} ${((a.y + b.y) / 2).toFixed(2)}`; let d = `M ${mid(p[p.length - 1], p[0])}`; for (let i = 0; i < p.length; i++) d += ` Q ${p[i].x.toFixed(2)} ${p[i].y.toFixed(2)} ${mid(p[i], p[(i + 1) % p.length])}`; return d + " Z"; };
+  const jelly = (el, REACH = 14) => {
+    const cs = getComputedStyle(el), RADIUS = parseFloat(cs.borderTopLeftRadius) || 10;
+    const bw = parseFloat(cs.borderTopWidth) || 0;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", "jelly"); svg.append(path); el.prepend(svg);
+    // The shape takes over the button's own fill and edge. They're read with the shape off for a moment, so a pressed
+    // or pointed-at button's own colors carry over too.
+    const colors = () => { el.classList.add("jread"); el.classList.remove("jellied"); const c = getComputedStyle(el), f = c.backgroundColor, e = c.borderTopColor, w = parseFloat(c.borderTopWidth) || 0; el.classList.add("jellied"); el.classList.remove("jread");
+      el.style.setProperty("--jf", f); el.style.setProperty("--js", w ? e : "transparent"); path.style.strokeWidth = w || bw; };
+    colors();
+    new MutationObserver(colors).observe(el, { attributes: true, attributeFilter: ["aria-pressed"] });
+    el.addEventListener("pointerenter", () => requestAnimationFrame(colors)); el.addEventListener("pointerleave", () => requestAnimationFrame(colors));
+    el.addEventListener("focus", colors); el.addEventListener("blur", colors);
+    let base = outline(el.offsetWidth, el.offsetHeight, RADIUS);
+    const px = new Float32Array(N), py = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N);
+    let mode = "none", pull = 0, cx = 0, cy = 0, wasInside = false, letGo = false, raf = 0, last = 0;
+    const STICK = REACH * 2.5;
+    const target = (i) => {
+      if (mode === "none") return [0, 0];
+      const p = base[i], dx = cx - p.x, dy = cy - p.y, d = Math.hypot(dx, dy) || 1, near = Math.exp(-((d / SPREAD) ** 2) * 0.35);
+      if (mode === "inside") { const push = INSIDE * REACH * near; return [p.nx * push, p.ny * push]; }
+      const reach = mode === "cling" ? Math.min(STICK + 4, d * 0.95) * near : Math.min(REACH, d * 0.7) * near * pull;
+      const squish = SQUISH * (1 - near) * (mode === "cling" ? 1 : pull);
+      return [(dx / d) * reach - p.nx * squish, (dy / d) * reach - p.ny * squish];
+    };
+    const draw = () => { let most = 0; const pts = base.map((p, i) => { most = Math.max(most, Math.abs(px[i]) + Math.abs(py[i])); return { x: p.x + px[i], y: p.y + py[i] }; }); path.setAttribute("d", smooth(most < 0.01 ? outline(el.offsetWidth, el.offsetHeight, RADIUS) : pts)); };
+    const step = (now) => {
+      const dt = Math.min(0.033, (now - last) / 1000 || 0.016); last = now; let moving = false;
+      for (let i = 0; i < N; i++) { const [tx, ty] = target(i); vx[i] += ((tx - px[i]) * STIFF - vx[i] * DAMP) * dt; vy[i] += ((ty - py[i]) * STIFF - vy[i] * DAMP) * dt; px[i] += vx[i] * dt; py[i] += vy[i] * dt; if (Math.abs(tx - px[i]) > 0.01 || Math.abs(ty - py[i]) > 0.01 || Math.abs(vx[i]) > 0.01 || Math.abs(vy[i]) > 0.01) moving = true; }
+      draw(); raf = moving ? requestAnimationFrame(step) : 0;
+    };
+    const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+    addEventListener("pointermove", (e) => {
+      if (!el.offsetParent || getComputedStyle(el).visibility === "hidden") return;
+      const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      const d = Math.hypot(x - Math.max(0, Math.min(x, r.width)), y - Math.max(0, Math.min(y, r.height)));
+      const other = e.target?.closest?.(".jellied"), mine = !other || other === el, prev = mode;
+      if (!mine) { mode = "none"; wasInside = false; }
+      else if (d === 0) { mode = "inside"; wasInside = true; letGo = false; }
+      else if (wasInside && d < STICK) mode = "cling";
+      else { if (wasInside) { wasInside = false; letGo = true; } if (letGo && d >= NEAR) letGo = false; mode = !letGo && d < NEAR ? "near" : "none"; pull = 1 - d / NEAR; }
+      if (mode !== "none") { cx = x; cy = y; }
+      if (mode !== "none" || prev !== "none") kick();
+    }, { passive: true });
+    const gone = () => { const was = mode; mode = "none"; wasInside = false; letGo = false; if (was !== "none") kick(); };
+    document.documentElement.addEventListener("mouseleave", gone); addEventListener("blur", gone);
+    new ResizeObserver(() => { base = outline(el.offsetWidth, el.offsetHeight, RADIUS); draw(); }).observe(el);
+    draw();
+  };
+  document.querySelectorAll(".get, .acts .dl, .acts .beta, #peek, .cards button, .says button, #play, .mf-go").forEach((el) => jelly(el, el.closest(".says") ? 10 : 14));
+}
+
+// Will it run: each answer is short and big, with its own Blanky picture. On its own it steps through the four
+// memory sizes until someone picks one; pointing at the cards pauses it.
+(() => {
+  const cards = $("cards"), answer = $("answer"), btns = [...cards.children];
+  const show = (b, i) => {
+    const { yes, why, src, alt } = b.dataset;
+    press(cards, b);
+    answer.innerHTML = `<div><h3>${yes}</h3>` + (why ? `<p>${why}</p>` + (i < 4 ? `<p class="note">Every model in the app is labeled for your computer, so you know before you download.</p>` : "")
+      : "<ol><li>Press <b>Ctrl + Shift + Esc</b> to open Task Manager.</li><li>Choose <b>Performance</b>, then <b>GPU</b>. If there are two, pick the one with more Dedicated GPU memory.</li><li>Read the second number beside <b>Dedicated GPU memory</b>.</li></ol>") + "</div>"
+      + (src ? `<figure class="pc"><img src="${src}" alt="${alt}" /></figure>`
+        : `<picture class="tm"><source media="(max-width:640px)" srcset="media/task-manager-phone.webp" /><img src="media/task-manager.webp" width="784" height="519" alt="Task Manager with the graphics card chosen. A green arrow points at Dedicated GPU memory. The second number there is the card’s memory." /></picture>`);
+  };
+  let at = 0, timer = 0, chosen = false, over = false, seen = false;
+  btns.forEach((b, i) => (b.onclick = () => { chosen = true; clearInterval(timer); answer.setAttribute("aria-live", "polite"); show(b, i); }));
+  if (still) return;
+  btns.forEach((b) => b.dataset.src && (new Image().src = b.dataset.src));
+  const tick = () => { if (chosen || over || !seen) return; at = (at + 1) % 4; show(btns[at], at); };
+  answer.setAttribute("aria-live", "off");
+  cards.addEventListener("pointerenter", () => (over = true)); cards.addEventListener("pointerleave", () => (over = false));
+  cards.addEventListener("focusin", () => { chosen = true; clearInterval(timer); answer.setAttribute("aria-live", "polite"); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !chosen && !timer) timer = setInterval(tick, 3200); }, { threshold: 0.4 }).observe(answer);
+})();
+
+// Sections melt into each other: the top of each one fades in from the color above. (The paper tear stays with
+// Blanky at the top and the before-and-after swipe.)
+document.querySelectorAll(".rip-top").forEach((sec) => {
+  const above = getComputedStyle(sec.previousElementSibling).backgroundColor;
+  if (above === getComputedStyle(sec).backgroundColor) return;
+  const i = document.createElement("i"); i.className = "blend"; i.setAttribute("aria-hidden", "true");
+  i.style.background = `linear-gradient(${above}, ${above.replace("rgb(", "rgba(").replace(")", ", 0)")})`;
+  sec.prepend(i);
+});
+
+// The parade: thirty Blankys from last night, in two lanes going opposite ways. It only moves while it's on screen.
+(() => {
+  const ids = ["002", "006", "009", "011", "015", "017", "021", "027", "029", "034", "036", "046", "048", "053", "054", "056", "064", "065", "070", "031", "072", "080", "084", "090", "092", "099", "003", "007", "013", "039"];
+  const lanes = $("parade").children, half = ids.length / 2;
+  [...lanes].forEach((lane, k) => { const mine = ids.slice(k * half, (k + 1) * half), html = mine.map((n) => `<span class="face"><img class="c" src="media/blankys/b${n}.webp" width="280" height="280" loading="lazy" alt="" /><img class="l" data-src="media/blankys/b${n}-l.webp" alt="" /><img class="r" data-src="media/blankys/b${n}-r.webp" alt="" /></span>`).join(""); lane.innerHTML = html + html; });
+  new IntersectionObserver(([e]) => $("join").classList.toggle("run", e.isIntersecting)).observe($("parade"));
+  // The crowd watches you: every Blanky looks toward the pointer (or the last tap). Their "looking left" and
+  // "looking right" pictures were made in BlankyUI from each one, and load as the parade comes near.
+  const faces = [...$("parade").querySelectorAll(".face")];
+  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect();
+    faces.forEach((f) => f.querySelectorAll("img[data-src]").forEach((im) => { im.onerror = () => im.remove(); im.src = im.dataset.src; }));
+  }, { rootMargin: "800px 0px" }).observe($("parade"));
+  let px = -1, raf = 0, near = false;
+  new IntersectionObserver(([e]) => (near = e.isIntersecting)).observe($("parade"));
+  const look = () => {
+    raf = 0; if (!near) return;
+    faces.forEach((f) => { const r = f.getBoundingClientRect(); if (r.right < 0 || r.left > innerWidth) return; const d = px - (r.left + r.width / 2), side = px < 0 ? "" : d < -r.width * 0.35 ? "l" : d > r.width * 0.35 ? "r" : "";
+      f.classList.toggle("look-l", side === "l"); f.classList.toggle("look-r", side === "r"); });
+  };
+  const aim = (e) => { px = e.clientX; if (!raf) raf = requestAnimationFrame(look); };
+  addEventListener("pointermove", (e) => e.pointerType === "mouse" && aim(e), { passive: true });
+  addEventListener("pointerdown", aim, { passive: true });
+  addEventListener("scroll", () => { if (px >= 0 && !raf) raf = requestAnimationFrame(look); }, { passive: true });
+  if (!still) setInterval(() => { if (near && px >= 0 && !raf) raf = requestAnimationFrame(look); }, 250);
+})();
+
+// One turn of the wheel glides on to the next section. Only on a computer, only with a mouse wheel (or a firm
+// touchpad swipe), and only from sections that fit one screen: tall ones (Will it run?, the wall, Questions) scroll freely
+// until the next one-screen section is almost there. It never pulls back against the way you scrolled.
+(() => {
+  if (still) return;
+  const fits = matchMedia("(min-width: 1024px) and (min-height: 640px)"), secs = [...document.querySelectorAll(".hero, .sec")];
+  let dir = 0, timer = 0, big = false, gliding = false;
+  const one = (s) => s.matches(".hero, .snap");
+  const settle = () => {
+    const firm = big; big = false;
+    if (!fits.matches || gliding || !firm) return;
+    const y = scrollY, h = innerHeight, i = secs.findIndex((s) => s.offsetTop <= y + 1 && s.offsetTop + s.offsetHeight > y + 1);
+    if (i < 0) return;
+    const cur = secs[i], next = secs[i + 1], top = cur.offsetTop;
+    let to;
+    if (one(cur)) to = dir > 0 ? next?.offsetTop : y - top > 2 ? top : undefined;
+    else if (dir > 0 && next && one(next) && next.offsetTop - y < h * 0.3) to = next.offsetTop;
+    if (to === undefined || Math.abs(to - y) < 2) return;
+    gliding = true; scrollTo({ top: to, behavior: "smooth" });
+    const done = () => { gliding = false; removeEventListener("scrollend", done); };
+    addEventListener("scrollend", done); setTimeout(done, 1200);
+  };
+  addEventListener("wheel", (e) => {
+    if (e.ctrlKey || !e.deltaY) return;
+    dir = Math.sign(e.deltaY); if (Math.abs(e.deltaY) >= 40 || e.deltaMode) big = true;
+    clearTimeout(timer); timer = setTimeout(settle, 160);
+  }, { passive: true });
+})();
+
+// The film: press play, and it starts from the top with its own controls. Scrolling away pauses it; at the end the cover comes back.
+(() => { const v = $("sizzle"), box = $("reel"); if (!v) return;
+  const id = box.dataset.youtube, YT = "https://www.youtube-nocookie.com"; let frame = null;
+  const tell = (m) => frame?.contentWindow?.postMessage(JSON.stringify(m), YT);
+  const cover = () => { if (document.fullscreenElement) document.exitFullscreen(); frame?.remove(); frame = null; v.controls = false; box.classList.remove("on"); };
+  $("filmgo").onclick = () => { box.classList.add("on");
+    if (!id) { v.controls = true; v.play().catch(() => {}); v.focus({ preventScroll: true }); return; }
+    frame = Object.assign(document.createElement("iframe"), { title: "The BlankyUI film", allow: "autoplay; fullscreen; encrypted-media; picture-in-picture", allowFullscreen: true, referrerPolicy: "strict-origin-when-cross-origin",
+      src: `${YT}/embed/${id}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}` });
+    frame.onload = () => tell({ event: "listening", id: 1 });
+    box.append(frame); frame.focus({ preventScroll: true }); };
+  v.onended = () => { cover(); v.load(); };
+  // YouTube says when the film has ended (0).
+  addEventListener("message", (e) => { if (!frame || e.origin !== YT || e.source !== frame.contentWindow) return;
+    try { const d = JSON.parse(e.data); if ((d.event === "onStateChange" ? d.info : d.info?.playerState) === 0) cover(); } catch {} });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting || document.fullscreenElement) return; v.pause(); tell({ event: "command", func: "pauseVideo", args: [] }); }, { threshold: 0.15 }).observe(box); })();
+
+// The balloon clip plays only while it's on screen, and not at all with reduced motion (the poster shows instead).
+(() => { const v = $("balloon"); if (!v || still) return;
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause(); }, { threshold: 0.35 }).observe(v); })();
+
+addEventListener("scroll", () => $("top").classList.toggle("moved", scrollY > 8), { passive: true });
+new IntersectionObserver(([e]) => $("top").classList.toggle("on", !e.isIntersecting), { rootMargin: "-64px 0px 0px" }).observe($("hero"));
+
+// Scroll motion, loaded after the page is up: headings rise word by word, pictures grow into the screen,
+// and things move at slightly different speeds. None of it runs with reduced motion, and the page works without it.
+if (!still) addEventListener("load", () => (window.requestIdleCallback || setTimeout)(async () => {
+  const load = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+  try { await load("https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"); await load("https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"); } catch { return; }
+  gsap.registerPlugin(ScrollTrigger);
+  const wide = matchMedia("(min-width: 1024px)").matches, below = (el) => el.getBoundingClientRect().top > innerHeight;
+  // Headings: each word rises out of a slot.
+  // A plain observer, not a scroll trigger, so a menu-link jump still shows them.
+  const rise = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rise.unobserve(e.target); } }));
+  // Belt and braces: a cheap scroll check too, in case a browser holds the observer back.
+  const riseCheck = () => document.querySelectorAll(".rise:not(.in)").forEach((h) => { const r = h.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { h.classList.add("in"); rise.unobserve(h); } });
+  addEventListener("scroll", riseCheck, { passive: true });
+  document.querySelectorAll(".sec h2").forEach((h) => {
+    if ([...h.childNodes].some((n) => n.nodeType === 1 && !n.classList.contains("bu") && !n.classList.contains("ln"))) return;
+    const wrapWords = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) { const frag = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach((t) => { if (!t) return; if (/^\s+$/.test(t)) return frag.append(t); const w = document.createElement("span"); w.className = "w"; w.innerHTML = `<span></span>`; w.firstChild.textContent = t; frag.append(w); }); n.replaceWith(frag); }
+      else if (n.classList.contains("ln")) wrapWords(n);
+      else { const w = document.createElement("span"); w.className = "w"; n.replaceWith(w); const inner = document.createElement("span"); w.append(inner); inner.append(n); }
+    });
+    wrapWords(h);
+    if (!below(h)) return;
+    // Headings simply sit there now (critique, Dec 19: every heading rising in word by word read as a template).
+  });
+  if (wide) {
+    // The full-screen pictures arrive as a card and grow to fill the screen.
+    gsap.fromTo("#cmp", { clipPath: "inset(8% 7% 8% 7% round 32px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: "#change", start: "top bottom", end: "top top", scrub: true } });
+    gsap.fromTo("#float", { scale: 0.9, y: 60 }, { scale: 1, y: 0, ease: "none", scrollTrigger: { trigger: "#float", start: "top bottom", end: "center center", scrub: true } });
+    // It all happens / on your computer: the two lines slide apart as you pass.
+    const ln = document.querySelectorAll(".huge .ln");
+    gsap.fromTo(ln[0], { xPercent: -6 }, { xPercent: 4, ease: "none", scrollTrigger: { trigger: "#yours", start: "top bottom", end: "bottom top", scrub: true } });
+    gsap.fromTo(ln[1], { xPercent: 6 }, { xPercent: -4, ease: "none", scrollTrigger: { trigger: "#yours", start: "top bottom", end: "bottom top", scrub: true } });
+    // The picture wall drifts: each picture inside its frame, and the columns at two speeds.
+    // The parade lanes drift a little further as you scroll past.
+    gsap.fromTo("#parade", { x: 60 }, { x: -60, ease: "none", scrollTrigger: { trigger: "#join", start: "top bottom", end: "bottom bottom", scrub: true } });
+  }
+}));
+
+// The bento wall: the picture you point at grows where it sits, by widening its column and heightening its row;
+// leaving the wall puts the poster back as the big one.
+(() => {
+  const wall = document.getElementById("pics"); if (!wall) return;
+  const pics = [...wall.querySelectorAll(".pic")], home = wall.querySelector(".pic.poster") || pics[0];
+  const mq = matchMedia("(min-width:1024px) and (min-height:640px)");
+  const spot = { poster: [1, 0], whale: [2, 1], leopard: [3, 1], cat: [2, 2], anime2: [3, 2] };
+  let big = home, t = 0, calm = 0;
+  const ar = (p) => { const i = p.querySelector("img"); return (+i.getAttribute("width")) / (+i.getAttribute("height")); };
+  const where = (p) => spot[Object.keys(spot).find((k) => p.classList.contains(k))] || [2, 1];
+  const lay = () => {
+    if (!mq.matches) { wall.classList.remove("bento"); wall.style.gridTemplateColumns = wall.style.gridTemplateRows = ""; pics.forEach((p) => p.classList.remove("big")); return; }
+    wall.classList.add("bento");
+    const W = wall.clientWidth, H = wall.clientHeight, g = 12, [c, r] = where(big);
+    let cols, rows;
+    if (!r) { const c1 = Math.min(H * ar(big), W * 0.42), o = (W - c1 - 2 * g) / 2; cols = [c1, o, o]; rows = [(H - g) / 2, (H - g) / 2]; }
+    else {
+      // The big one's box takes the picture's own shape, so it shows whole.
+      let rb = Math.round((H - g) * 0.74), cb = Math.round(rb * ar(big));
+      if (cb > W * 0.6) { cb = Math.round(W * 0.6); rb = Math.round(cb / ar(big)); }
+      const o = (W - cb - 2 * g) / 2;
+      cols = [o, o, o]; cols[c - 1] = cb; rows = r === 1 ? [rb, H - g - rb] : [H - g - rb, rb];
+    }
+    wall.style.gridTemplateColumns = cols.map((v) => v.toFixed(1) + "px").join(" ");
+    wall.style.gridTemplateRows = rows.map((v) => v.toFixed(1) + "px").join(" ");
+    pics.forEach((p) => p.classList.toggle("big", p === big));
+  };
+  // Only a real mouse move picks, and not while the grid is still moving.
+  const pick = (p) => { if (p !== big) { big = p; calm = performance.now() + 450; lay(); } };
+  pics.forEach((p) => {
+    p.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse" || (!e.movementX && !e.movementY) || performance.now() < calm || p === big) return;
+      clearTimeout(t); t = setTimeout(() => { if (p.matches(":hover")) pick(p); }, 90); });
+    p.addEventListener("focus", () => pick(p));
+    p.addEventListener("click", () => pick(p));
+  });
+  wall.addEventListener("pointerleave", (e) => { if (e.pointerType !== "mouse") return; clearTimeout(t); t = setTimeout(() => pick(home), 350); });
+  wall.addEventListener("pointerenter", () => clearTimeout(t));
+  addEventListener("resize", lay); mq.addEventListener?.("change", lay); lay();
+})();
+
+// Section menu: mark the part of the page you're in; on phones the Sections button opens the list.
+(() => {
+  const nav = document.getElementById("secnav"), btn = document.getElementById("menu"), head = document.getElementById("top");
+  if (!nav) return;
+  const links = [...nav.querySelectorAll("a")], byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+  // A jelly pill slides to the part you're in, squashing as it lands.
+  const pill = nav.querySelector(".pill"); let cur = null;
+  const slide = (a) => { cur = a || null; nav.classList.toggle("has", !!a); if (!a) return;
+    nav.style.setProperty("--px", a.offsetLeft + "px"); nav.style.setProperty("--pw", a.offsetWidth + "px");
+    pill.classList.remove("wob"); void pill.offsetWidth; pill.classList.add("wob"); };
+  addEventListener("resize", () => cur && slide(cur));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return;
+    links.forEach((a) => a.removeAttribute("aria-current"));
+    const a = byId.get(e.target.id); if (a) a.setAttribute("aria-current", "true"); slide(a); }), { rootMargin: "-45% 0px -54% 0px" });
+  document.querySelectorAll(".sec, #hero").forEach((el) => io.observe(el));
+  const close = () => { head.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); };
+  btn.addEventListener("click", () => { const o = !head.classList.contains("open"); head.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); });
+  links.forEach((a) => a.addEventListener("click", close));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  document.addEventListener("pointerdown", (e) => { if (!head.contains(e.target)) close(); });
+})();
+
+// Ask Blanky demo: close in on his box, type a question, he answers naming a button, then pull back to the whole
+// app with an arrow from his answer to that button. Three questions, round and round while it's on screen.
+(() => {
+  const box = document.getElementById("askdemo"); if (!box) return;
+  const cam = document.getElementById("askcam"), list = document.getElementById("aplist"), typed = document.getElementById("aptyped");
+  const input = typed.parentElement, arrow = document.getElementById("askarrow"), ring = document.getElementById("askring");
+  // Questions, his answers ({...} is the button he names) and where that button is in the app, in its own pixels.
+  const qa = [
+    { q: "How do I compare it with the original?", a: "Press {Compare} under the picture, then drag the line to see before and after.", at: [1197, 863, 76, 24] },
+    { q: "Can I change just one part of it?", a: "Yes! Open {Mask}, brush over the part, then say what to change.", at: [410, 90, 66, 26] },
+    { q: "I've typed my change. Now what?", a: "Press {Apply edit}. Every edit stays in your steps, so you can always go back.", at: [20, 994, 232, 46] },
+  ];
+  const narrow = matchMedia("(max-width:700px)");
+  const zoomIn = () => { const s = narrow.matches ? 2.6 : 2, cx = 1670 / 1920, cy = 781 / 1080;
+    const tx = Math.max(100 - 100 * s, Math.min(0, 50 - s * cx * 100)), ty = Math.max(100 - 100 * s, Math.min(0, 50 - s * cy * 100));
+    cam.style.transform = `translate(${tx}%, ${ty}%) scale(${s})`; };
+  const zoomOut = () => { cam.style.transform = "none"; };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  let run = 0, seen = false, playing = false;
+  const msg = (cls, html) => { const m = document.createElement("div"); m.className = "ap-msg " + cls; m.innerHTML = html; list.append(m); while (list.children.length > 4) list.firstChild.remove(); return m; };
+  const mcp = document.querySelector(".mcp");
+  const clearPoint = () => { arrow.classList.remove("on"); ring.classList.remove("on"); mcp?.classList.remove("dodge"); };
+  // Lights the button the way the app does: a ring 5px out from it, and an arrow 44px tall that bounces above it
+  // (or below, pointing up, when the button is near the top of the window).
+  const point = (chip, at) => {
+    const [bx, by, bw, bh] = at, PAD = 5, AH = 44, above = by > AH + 16;
+    Object.assign(ring.style, { left: (bx - PAD) / 19.2 + "%", top: (by - PAD) / 10.8 + "%", width: (bw + PAD * 2) / 19.2 + "%", height: (bh + PAD * 2) / 10.8 + "%" });
+    Object.assign(arrow.style, { left: (bx + bw / 2 - 17) / 19.2 + "%", top: (above ? by - PAD - AH - 4 : by + bh + PAD + 4) / 10.8 + "%" });
+    arrow.classList.toggle("up", !above);
+    ring.classList.remove("on"); arrow.classList.remove("on"); void ring.offsetWidth;
+    ring.classList.add("on"); arrow.classList.add("on");
+    mcp?.classList.toggle("dodge", bx < 800 && by > 500);
+  };
+  const play = async () => {
+    if (playing) return; playing = true; const me = ++run; let i = 0;
+    const alive = () => me === run && seen && !document.hidden;
+    while (alive()) {
+      const { q, a, at } = qa[i++ % qa.length];
+      clearPoint(); zoomIn(); await wait(1300); if (!alive()) break;
+      input.classList.add("typing"); typed.textContent = "";
+      for (const ch of q) { typed.textContent += ch; await wait(38 + Math.random() * 45); if (!alive()) break; }
+      await wait(350); input.classList.remove("typing"); typed.textContent = ""; msg("me", q);
+      const him = msg("him thinking", "Thinking&#8230;"); await wait(900); if (!alive()) break;
+      him.classList.remove("thinking"); him.textContent = "";
+      const words = a.split(" ");
+      for (const w of words) { const m = w.match(/^\{(.+)\}(.*)$/) || null;
+        him.insertAdjacentHTML("beforeend", (him.childNodes.length ? " " : "") + (m ? `<span class="chip">${m[1]}</span>${m[2]}` : w));
+        await wait(70); }
+      const open = a.match(/\{([^}]+)\}/); if (open) { /* multi-word button names */ }
+      await wait(700); if (!alive()) break;
+      zoomOut(); await wait(1300); if (!alive()) break;
+      const chip = him.querySelector(".chip"); chip.classList.add("lit"); point(chip, at);
+      await wait(3600);
+    }
+    playing = false;
+    if (seen && !document.hidden && me !== run) play();
+  };
+  // Button names with spaces: keep them as one chip.
+  qa.forEach((o) => { o.a = o.a.replace(/\{([^}]+)\}/g, (_, n) => "{" + n.replace(/ /g, "\u00a0") + "}"); });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const { q, a, at } = qa[0]; msg("me", q); const him = msg("him", a.replace(/\{([^}]+)\}/, '<span class="chip lit">$1</span>'));
+    requestAnimationFrame(() => point(him.querySelector(".chip"), at)); return;
+  }
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) play(); else run++; }, { threshold: 0.35 }).observe(box);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && seen) play(); });
+})();
+
+// The video editor plays itself: the playhead runs across the three clips, the preview shows the clip under it and
+// dips to black at each fade.
+(() => {
+  const ved = document.getElementById("ved"); if (!ved) return;
+  const tl = document.getElementById("vedtl"), frame = document.getElementById("vedframe"), black = document.getElementById("vedblack"), time = document.getElementById("vedtime");
+  const clips = [["media/blanky-balloon.webp", 0.36], ["media/lens/photo.webp", 0.34], ["media/wall/turtle.webp", 0.30]], LEN = 15000;
+  let on = false, t0 = 0, cur = -1;
+  const step = (now) => {
+    if (!on) return;
+    const p = ((now - t0) % LEN) / LEN; tl.style.setProperty("--p", p.toFixed(4));
+    let a = 0, i = 0; while (i < clips.length - 1 && p > a + clips[i][1]) a += clips[i++][1];
+    if (i !== cur) { cur = i; frame.src = clips[i][0]; }
+    const q = (p - a) / clips[i][1], edge = Math.min(q, 1 - q) / 0.18; black.style.opacity = Math.max(0, 1 - edge).toFixed(3);
+    const sec = Math.floor(p * 15); time.textContent = "0:" + String(sec).padStart(2, "0");
+    requestAnimationFrame(step);
+  };
+  tl.style.setProperty("--p", "0.5");
+  if (still) return;
+  new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) { t0 = performance.now() - (parseFloat(tl.style.getPropertyValue("--p")) || 0) * LEN; requestAnimationFrame(step); } }, { threshold: 0.3 }).observe(ved);
+})();
+
+// More pictures in the same wall (Dec 19): the four wide spots each change to another picture made in BlankyUI,
+// one spot at a time every few seconds while the wall is on screen, with that picture's own typed words. The poster
+// stays, and a picture you point at (or tapped open) never changes under you. Not with reduced motion.
+(() => {
+  const wall = document.getElementById("pics"); if (!wall) return;
+  const MORE = {"whale": [{"src": "media/wall/horses.webp", "w": 1600, "h": 904, "alt": "Wild horses galloping through shallow water on a misty beach at dawn, spray flying in golden backlight", "cap": "A herd of wild horses galloping through shallow water on a misty beach at dawn, spray flying, golden backlight, epic wildlife photo"}, {"src": "media/wall/diver.webp", "w": 1600, "h": 904, "alt": "A diver in a brass helmet finding a coral-covered sunken pirate ship, with sunbeams and fish", "cap": "A deep-sea diver in a brass helmet discovering a sunken pirate ship covered in coral, shafts of sunlight from above, schools of fish, underwater photo"}, {"src": "media/wall/aurora.webp", "w": 1600, "h": 904, "alt": "A cottage on a rocky island under green and violet northern lights, one window lit, reflected in a calm sea", "cap": "A lighthouse keeper's cottage on a rocky island at night under the northern lights, green and violet aurora reflected in a calm sea, one warm window lit"}], "leopard": [{"src": "media/wall/snow-leopard.webp", "w": 1600, "h": 904, "alt": "A snow leopard resting on a rocky ledge in falling snow, with pale eyes", "cap": "A snow leopard resting on a rocky ledge in the Himalayas, soft falling snow, piercing pale eyes, wildlife photography, telephoto lens"}, {"src": "media/wall/hiker.webp", "w": 1600, "h": 904, "alt": "A lone hiker on a ridge above a sea of clouds at sunrise, with pink mountain peaks", "cap": "A lone hiker standing on a mountain ridge above a sea of clouds at sunrise, Patagonian peaks glowing pink, epic landscape photo"}, {"src": "media/wall/synthwave.webp", "w": 1600, "h": 893, "alt": "A 1980s sports car on a glowing grid highway toward a huge striped sunset", "cap": "A 1980s sports car on a glowing grid highway toward a huge striped sunset, synthwave, chrome reflections"}, {"src": "media/wall/koi.webp", "w": 1600, "h": 893, "alt": "A stained-glass koi fish swimming through sunset clouds, light shining through its colored panes", "cap": "A koi fish made of stained glass swimming through clouds at sunset, light shining through its colored panes"}], "cat": [{"src": "media/wall/dragon-cup.webp", "w": 1600, "h": 893, "alt": "A tiny green dragon asleep in a teacup on a windowsill, with steam rising in morning light", "cap": "A tiny dragon curled up asleep in a teacup on a windowsill, morning light, steam rising, soft 3D animated film style"}, {"src": "media/wall/galaxy-bottle.webp", "w": 1600, "h": 893, "alt": "A glass bottle with a swirling galaxy inside, on an old wooden desk beside a lamp", "cap": "A glass bottle with a tiny swirling galaxy inside, standing on an old wooden desk, warm lamp light, soft bokeh in the background"}, {"src": "media/wall/dewdrop.webp", "w": 1600, "h": 893, "alt": "A dewdrop on a green leaf with the whole forest reflected upside down inside it", "cap": "Macro photo of a single dewdrop on a green leaf, the whole forest reflected upside down inside it"}, {"src": "media/wall/cabin.webp", "w": 1600, "h": 904, "alt": "A cozy cabin on a snowy night: a crackling fire, a cat asleep on a knitted blanket and mugs of cocoa", "cap": "A cozy cabin interior on a snowy night, a crackling fireplace, a cat asleep on a knitted blanket, mugs of cocoa, snow falling past the window, warm and inviting"}], "anime2": [{"src": "media/wall/samurai-cat.webp", "w": 1600, "h": 893, "alt": "A samurai cat with a katana in a rainy neon-lit back alley, anime style", "cap": "A samurai cat in a rainy back alley, neon lights, katana on its back, hand-painted anime film still"}, {"src": "media/wall/mushrooms.webp", "w": 1600, "h": 893, "alt": "An astronaut sitting alone among giant glowing mushrooms on an alien planet, with two moons", "cap": "An astronaut sitting alone in a field of giant glowing mushrooms on an alien planet at twilight, two moons in the sky, quiet and dreamy"}, {"src": "media/wall/diner.webp", "w": 1600, "h": 893, "alt": "A retro neon sign reading OPEN ALL NIGHT above an empty desert highway at blue hour", "cap": "A retro neon diner sign that says \"OPEN ALL NIGHT\" glowing above an empty desert highway at blue hour, vintage Americana"}, {"src": "media/wall/mars-poster.webp", "w": 1600, "h": 893, "alt": "A 1950s travel poster for Mars reading TOMORROW'S VACATION, TODAY! with a rocket landing at a domed resort", "cap": "A 1950s retro-futurist travel poster for Mars with the slogan \"TOMORROW'S VACATION, TODAY!\" in bold vintage lettering, a gleaming finned rocket landing at a domed Martian resort with a swimming pool, tourists in bubble helmets, red dunes and two small moons in the sky, atomic-age starbursts, limited screen-print color palette"}]};
+  const slots = Object.keys(MORE).map((k) => { const p = wall.querySelector(".pic." + k); const i = p.querySelector("img");
+    return { p, list: [{ src: i.getAttribute("src"), w: +i.getAttribute("width"), h: +i.getAttribute("height"), alt: i.alt, cap: p.querySelector(".cap").textContent }, ...MORE[k]], at: 0 }; });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let seen = false, turn = 0;
+  new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.35 }).observe(wall);
+  const swap = async (s) => {
+    const next = s.list[(s.at + 1) % s.list.length], img = s.p.querySelector("img"), pre = new Image();
+    pre.src = next.src; await pre.decode().catch(() => {});
+    img.style.transition = "opacity .45s"; img.style.opacity = 0; await new Promise((r) => setTimeout(r, 450));
+    s.at = (s.at + 1) % s.list.length;
+    img.src = next.src; img.setAttribute("width", next.w); img.setAttribute("height", next.h); img.alt = next.alt;
+    s.p.querySelector(".cap").textContent = next.cap; img.style.opacity = 1;
+    setTimeout(() => (img.style.transition = ""), 500);
+  };
+  setInterval(() => {
+    if (!seen || document.hidden) return;
+    for (let k = 0; k < slots.length; k++) {
+      const s = slots[(turn + k) % slots.length];
+      if (s.p.classList.contains("big") || s.p.matches(":hover") || s.p.getAttribute("aria-pressed") === "true") continue;
+      turn = (turn + k + 1) % slots.length; swap(s); return;
+    }
+  }, 2600);
+})();
+</script>
+</body>
+</html>

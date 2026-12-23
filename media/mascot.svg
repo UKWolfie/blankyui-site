@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="20 16 204 204" role="img" aria-label="BlankyUI's mascot, peeking over a blanket">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M45 145V28Q45 24 49 24H113C150 24 176 41 181 68C185 89 176 107 159 117L155 147Z" fill="#f0b46f" stroke="#31241b" stroke-width="4.4"/>
+<path d="M54 32H111C125 32 139 35 149 41" fill="none" stroke="#f8d5a7" stroke-width="3.1"/>
+<ellipse cx="77" cy="103" rx="7.6" ry="3.9" fill="#ed9076"/><ellipse cx="149" cy="99" rx="7.6" ry="3.9" fill="#ed9076"/>
+<ellipse cx="91" cy="77" rx="16.2" ry="18.6" fill="#fff8e7" stroke="#31241b" stroke-width="4.1"/><ellipse cx="93" cy="79" rx="8.8" ry="11.4" fill="#31241b"/><ellipse cx="90.7" cy="74.8" rx="3.1" ry="3.6" fill="#fff9ec"/>
+<ellipse cx="134" cy="73.5" rx="16.2" ry="18.6" fill="#fff8e7" stroke="#31241b" stroke-width="4.1"/><ellipse cx="136" cy="75.5" rx="8.8" ry="11.4" fill="#31241b"/><ellipse cx="133.7" cy="71.3" rx="3.1" ry="3.6" fill="#fff9ec"/>
+<path d="M101 100Q112 103.5 124 95Q121.5 111 111 111Q104.2 111 101 100Z" fill="#31241b" stroke="#31241b" stroke-width="2.5"/><path d="M106.5 107.6Q114 101.7 119.3 104.3Q113 112.3 106.5 107.6Z" fill="#ed9076"/>
+<path d="M45 133Q45 130 49 130C90 132 127 119 155 110Q159 109 164 111C185 121 196 139 196 161C196 191 177 213 143 216Q138 217 129 217H50Q45 217 45 212Z" fill="#8a6a4a" stroke="#31241b" stroke-width="4.4"/>
+<path d="M50 204C75 206 111 209 141 205C165 202 184 192 190 174C186 197 168 213 137 214H50Z" fill="#654d35"/>
+<path d="M46.5 134C85 136 128 123 158 112C169 113 178 122 184 133Q168 134 158 125C127 140 87 151 46.7 150Z" fill="#a58c73"/>
+<path d="M48 149C88 151 125 140 158 125Q168 134 183 133" fill="none" stroke="#533f2a" stroke-width="2.6"/>
+<path d="M60 162V199Q60 202 64 202H129C160 202 179 190 181 165C182 156 180 149 175 143" fill="none" stroke="#f9dec0" stroke-width="3.1" stroke-dasharray="7 6"/>
+<path d="M66 130C64 119 70 116 76 120C79 115 85 117 88 121Q90 130 85 133C79 135 70 134 66 130Z" fill="#f0b46f" stroke="#31241b" stroke-width="3.5"/>
+<path d="M144 115C143 108 147 103 151 105Q155 100 159 106Q167 104 168 111C166 117 159 120 154 119Q147 120 144 115Z" fill="#f0b46f" stroke="#31241b" stroke-width="3.5"/>
+</g>
+</svg>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BlankyUI · Keep Blanky cozy</title>
+<meta name="description" content="BlankyUI is free, and it always will be. If you enjoy it, here are a few ways to say thanks." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Keep Blanky cozy" />
+<meta property="og:description" content="BlankyUI is free, and it always will be. If you enjoy it, here are a few ways to say thanks." />
+<meta property="og:image" content="https://blankyui.com/media/share.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../media/mascot.svg" />
+<link rel="preload" as="font" href="../media/fonts/fredoka-latin.woff2" type="font/woff2" crossorigin />
+<link rel="preload" as="font" href="../media/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
+<!-- The app's "Buy me a coffee" button opens this page (https://blankyui.com/support/), so the coffee link lives only here:
+     change the href of #coffee below and the app never needs an update for it. -->
+<style>
+@font-face{font-family:Fredoka;src:url(../media/fonts/fredoka-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Figtree;src:url(../media/fonts/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--bg:#0a0f24;--fg:#f6f1e7;--soft:#bcc1d8;--amber:#fdbf68;--ink:#1f1206;--gut:clamp(20px,5.5vw,80px)}
+*{box-sizing:border-box}html{color-scheme:dark}html,body{overflow-x:clip}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(60% 70% at 20% 40%,#4a1f12,transparent 75%),var(--bg);color:var(--fg);font:17px/1.55 Figtree,system-ui,sans-serif}
+a{color:inherit}p{margin:0;text-wrap:pretty}:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.bu,.logo,h1,h2{font-family:Fredoka,sans-serif;font-weight:700}
+header{display:flex;align-items:center;gap:20px;height:64px;padding:0 max(var(--gut),calc((100% - 1280px)/2));border-bottom:1px solid #ffffff14}
+.logo{font-size:22px;text-decoration:none}.logo b{color:var(--amber)}
+.back{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none;font-size:15px}.back:hover{color:var(--fg)}
+main{flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:center;width:min(100% - 2*var(--gut),1280px);margin:0 auto;padding:clamp(32px,5vh,64px) 0}
+main img{display:block;width:100%;height:auto;max-height:68svh;aspect-ratio:1;object-fit:cover;border-radius:28px;box-shadow:0 50px 120px -40px #000}
+h1{margin:0 0 20px;font-size:clamp(42px,5.6vw,84px);line-height:1;letter-spacing:-.025em}
+.lead{max-width:46ch;font-size:clamp(18px,1.4vw,20px);color:#dcdfec}
+#coffee{display:inline-flex;align-items:center;gap:12px;margin:28px 0 12px;padding:18px 30px;border-radius:16px;background:var(--amber);color:var(--ink);font:700 clamp(19px,1.5vw,22px)/1 Fredoka,sans-serif;text-decoration:none;box-shadow:0 18px 50px -14px #fdbf6888}
+#coffee:hover{background:#ffd292}#coffee svg{width:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.small{font-size:15px;color:var(--soft)}
+h2{margin:36px 0 10px;font-size:20px}
+ul{margin:0;padding:0;list-style:none;max-width:52ch}li{padding:12px 0;border-top:1px solid #ffffff1c;color:var(--soft)}li b{color:var(--fg);font-weight:600}li a{text-underline-offset:3px}
+footer{padding:22px max(var(--gut),calc((100% - 1280px)/2)) 28px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:#9a9fbd;font-size:14px}
+@media (max-width:860px){main{grid-template-columns:minmax(0,1fr);padding-top:24px}main img{max-height:none;border-radius:20px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="../">Blanky<b>UI</b></a><a class="back" href="../">&#8592;&nbsp;Back to the home page</a></header>
+<main>
+  <img src="../media/blankys/big/b029.webp" width="1024" height="1024" alt="Blanky as a knitted toy in a red scarf, sitting by a crackling fire with a big mug of cocoa" />
+  <div>
+    <h1>Keep Blanky cozy.</h1>
+    <p class="lead"><span class="bu">BlankyUI</span> is free, and it always will be. If you enjoy using it, you can say thanks with a coffee. Every cup helps make the next version better.</p>
+    <a id="coffee" href="https://ko-fi.com/blankyui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 10h1.500a2.500 2.500 0 0 1 0 6H17M8 2.500v3M12.500 2.500v3" /></svg>Buy me a coffee</a>
+    <p class="small">No pressure at all. Nothing in the app is held back either way.</p>
+    <h2>Free ways to help</h2>
+    <ul>
+      <li><b>Tell a friend.</b> It helps just as much.</li>
+      <li><b>Show off what you make.</b> Post a picture and say it came from <span class="bu">BlankyUI</span>.</li>
+      <li><b>Report a bug.</b> Write to <a href="mailto:bug@blankyui.com">bug@blankyui.com</a>, and the next version gets better.</li>
+    </ul>
+  </div>
+</main>
+<footer><span>Every AI picture on this site was made in <span class="bu">BlankyUI</span>.</span><span>&#169; 2026 UKWolfie. All rights reserved.</span></footer>
+</body>
+</html>
