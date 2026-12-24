@@ -420,8 +420,8 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
 /* Hero: Download is the main button. */
 .h-dl{background:var(--amber);border-color:var(--amber);color:var(--ink);font:700 18px/1 Fredoka,sans-serif;box-shadow:0 14px 40px -12px #fdbf6899}
 .h-dl:hover{background:#ffd292;border-color:#ffd292;color:var(--ink)}
-.playall{background:transparent;color:var(--fg);box-shadow:0 0 0 1.5px #ffffff38;font-weight:600}
-.playall:hover{background:#ffffff10;box-shadow:0 0 0 1.5px var(--amber);color:var(--amber)}
+.playall{background:transparent;color:var(--fg);border:1.5px solid #ffffff38;box-shadow:none;font-weight:600}
+.playall:hover{background:#ffffff10;border-color:var(--amber);color:var(--amber)}
 /* The ending: amber, like the home page's last band, with Blankys parading past. */
 .end{margin-top:0;padding:clamp(80px,9vw,128px) 0 0;background:var(--amber);color:var(--ink);overflow:hidden}
 .end h2{color:var(--ink)}
@@ -458,6 +458,11 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
 @media (max-width:640px){.h-btns{grid-template-columns:repeat(2,minmax(0,1fr))}.h-btns a:last-child{grid-column:1/-1}}
 .chips{margin-top:-69px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.chips.in{opacity:1;visibility:visible}
 .md-tags{align-items:center}.md-tags i.fit{margin:0}
+/* Jelly buttons: the bending shape behind the label carries the fill and edge. */
+.jellied{position:relative;isolation:isolate;background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.jread,.jread *{transition:none!important}
+.jellied svg.jelly{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none}
+.jellied svg.jelly path{fill:var(--jf);stroke:var(--js);transition:filter .15s}
 </style>
 </head>
 <body>
@@ -1196,7 +1201,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
   let heroAt = 0;
   add({ root: hstage, go: async (me) => {
     while (me === token) {
-      const key = HERO[heroAt % HERO.length]; hname.textContent = CHAPTER[key] || META[key].t; hstage.dataset.key = key; document.querySelectorAll("#hbtns a").forEach((a) => a.classList.toggle("on", a.dataset.k === key));
+      const key = HERO[heroAt % HERO.length]; hname.textContent = CHAPTER[key] || META[key].t; hstage.dataset.key = key; document.querySelectorAll("#hbtns a").forEach((a) => { const on = a.dataset.k === key; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
       runOn(hstage, key, () => me === token);
       await wait(still ? 4000 : 8500);
       if (me !== token) return;
@@ -1301,6 +1306,80 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
     addEventListener("scrollend", done); setTimeout(done, 900);
   }, { passive: false });
 })();
+
+// Jelly buttons, the same as in the app and on the home page (keep the two copies alike): as the mouse comes near, the button's edge bulges out to meet it; with the
+// mouse on it, the near edge is pushed out a little; leaving, it clings and stretches, then lets go and springs back.
+// The shape is drawn behind the label, so the layout never moves. Mouse only, and not with reduced motion.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const NEAR = 150, SPREAD = 26, INSIDE = 0.3, SQUISH = 1.5, STIFF = 260, DAMP = 11, N = 72;
+  const outline = (w, h, r) => {
+    r = Math.min(r, w / 2, h / 2);
+    const sw = w - 2 * r, sh = h - 2 * r, arc = (Math.PI / 2) * r, total = 2 * sw + 2 * sh + 4 * arc, pts = [];
+    for (let i = 0; i < N; i++) {
+      let d = (i / N) * total; const seg = (len) => (d <= len ? true : ((d -= len), false));
+      if (seg(sw)) pts.push({ x: r + d, y: 0, nx: 0, ny: -1 });
+      else if (seg(arc)) { const a = -Math.PI / 2 + d / r; pts.push({ x: w - r + Math.cos(a) * r, y: r + Math.sin(a) * r, nx: Math.cos(a), ny: Math.sin(a) }); }
+      else if (seg(sh)) pts.push({ x: w, y: r + d, nx: 1, ny: 0 });
+      else if (seg(arc)) { const a = d / r; pts.push({ x: w - r + Math.cos(a) * r, y: h - r + Math.sin(a) * r, nx: Math.cos(a), ny: Math.sin(a) }); }
+      else if (seg(sw)) pts.push({ x: w - r - d, y: h, nx: 0, ny: 1 });
+      else if (seg(arc)) { const a = Math.PI / 2 + d / r; pts.push({ x: r + Math.cos(a) * r, y: h - r + Math.sin(a) * r, nx: Math.cos(a), ny: Math.sin(a) }); }
+      else if (seg(sh)) pts.push({ x: 0, y: h - r - d, nx: -1, ny: 0 });
+      else { const a = Math.PI + Math.min(d, arc) / r; pts.push({ x: r + Math.cos(a) * r, y: r + Math.sin(a) * r, nx: Math.cos(a), ny: Math.sin(a) }); }
+    }
+    return pts;
+  };
+  const smooth = (p) => { const mid = (a, b) => `${((a.x + b.x) / 2).toFixed(2)} ${((a.y + b.y) / 2).toFixed(2)}`; let d = `M ${mid(p[p.length - 1], p[0])}`; for (let i = 0; i < p.length; i++) d += ` Q ${p[i].x.toFixed(2)} ${p[i].y.toFixed(2)} ${mid(p[i], p[(i + 1) % p.length])}`; return d + " Z"; };
+  const jelly = (el, REACH = 14) => {
+    const cs = getComputedStyle(el), RADIUS = parseFloat(cs.borderTopLeftRadius) || 10;
+    const bw = parseFloat(cs.borderTopWidth) || 0;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", "jelly"); svg.append(path); el.prepend(svg);
+    // The shape takes over the button's own fill and edge. They're read with the shape off for a moment, so a pressed
+    // or pointed-at button's own colors carry over too.
+    const colors = () => { el.classList.add("jread"); el.classList.remove("jellied"); const c = getComputedStyle(el), f = c.backgroundColor, e = c.borderTopColor, w = parseFloat(c.borderTopWidth) || 0; el.classList.add("jellied"); el.classList.remove("jread");
+      el.style.setProperty("--jf", f); el.style.setProperty("--js", w ? e : "transparent"); path.style.strokeWidth = w || bw; };
+    colors();
+    new MutationObserver(colors).observe(el, { attributes: true, attributeFilter: ["aria-pressed", "aria-current"] });
+    el.addEventListener("pointerenter", () => requestAnimationFrame(colors)); el.addEventListener("pointerleave", () => requestAnimationFrame(colors));
+    el.addEventListener("focus", colors); el.addEventListener("blur", colors);
+    let base = outline(el.offsetWidth, el.offsetHeight, RADIUS);
+    const px = new Float32Array(N), py = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N);
+    let mode = "none", pull = 0, cx = 0, cy = 0, wasInside = false, letGo = false, raf = 0, last = 0;
+    const STICK = REACH * 2.5;
+    const target = (i) => {
+      if (mode === "none") return [0, 0];
+      const p = base[i], dx = cx - p.x, dy = cy - p.y, d = Math.hypot(dx, dy) || 1, near = Math.exp(-((d / SPREAD) ** 2) * 0.35);
+      if (mode === "inside") { const push = INSIDE * REACH * near; return [p.nx * push, p.ny * push]; }
+      const reach = mode === "cling" ? Math.min(STICK + 4, d * 0.95) * near : Math.min(REACH, d * 0.7) * near * pull;
+      const squish = SQUISH * (1 - near) * (mode === "cling" ? 1 : pull);
+      return [(dx / d) * reach - p.nx * squish, (dy / d) * reach - p.ny * squish];
+    };
+    const draw = () => { let most = 0; const pts = base.map((p, i) => { most = Math.max(most, Math.abs(px[i]) + Math.abs(py[i])); return { x: p.x + px[i], y: p.y + py[i] }; }); path.setAttribute("d", smooth(most < 0.01 ? outline(el.offsetWidth, el.offsetHeight, RADIUS) : pts)); };
+    const step = (now) => {
+      const dt = Math.min(0.033, (now - last) / 1000 || 0.016); last = now; let moving = false;
+      for (let i = 0; i < N; i++) { const [tx, ty] = target(i); vx[i] += ((tx - px[i]) * STIFF - vx[i] * DAMP) * dt; vy[i] += ((ty - py[i]) * STIFF - vy[i] * DAMP) * dt; px[i] += vx[i] * dt; py[i] += vy[i] * dt; if (Math.abs(tx - px[i]) > 0.01 || Math.abs(ty - py[i]) > 0.01 || Math.abs(vx[i]) > 0.01 || Math.abs(vy[i]) > 0.01) moving = true; }
+      draw(); raf = moving ? requestAnimationFrame(step) : 0;
+    };
+    const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+    addEventListener("pointermove", (e) => {
+      if (!el.offsetParent || getComputedStyle(el).visibility === "hidden") return;
+      const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      const d = Math.hypot(x - Math.max(0, Math.min(x, r.width)), y - Math.max(0, Math.min(y, r.height)));
+      const other = e.target?.closest?.(".jellied"), mine = !other || other === el, prev = mode;
+      if (!mine) { mode = "none"; wasInside = false; }
+      else if (d === 0) { mode = "inside"; wasInside = true; letGo = false; }
+      else if (wasInside && d < STICK) mode = "cling";
+      else { if (wasInside) { wasInside = false; letGo = true; } if (letGo && d >= NEAR) letGo = false; mode = !letGo && d < NEAR ? "near" : "none"; pull = 1 - d / NEAR; }
+      if (mode !== "none") { cx = x; cy = y; }
+      if (mode !== "none" || prev !== "none") kick();
+    }, { passive: true });
+    const gone = () => { const was = mode; mode = "none"; wasInside = false; letGo = false; if (was !== "none") kick(); };
+    document.documentElement.addEventListener("mouseleave", gone); addEventListener("blur", gone);
+    new ResizeObserver(() => { base = outline(el.offsetWidth, el.offsetHeight, RADIUS); draw(); }).observe(el);
+    draw();
+  };
+  document.querySelectorAll("header .get, .h-dl, #playall, #hbtns a, .end .go, .dnav button").forEach((el) => jelly(el));
+}
 </script>
 </body>
 </html>
