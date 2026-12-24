@@ -508,7 +508,20 @@ h3{text-wrap:balance}
 .filmgo{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}
 .filmgo i{display:grid;place-items:center;width:clamp(72px,9vw,124px);aspect-ratio:1;border-radius:50%;background:var(--amber);color:var(--ink);box-shadow:0 14px 50px #0009;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .filmgo svg{width:52%;fill:currentColor}.filmgo:hover i,.filmgo:focus-visible i{transform:scale(1.1)}.filmgo:focus-visible{outline:3px solid var(--fg);outline-offset:-6px;border-radius:28px}
-.reel.on .filmgo{display:none}.says .short{display:block!important}.says .words,.says .took,#said{display:none!important}.allmade{margin:22px 0 0;text-align:center;font-size:17px;color:var(--soft)}
+.reel .moving{position:absolute;inset:0;opacity:0;transition:opacity .5s}.reel .moving.go{opacity:1}
+/* It has to read as a video at a glance: a moving cover, a bright frame, a labeled play button with rings, and its length. */
+.reel{box-shadow:0 0 0 4px var(--amber),0 0 90px -10px #fdbf6880,0 50px 120px -40px #000}.film .head{grid-template-columns:1fr;text-align:center}
+.filmgo{place-content:center;justify-items:center;gap:18px;background:radial-gradient(closest-side,#0509198c,#05091940 60%,#0509191a)}
+.filmgo i{position:relative;width:clamp(76px,10vw,140px);border:5px solid #fff}
+.filmgo i::before,.filmgo i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:4px solid var(--amber);opacity:0;pointer-events:none}
+.filmgo b{padding:12px 22px;border-radius:999px;background:#0a0f24e6;color:#fff;font:700 clamp(17px,1.9vw,26px)/1 Fredoka,sans-serif}
+.filmlen{position:absolute;right:16px;bottom:16px;padding:7px 10px;border-radius:8px;background:#000c;color:#fff;font:600 16px/1 Figtree,sans-serif;pointer-events:none}
+@media (max-width:640px){.filmgo{gap:10px}.filmgo b{padding:9px 16px}.filmlen{right:10px;bottom:10px;font-size:14px}}
+@media (prefers-reduced-motion:no-preference){.filmgo i::before,.filmgo i::after{animation:filmring 2.4s ease-out infinite}.filmgo i::after{animation-delay:1.2s}}
+@keyframes filmring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@media (min-width:1024px) and (max-width:1180px){header .allf .al{display:none}header .allf .sh{display:inline}header .allf{flex:none}header nav{gap:18px}}
+.watch{gap:10px}.watch svg{width:22px;height:22px;margin-left:-4px;fill:var(--amber)}
+.reel.on .filmgo,.reel.on .filmlen,.reel.on .moving{display:none}.says .short{display:block!important}.says .words,.says .took,#said{display:none!important}.allmade{margin:22px 0 0;text-align:center;font-size:17px;color:var(--soft)}
 @media (max-width:1023px){.reel{width:100%;border-radius:16px}}
 .seam{position:absolute;left:0;right:0;top:0;z-index:2;height:0;border-top:3px dashed var(--seamc,#ffffff2e);pointer-events:none}
 .t-naples,.t-green,.t-cream,.t-amber{--seamc:#0512303d}
@@ -535,7 +548,7 @@ header .allf,header .menu{height:44px;padding:0 14px;border:1.5px solid #ffffff4
 </style>
 </head>
 <body>
-<header id="top"><a class="logo" href="#hero">Blanky<b>UI</b></a><button class="menu" id="menu" aria-expanded="false" aria-controls="secnav">Sections</button><nav aria-label="Sections" id="secnav"><i class="pill" aria-hidden="true"></i><a href="#change">Change it</a><a href="#help">Ask Blanky</a><a href="#nodes">ComfyUI</a><a href="#wall">Gallery</a><a href="#video">Video</a><a href="#runs">Will it run?</a><a href="#questions">Questions</a></nav><a class="allf" href="features.html"><span class="al">All features</span><span class="sh">Features</span></a><a class="get" href="#join">Download</a></header>
+<header id="top"><a class="logo" href="#hero">Blanky<b>UI</b></a><button class="menu" id="menu" aria-expanded="false" aria-controls="secnav">Sections</button><nav aria-label="Sections" id="secnav"><i class="pill" aria-hidden="true"></i><a href="#film" data-film>Watch</a><a href="#change">Change it</a><a href="#help">Ask Blanky</a><a href="#nodes">ComfyUI</a><a href="#wall">Gallery</a><a href="#video">Video editor</a><a href="#runs">Will it run?</a><a href="#questions">Questions</a></nav><a class="allf" href="features.html"><span class="al">All features</span><span class="sh">Features</span></a><a class="get" href="#join">Download</a></header>
 <main class="hero" id="hero">
   <div class="glow" id="glow" aria-hidden="true"><i></i><i></i></div>
   <div class="torn"><noscript><img src="media/mascot.svg" alt="Blanky" style="position:absolute;inset:15% 10%;width:80%;height:70%;object-fit:contain" /></noscript><svg id="art" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Blanky, BlankyUI's mascot. The paper is torn down his middle, and behind it he appears in other art styles."></svg></div>
@@ -543,7 +556,7 @@ header .allf,header .menu{height:44px;padding:0 14px;border:1.5px solid #ffffff4
     <p class="wm"><span>Blanky<b>UI</b></span><span class="slogan">The comfy way to use ComfyUI</span></p>
     <h1>No cloud, no fuss. Make <span class="any">anything</span>.</h1>
     <p class="lede">A free Windows app that makes AI pictures and videos on your own computer.</p>
-    <div class="acts"><a class="dl" href="https://github.com/UKWolfie/BlankyUI-app/releases/download/v1.0.1/BlankyUI_1.0.1_x64-setup.exe">Download for Windows</a><button class="send">Send the link to my computer</button><a class="beta" href="features.html">See all features</a></div><p class="winnote">(Windows may show a warning. <button type="button" data-win>See what to click</button>)</p>
+    <div class="acts"><a class="dl" href="https://github.com/UKWolfie/BlankyUI-app/releases/download/v1.0.1/BlankyUI_1.0.1_x64-setup.exe">Download for Windows</a><button class="send">Send the link to my computer</button><a class="beta watch" href="#film" data-film><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg>Watch the video</a></div><p class="winnote">(Windows may show a warning. <button type="button" data-win>See what to click</button>)</p>
     <div class="box">
       <p class="typed" id="typed">Blanky as a claymation puppet, in a tiny clay garden</p>
       <div class="row"><div class="thumbs" id="thumbs" role="group" aria-label="Styles"></div><button class="play" id="play" data-on="true" aria-label="Pause the changing styles"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="go" d="M8 5l11 7-11 7z"/></svg></button><button class="gen" id="gen"><i id="bar"></i><span>Generate</span></button></div>
@@ -557,10 +570,12 @@ header .allf,header .menu{height:44px;padding:0 14px;border:1.5px solid #ffffff4
 <section class="sec snap film" id="film"><div class="wrap">
   <div class="head"><h2>See what it can do.</h2></div>
   <!-- The film plays from YouTube: data-youtube is the video's id (the letters after "v="). Nothing is asked of YouTube until someone presses play.
-       The video tag only shows the cover; our own copy (media/sizzle.mp4) stays off the website. -->
+       The first video tag only shows the cover, and the second is a short silent loop cut from the film, so it is clear this is a video; our own copy (media/sizzle.mp4) stays off the website. -->
   <div class="reel" id="reel" data-youtube="M-geoYy1lY0">
     <video id="sizzle" poster="media/sizzle.webp" width="1920" height="1080" preload="none" playsinline aria-label="The BlankyUI film, a minute and a half, with music"></video>
-    <button class="filmgo" id="filmgo" aria-label="Play the film"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg></i></button>
+    <video class="moving" id="moving" src="media/film-preview.mp4" width="960" height="540" preload="none" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+    <button class="filmgo" id="filmgo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg></i><b>Watch the video</b></button>
+    <span class="filmlen" aria-hidden="true">1:29</span>
   </div>
   <p class="allmade">(All made with <span class="bu">BlankyUI</span>)</p>
 </div></section>
@@ -1314,13 +1329,18 @@ document.querySelectorAll(".rip-top").forEach((sec) => {
 (() => { const v = $("sizzle"), box = $("reel"); if (!v) return;
   const id = box.dataset.youtube, YT = "https://www.youtube-nocookie.com"; let frame = null;
   const tell = (m) => frame?.contentWindow?.postMessage(JSON.stringify(m), YT);
-  const cover = () => { if (document.fullscreenElement) document.exitFullscreen(); frame?.remove(); frame = null; v.controls = false; box.classList.remove("on"); };
-  $("filmgo").onclick = () => { box.classList.add("on");
+  const cover = () => { if (document.fullscreenElement) document.exitFullscreen(); frame?.remove(); frame = null; v.controls = false; box.classList.remove("on"); if (!still) $("moving").play().catch(() => {}); };
+  $("filmgo").onclick = () => { box.classList.add("on"); $("moving").pause();
     if (!id) { v.controls = true; v.play().catch(() => {}); v.focus({ preventScroll: true }); return; }
     frame = Object.assign(document.createElement("iframe"), { title: "The BlankyUI film", allow: "autoplay; fullscreen; encrypted-media; picture-in-picture", allowFullscreen: true, referrerPolicy: "strict-origin-when-cross-origin",
       src: `${YT}/embed/${id}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}` });
     frame.onload = () => tell({ event: "listening", id: 1 });
     box.append(frame); frame.focus({ preventScroll: true }); };
+  // "Watch the video" at the top of the page goes to the film and starts it.
+  document.querySelectorAll("[data-film]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $("film").scrollIntoView({ behavior: still ? "auto" : "smooth" }); if (!box.classList.contains("on")) $("filmgo").click(); }));
+  // The moving cover: loads and plays only while it's on screen, and not at all with reduced motion.
+  const m = $("moving"); m.onplaying = () => m.classList.add("go");
+  if (!still) new IntersectionObserver(([e]) => { if (e.isIntersecting && !box.classList.contains("on")) m.play().catch(() => {}); else m.pause(); }, { threshold: 0.15 }).observe(box);
   v.onended = () => { cover(); v.load(); };
   // YouTube says when the film has ended (0).
   addEventListener("message", (e) => { if (!frame || e.origin !== YT || e.source !== frame.contentWindow) return;
