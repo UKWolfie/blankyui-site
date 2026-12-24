@@ -472,7 +472,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
 <section class="hero"><div class="wrap">
   <div class="h-copy">
     <h1>Everything <span class="bu">BlankyUI</span> <span>can do.</span></h1>
-    <p>A free Windows app that makes AI pictures and videos on your own computer. Here&#8217;s everything inside.</p>
+    <p>A free, private Windows app that makes AI pictures and videos on your own computer. No one else sees what you make. Here&#8217;s everything inside.</p>
     <div class="h-acts"><a class="h-dl" href="index.html#join">Download for Windows</a><button class="playall" id="playall"><span aria-hidden="true">&#9654;</span> Play all demos</button></div>
   </div>
   <figure class="h-stage" aria-label="Demos of BlankyUI's features, playing one after another">
@@ -1005,7 +1005,7 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
         const FIT = { ok: ["ok", "Runs well"], slow: ["slow", "Runs slowly"], no: ["no", "Needs a stronger graphics card"] };
         stage.style.background = "#0e0f14";
         const win = el("div", "md-win" + (stage.clientWidth < 560 ? " narrow" : ""));
-        win.innerHTML = '<div class="md-head"><b>Models</b><span>Add other open image and video models. Each one runs on this PC through the same hidden engine, with the same controls.</span><i>&#215;</i></div><div class="md-view"><div class="md-grid"></div></div>';
+        win.innerHTML = '<div class="md-head"><b>Models</b><span>Add other open image and video models. Each one runs on your computer through the same hidden engine, with the same controls.</span><i>&#215;</i></div><div class="md-view"><div class="md-grid"></div></div>';
         const view = win.querySelector(".md-view"), grid = win.querySelector(".md-grid");
         const btns = M.map(([src, name, date, words, tags, fit, added]) => {
           const c = el("div", "md-card", null, grid);
