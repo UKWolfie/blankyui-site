@@ -556,12 +556,22 @@ header .allf{border-color:#ffffff40;background:transparent;color:var(--fg)}heade
 header .logo,header .get{opacity:1;visibility:visible}.hero{padding-top:64px}
 header .allf,header .menu{height:44px;padding:0 14px;border:1.5px solid #ffffff40;border-radius:10px;background:#1c2650;color:#fff;font:600 15px/1 Figtree,sans-serif}header nav#secnav{top:72px}}
 .winnote,#join .end .winnote{margin:0 0 14px;font-size:15px;opacity:.9}.copy .winnote{order:1;margin:-16px 0 26px}
+.faq .votes{display:flex;flex-wrap:wrap;gap:12px}.votes a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid currentColor;border-radius:999px;color:inherit;font-weight:600;text-decoration:none}.votes a:hover,.votes a:focus-visible{color:var(--amber)}
 .winnote button,.winlink{background:none;border:0;padding:6px 0;font:inherit;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #winhelp{margin:auto;width:min(960px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:32px;border:0;border-radius:22px;background:#131a3a;color:#f5ead6}
 #winhelp::backdrop{background:#050817cc}#winhelp h2{margin:0 44px 8px 0;font-size:clamp(26px,4vw,38px)}#winhelp p{margin:0 0 20px}
 #winhelp ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:22px}#winhelp li b{display:block;margin-bottom:10px;font-size:18px}#winhelp img{display:block;width:100%;height:auto;border-radius:10px}
 #winhelp .wx{position:absolute;top:18px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff1a;color:inherit;font-size:24px;line-height:1;cursor:pointer}
 @media(max-width:640px){#winhelp{padding:22px 18px}#winhelp ol{grid-template-columns:1fr}}
+/* Download: the installer or the zip (user, Jan 1 2027). */
+#getit{margin:auto;width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:32px;border:0;border-radius:22px;background:#131a3a;color:#f5ead6}
+#getit::backdrop{background:#050817cc}#getit h2{margin:0 44px 22px 0;font-size:clamp(26px,4vw,38px)}
+#getit .wx{position:absolute;top:18px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff1a;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+#getit .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#getit .two a{display:flex;flex-direction:column;gap:8px;padding:22px;border:1.5px solid #ffffff40;border-radius:16px;color:inherit;text-decoration:none;font-size:17px;line-height:1.45;transition:border-color .15s,background .15s}
+#getit .two a:hover,#getit .two a:focus-visible{border-color:var(--amber);background:#ffffff0d}
+#getit .two b{font:600 24px/1.2 Fredoka,sans-serif;color:var(--amber)}#getit .winnote{margin:20px 0 0}
+@media(max-width:640px){#getit{padding:22px 18px}#getit .two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -573,7 +583,7 @@ header .allf,header .menu{height:44px;padding:0 14px;border:1.5px solid #ffffff4
     <p class="wm"><span>Blanky<b>UI</b></span><span class="slogan">The comfy way to use ComfyUI</span></p>
     <h1>No cloud, no fuss. Make <span class="any">anything</span>.</h1>
     <p class="lede">A free, private Windows app that makes AI pictures and videos on your own computer. No one else sees what you make.</p>
-    <div class="acts"><a class="dl" href="https://github.com/UKWolfie/BlankyUI-app/releases/download/v1.0.1/BlankyUI_1.0.1_x64-setup.exe">Download for Windows</a><button class="send">Send the link to my computer</button><a class="beta watch" href="#film" data-film><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg>Watch the video</a></div><p class="winnote">(Windows may show a warning. <button type="button" data-win>See what to click</button>)</p>
+    <div class="acts"><a class="dl" href="https://github.com/UKWolfie/BlankyUI-app/releases/download/v1.0.2/BlankyUI_1.0.2_x64-setup.exe" data-get>Download for Windows</a><button class="send">Send the link to my computer</button><a class="beta watch" href="#film" data-film><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg>Watch the video</a></div><p class="winnote">(Windows may show a warning. <button type="button" data-win>See what to click</button>)</p>
     <div class="box">
       <p class="typed" id="typed">Blanky as a claymation puppet, in a tiny clay garden</p>
       <div class="row"><div class="thumbs" id="thumbs" role="group" aria-label="Styles"></div><button class="play" id="play" data-on="true" aria-label="Pause the changing styles"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="go" d="M8 5l11 7-11 7z"/></svg></button><button class="gen" id="gen"><i id="bar"></i><span>Generate</span></button></div>
@@ -724,12 +734,22 @@ header .allf,header .menu{height:44px;padding:0 14px;border:1.5px solid #ffffff4
     <details name="q"><summary>Why does Windows warn me about it?</summary><p>Windows does not know this app yet, so it shows a warning. Use the download button on this page, then click More info and Run anyway.</p><p><button type="button" class="winlink" data-win>See what to click</button></p></details>
     <details name="q"><summary>Do my pictures leave my computer?</summary><p>No. They are made and saved on your computer. You only need the internet for downloads. If you connect your own AI assistant, it sees your chat with it and small previews of the pictures it makes.</p></details>
     <details name="q"><summary>Do I need to know ComfyUI?</summary><p>No. <span class="bu">BlankyUI</span> sets it up and runs it for you. If you already use ComfyUI, you can bring your own workflows.</p></details>
-    <details name="q"><summary>Does it work on a Mac, or with any graphics card?</summary><p>It does not work on a Mac yet. Most graphics cards with 8 GB of their own memory should work, but we have not tested every kind. If yours does not work, <a href="mailto:bug@blankyui.com">tell us</a>.</p></details>
+    <details name="q" id="vote"><summary>Is there a Mac or Linux version?</summary><p>Not yet. Do you want one? Vote for it. Your votes help us decide. You need a free GitHub account.</p><p class="votes"><a href="https://github.com/UKWolfie/BlankyUI-app/issues/1" target="_blank" rel="noopener">Vote for Mac</a><a href="https://github.com/UKWolfie/BlankyUI-app/issues/2" target="_blank" rel="noopener">Vote for Linux</a></p></details>
+    <details name="q"><summary>Does it work with any graphics card?</summary><p>Most graphics cards with 8 GB of their own memory should work, but we have not tested every kind. If yours does not work, <a href="mailto:bug@blankyui.com">tell us</a>.</p></details>
     <details name="q"><summary>How much disk space does it need?</summary><p>At least 40 GB. 100 GB is better.</p></details>
     <details name="q"><summary>Were these pictures really made in <span class="bu">BlankyUI</span>?</summary><p>Yes, all the AI pictures. Only the pictures of the apps are screenshots.</p></details>
   </div>
 </div></div></section>
 
+<dialog id="getit" aria-labelledby="geth">
+  <button type="button" class="wx" aria-label="Close">&#215;</button>
+  <h2 id="geth">Pick your download</h2>
+  <div class="two">
+    <a href="https://github.com/UKWolfie/BlankyUI-app/releases/download/v1.0.2/BlankyUI_1.0.2_x64-setup.exe"><b>Installer</b><span>Sets everything up for you. Best for most people.</span></a>
+    <a href="https://github.com/UKWolfie/BlankyUI-app/releases/download/v1.0.2/BlankyUI_1.0.2_portable.zip"><b>Zip</b><span>Nothing to install. Unzip it, then open BlankyUI.</span></a>
+  </div>
+  <p class="winnote">(Windows may show a warning. <button type="button" data-win>See what to click</button>)</p>
+</dialog>
 <dialog id="winhelp" aria-labelledby="winh">
   <button type="button" class="wx" aria-label="Close">&#215;</button>
   <h2 id="winh">Windows may show this</h2>
@@ -744,7 +764,7 @@ header .allf,header .menu{height:44px;padding:0 14px;border:1.5px solid #ffffff4
     <div class="end">
       <h2>Get <span class="bu">BlankyUI</span> for free</h2>
       <div><p>Try it, and tell us what you think.</p>
-      <div class="acts"><a class="dl" href="https://github.com/UKWolfie/BlankyUI-app/releases/download/v1.0.1/BlankyUI_1.0.1_x64-setup.exe">Download for Windows</a><button class="send">Send the link to my computer</button><a class="beta" href="features.html">See all features</a></div><p class="winnote">(Windows may show a warning. <button type="button" data-win>See what to click</button>)</p><p class="fits">Install it, pick a model, and type.</p></div>
+      <div class="acts"><a class="dl" href="https://github.com/UKWolfie/BlankyUI-app/releases/download/v1.0.2/BlankyUI_1.0.2_x64-setup.exe" data-get>Download for Windows</a><button class="send">Send the link to my computer</button><a class="beta" href="features.html">See all features</a></div><p class="winnote">(Windows may show a warning. <button type="button" data-win>See what to click</button>)</p><p class="fits">Install it, pick a model, and type.</p></div>
     </div>
     <div class="foot"><p class="made">Every AI picture on this site was made in <span class="bu">BlankyUI</span>.</p><span><span class="bu">BlankyUI</span> · blankyui.com</span><a href="support/">Support Blanky</a><a href="mailto:bug@blankyui.com">Report a bug</a><a href="#hero">Back to top</a><span class="copy-r">&#169; 2026 UKWolfie. All rights reserved.</span></div>
   </div>
@@ -1579,6 +1599,10 @@ if (!still) addEventListener("load", () => (window.requestIdleCallback || setTim
   }, 2600);
 })();
 
+{ const d = document.getElementById("getit"); // Download asks: the installer or the zip (without scripts the button gets the installer)
+  document.querySelectorAll("[data-get]").forEach((a) => a.addEventListener("click", (e) => { if (e.ctrlKey || e.shiftKey || e.metaKey) return; e.preventDefault(); d.showModal(); }));
+  d.addEventListener("click", (e) => { if (e.target === d || e.target.closest(".wx, .two a")) d.close(); });
+}
 { const d = document.getElementById("winhelp"); // the Windows warning, in pictures
   document.querySelectorAll("[data-win]").forEach((b) => b.addEventListener("click", () => d.showModal()));
   d.addEventListener("click", (e) => { if (e.target === d || e.target.closest(".wx")) d.close(); }); }
