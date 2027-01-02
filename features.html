@@ -124,6 +124,19 @@ footer{padding:28px 0 40px;color:#8f95b4;font-size:14px}footer .wrap{display:fle
 .lens{position:relative;width:100%;aspect-ratio:1600/906;border-radius:14px;overflow:hidden;cursor:none;touch-action:pan-y;box-shadow:0 0 0 1px #ffffff1a;--x:50%;--y:50%;--r:150px}
 .lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lens .top{-webkit-mask:radial-gradient(circle var(--r) at var(--x) var(--y),#000 72%,#0000 100%);mask:radial-gradient(circle var(--r) at var(--x) var(--y),#000 72%,#0000 100%)}
+/* Drag to compare, moved here from the home page: the before picture is torn along --x, and its pale paper edge shows. */
+.cmp{position:relative;width:100%;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:#141a38;box-shadow:0 60px 140px -50px #000,0 0 0 1px #ffffff1a;cursor:ew-resize;touch-action:pan-y;user-select:none;--x:50%}
+/* a little larger than its frame: one of the pictures has a darker border, and all four have to stay lined up */
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transform:scale(1.06)}
+.cmp .was{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .fiber{position:absolute;inset:0;background:#f1ebdd;pointer-events:none;clip-path:inset(0 100% 0 0)}
+.cmp .shade{position:absolute;top:0;bottom:0;left:var(--x);width:38px;background:linear-gradient(90deg,#0009,#0000);pointer-events:none}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:0;pointer-events:none;z-index:2}
+.cmp .bar svg{position:absolute;left:0;top:56%;width:56px;height:56px;margin:-28px;border-radius:50%;background:#f1ebdd;box-shadow:0 6px 22px #0008}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.cmp:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:4px}
+.cmp .tag{position:absolute;top:14px;z-index:3;margin:0;padding:6px 12px;background:#0a0f24d9;font-size:14px;pointer-events:none;transition:opacity .2s}.cmp .tag.a{left:14px}.cmp .tag.b{right:14px}
+@media (max-width:640px){.cmp{aspect-ratio:3/2;border-radius:18px}}
 .lens .ring{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r) * 2 * .86);height:calc(var(--r) * 2 * .86);translate:-50% -50%;border-radius:50%;box-shadow:0 0 0 1.5px #fff8,0 0 40px #0006;pointer-events:none}
 .lens .said{position:absolute;left:14px;bottom:14px;z-index:2;margin:0;padding:8px 14px;border-radius:10px;background:#0a0f24d9;color:var(--fg);font:500 15px/1.4 Figtree;pointer-events:none}
 .lens-asks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
@@ -514,6 +527,24 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
     <h2>Change it. <span>Say what changes.</span></h2>
     <p class="chap-sub">Use words or a brush. Only that part changes, and you can always go back.<span class="where">In the app: Edit, and the Mask and Frame tools.</span></p>
   </div>
+  <!-- EDIT IN PLAIN WORDS. Each button is one real change: its picture (data-src, data-srcset), its description for screen readers
+       (data-alt). The one marked aria-pressed="true" is shown first. -->
+  <figure class="wrap lens-hero">
+    <div class="cmp" id="cmp">
+      <img id="after" loading="lazy" src="media/show-2-1600.webp" srcset="media/show-2-1600.webp 1600w, media/show-2-2560.webp 2560w" sizes="(max-width: 1400px) 100vw, 1280px" alt="The same view a hundred years later: the towers covered in jungle with waterfalls, in golden light" />
+      <div class="was"><img loading="lazy" src="media/show-before-1600.webp" srcset="media/show-before-1600.webp 1600w, media/show-before-2560.webp 2560w" sizes="(max-width: 1400px) 100vw, 1280px" alt="A city skyline across a river at blue hour, a person and a dog on the grassy bank looking at it" /></div>
+      <span class="shade"></span><span class="fiber"></span>
+      <span class="tag a">Before</span><span class="tag b">After</span><span class="bar"><svg viewBox="0 0 52 52" fill="none" stroke="#22140a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 18l-8 8 8 8M32 18l8 8-8 8"/></svg></span>
+      <input type="range" id="cut" min="0" max="100" step="5" value="50" aria-label="Drag between before and after" />
+    </div>
+    <figcaption><p><b>Just say what to change.</b> Pick a change. Drag to see before and after. You can use up to 16 pictures as examples.</p>
+    <div class="lens-asks" id="cityAsks" role="group" aria-label="Three changes to try">
+        <button data-src="media/show-1-1600.webp" data-srcset="media/show-1-1600.webp 1600w, media/show-1-2560.webp 2560w" data-alt="The same view with a huge ringed planet rising behind the towers, glowing in the river" aria-pressed="false">Add a giant planet</button>
+        <button data-src="media/show-2-1600.webp" data-srcset="media/show-2-1600.webp 1600w, media/show-2-2560.webp 2560w" data-alt="The same view a hundred years later: the towers covered in jungle with waterfalls, in golden light" aria-pressed="true">A hundred years later</button>
+        <button data-src="media/show-3-1600.webp" data-srcset="media/show-3-1600.webp 1600w, media/show-3-2560.webp 2560w" data-alt="The same view as a hand-painted anime scene under pink and orange summer clouds" aria-pressed="false">Make it anime</button>
+      </div>
+    </figcaption>
+  </figure>
   <figure class="wrap lens-hero">
     <div class="lens" id="lensBox">
         <img class="base" src="media/lens/photo.webp" width="1600" height="906" loading="lazy" alt="A harbor town at dusk: colorful houses up a hillside, fishing boats on calm water and a white lighthouse" />
@@ -531,9 +562,8 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
     </figcaption>
   </figure>
   <div class="rail-wrap">
-    <div class="wrap rail-top"><h3 class="rail-h">Five ways to change a picture.</h3><div class="rail-nav"><button type="button" class="prev" aria-label="Previous">&#8249;</button><button type="button" class="next" aria-label="Next">&#8250;</button></div></div>
+    <div class="wrap rail-top"><h3 class="rail-h">Four more ways to change a picture.</h3><div class="rail-nav"><button type="button" class="prev" aria-label="Previous">&#8249;</button><button type="button" class="next" aria-label="Next">&#8250;</button></div></div>
     <ul class="rail">
-      <li class="ccard" data-show="edit"><div class="cmedia"><img class="poster" src="media/show-before-800.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Edit in plain words.</b> “Make it a hundred years later.” “Put the jacket from Picture 2 on him.” You can use up to 16 pictures as examples.</p></li>
       <li class="ccard" data-show="mask"><div class="cmedia"><img class="poster" src="media/show-1-800.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Mask.</b> Brush over the part you want to change. The rest stays the same.</p></li>
       <li class="ccard" data-show="extend"><div class="cmedia"><img class="poster" src="media/lens/photo.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Frame and Extend.</b> Crop, turn or flip a picture. Or make it bigger on any side, and AI paints the new part.</p></li>
       <li class="ccard" data-show="cutout"><div class="cmedia"><img class="poster fit" src="media/any/real.webp" alt="" loading="lazy" decoding="async" /><div class="dstage" aria-hidden="true"></div></div><p><b>Cut out and layers.</b> Remove the background, or split a picture into layers.</p></li>
@@ -729,6 +759,75 @@ dialog.demo[open]{animation:dopen .35s cubic-bezier(.2,.9,.3,1.1)}
   const chips = [...document.querySelectorAll(".chips a")], byId = new Map(chips.map((a) => [a.getAttribute("href").slice(1), a]));
   const mark = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; chips.forEach((a) => a.removeAttribute("aria-current")); const a = byId.get(e.target.id); if (a) { a.setAttribute("aria-current", "true"); const row = a.parentElement; row.scrollTo({ left: a.offsetLeft - row.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth" }); } }), { rootMargin: "-40% 0px -55% 0px" });
   document.querySelectorAll(".cat").forEach((c) => mark.observe(c));
+})();
+
+// Before and after, moved here from the home page: drag the torn edge. The buttons swap the after picture; on its own it goes through all three.
+(() => {
+  const $ = (id) => document.getElementById(id), still = matchMedia("(prefers-reduced-motion: reduce)").matches; if (!$("cmp")) return;
+// The torn edge of a compare box: a ragged line along --x, and the paper's pale fibers on the torn side.
+  function tear(box) {
+    const was = box.querySelector(".was"), fib = box.querySelector(".fiber"), right = box.dataset.top === "right", pts = [];
+    let d = 0, w = 5;
+    for (let y = -1; y <= 101; y += 0.7) {
+      d = (d + (Math.random() - 0.5) * 3.4) * 0.93; w = Math.min(10, Math.max(2.5, w + (Math.random() - 0.5) * 2.2));
+      pts.push([Math.sin(y / 4.3) * 2.6 + d + (Math.random() - 0.5) * 1.4, y, w]);
+    }
+    const at = ([x, y], dx = 0) => `calc(var(--x) + ${(x + dx).toFixed(1)}px) ${y.toFixed(1)}%`;
+    const line = pts.map((p) => at(p)).join(",");
+    was.style.clipPath = right ? `polygon(${line},100% 101%,100% -1%)` : `polygon(0 -1%,${line},0 101%)`;
+    fib.style.clipPath = `polygon(${line},${[...pts].reverse().map((p) => at(p, (right ? -1 : 1) * p[2])).join(",")})`;
+  }
+  // A drag-to-compare box; it sweeps in by itself the first time it's on screen.
+  function compare(box, { from = 100, to = 42, low = 0, high = 100, ms = 1600, when = 0.55, wait = 0, swing = null, follow = false, say = (v) => `${Math.round(v)}% before` } = {}) {
+    const range = box.querySelector("input"), a = box.querySelector(".tag.a"), b = box.querySelector(".tag.b");
+    let at = 50, frame = 0;
+    tear(box);
+    const set = (v) => { at = Math.min(high, Math.max(low, v)); range.value = at; range.setAttribute("aria-valuetext", say(at)); box.style.setProperty("--x", at + "%"); if (a) a.style.opacity = at < 14 ? 0 : 1; if (b) b.style.opacity = at > 86 ? 0 : 1; };
+    const glide = (from, to, ms) => {
+      cancelAnimationFrame(frame);
+      if (still) return set(to);
+      const t0 = performance.now();
+      (function f() { const p = Math.min(1, (performance.now() - t0) / ms), e = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2; set(from + (to - from) * e); if (p < 1) frame = requestAnimationFrame(f); })();
+    };
+    const under = (e) => { const r = box.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 100; };
+    // With swing set, it keeps gliding back and forth by itself while on screen, so someone who only scrolls past still
+    // sees both sides. Touching it stops that for good.
+    let held = false, onScreen = false, swingTimer = 0;
+    const stopSwing = () => { held = true; clearInterval(swingTimer); };
+    let lastScroll = 0;
+    if (swing && !still) {
+      let side = 0;
+      swingTimer = setInterval(() => { if (held || !onScreen || document.hidden || performance.now() - lastScroll < 700) return; side = 1 - side; glide(at, swing[side], 1500); }, 2700);
+      new IntersectionObserver(([e]) => (onScreen = e.isIntersecting), { threshold: 0.4 }).observe(box);
+    }
+    // With follow set, the divider moves with the page: it starts on the before side as the box comes up, sits in the
+    // middle when the box fills the screen, and moves to the after side as it leaves. Scrolling back reverses it.
+    if (follow && !still) {
+      let raf = 0;
+      addEventListener("scroll", () => { if (held || raf) return; raf = requestAnimationFrame(() => {
+        raf = 0; const r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+        const p = (innerHeight - r.top) / (innerHeight + r.height); cancelAnimationFrame(frame); lastScroll = performance.now(); set(100 - p * 100);
+      }); }, { passive: true });
+    }
+    box.onpointerdown = (e) => { if (e.button) return; stopSwing(); box.setPointerCapture(e.pointerId); glide(at, under(e), 180); };
+    box.onpointermove = (e) => { if (box.hasPointerCapture(e.pointerId)) { cancelAnimationFrame(frame); set(under(e)); } };
+    range.oninput = () => { stopSwing(); cancelAnimationFrame(frame); set(+range.value); };
+    range.min = low; range.max = high; set(still ? to : from);
+    if (!follow || still) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); setTimeout(() => glide(from, to, ms), wait); } }, { threshold: when }).observe(box);
+    return glide;
+  }
+  const sweep = compare($("cmp"), { from: 100, to: 38, ms: 1900, swing: [14, 86], follow: true }), asks = [...$("cityAsks").children];
+  let chosen = false, seen = false;
+  const show = async (b) => {
+    asks.forEach((x) => x.setAttribute("aria-pressed", x === b));
+    const im = new Image(); im.sizes = $("after").sizes; im.srcset = b.dataset.srcset; im.src = b.dataset.src;
+    await im.decode().catch(() => {}); if (b.getAttribute("aria-pressed") !== "true") return;
+    $("after").srcset = b.dataset.srcset; $("after").src = b.dataset.src; $("after").alt = b.dataset.alt; sweep(100, 30, 900);
+  };
+  asks.forEach((b) => (b.onclick = () => { chosen = true; show(b); }));
+  if (still) return;
+  new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.5 }).observe($("cmp"));
+  setInterval(() => { if (chosen || !seen || document.hidden) return; const at = asks.findIndex((b) => b.getAttribute("aria-pressed") === "true"); show(asks[(at + 1) % asks.length]); }, 5400);
 })();
 
 // The style lens: it eases after the mouse (when nobody's pointing, it drifts by itself). Clicking, or a request

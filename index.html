@@ -108,29 +108,24 @@ button,.acts a,.get{transition:background .15s,color .15s,border-color .15s,tran
 .acts a:hover,.gen:hover,.get:hover{translate:0 -1px}.acts a:active,.gen:active,.get:active{translate:0 1px}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}.w>span{display:inline-block}
 
-/* Drag to compare. The top picture is torn along --x: its pale paper edge shows, and it throws a shadow on the one below. */
-.cmp{position:relative;overflow:hidden;background:var(--panel);cursor:ew-resize;touch-action:pan-y;user-select:none;--x:50%}
-.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.cmp .was{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.cmp .fiber{position:absolute;inset:0;background:var(--paper);pointer-events:none;clip-path:inset(0 100% 0 0)}
-.cmp .shade{position:absolute;top:0;bottom:0;left:var(--x);width:38px;background:linear-gradient(90deg,#0009,#0000);pointer-events:none}
-.cmp[data-top=right] .shade{left:auto;right:calc(100% - var(--x));background:linear-gradient(270deg,#000a,#0000)}
-.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:0;pointer-events:none;z-index:2}
-.cmp .bar svg{position:absolute;left:0;top:56%;width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--paper);box-shadow:0 6px 22px #0008}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
-.cmp:has(input:focus-visible)::before{content:"";position:absolute;inset:6px;z-index:4;border:3px solid var(--amber);border-radius:10px;box-shadow:0 0 0 3px var(--bg),inset 0 0 0 3px var(--bg);pointer-events:none}
-.cmp .tag{position:absolute;top:50%;z-index:3;padding:4px 12px;border-radius:8px;background:#0a0f24d9;font-size:14px;font-weight:600;pointer-events:none;transition:opacity .2s}
-.cmp .tag.a{left:14px}.cmp .tag.b{right:14px}
-
-.change{background:#05070f}
-.change .cmp{position:absolute;inset:0}
-.change .cmp::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(#0a0f24 0,#0a0f24b0 16%,#0a0f2400 36%,#0a0f2400 66%,#0a0f24d0 100%)}
-.change .cmp img{object-position:50% 100%}
-.change .wrap{position:relative;z-index:3;justify-content:space-between;pointer-events:none}.change .head p{color:var(--fg)}
-.says{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;pointer-events:auto}
-.says button{display:flex;flex-direction:column;justify-content:space-between;gap:10px;text-align:left;font:500 15px/1.42 Figtree;color:#dfe2ee;background:#0f1430e6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:2px solid transparent;border-radius:14px;padding:14px 16px;cursor:pointer}
-.says button:hover{color:var(--fg);background:#1a2147f0}.says button[aria-pressed=true]{color:var(--fg);border-color:var(--amber)}
-.says .took{display:flex;align-items:center;gap:8px;font:600 13px/1.2 Figtree;color:var(--amber);letter-spacing:.01em}.says .took::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+/* The app at work: a real BlankyUI window that plays by itself. The three requests beside it follow along, and a click jumps to one.
+   The camera (--z, --vx, --vy, set by the script) leans in while something is typed; on phones it stays close, so the words can be read. */
+.demo{--sbg:#06080f;background:radial-gradient(70% 80% at 74% 50%,#3a2136 0,#171126 46%,#06080f 82%)}
+.demo .wrap{width:min(100% - 2*var(--gut),1480px);display:grid;grid-template-columns:clamp(300px,21.5vw,412px) minmax(0,1fr);gap:clamp(30px,3.2vw,60px);align-items:center}
+.demo .head{display:block;margin:0 0 26px}.demo .head h2{font-size:clamp(30px,2.16vw,41px)}.demo .head p{margin-top:14px}
+.win{position:relative;width:min(100%,calc((100svh - 160px)*16/9));margin-inline:auto;aspect-ratio:1360/765;border-radius:14px;overflow:hidden;background:#0c0d0f;box-shadow:0 50px 110px -20px #000,0 0 0 1px #ffffff2b,0 0 110px #ff5fa024}
+.win video{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1360/765;display:block;transform-origin:0 0;transform:translate(var(--vx,0),var(--vy,0)) scale(var(--z,1));transition:transform 1s cubic-bezier(.5,0,.15,1)}
+.win button{position:absolute;right:12px;bottom:12px;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#0a0f24e0;color:#fff;box-shadow:0 0 0 1px #ffffff38;cursor:pointer}.win button:hover{background:#26305e}
+.win button svg{display:block;width:22px;height:22px;margin:auto;fill:currentColor}.win .go,.win button[data-on=false] .stop{display:none}.win button[data-on=false] .go{display:block}
+.asks{display:grid;gap:6px;margin-inline:-18px}
+.asks button{position:relative;display:block;text-align:left;padding:14px 18px 16px;border:0;border-radius:14px;background:none;color:var(--soft);font:500 16px/1.4 Figtree;cursor:pointer}
+.asks b{display:block;margin-bottom:3px;font:600 21px/1.2 Fredoka,sans-serif;color:var(--fg)}
+.asks button:hover{background:#ffffff0f}.asks button[aria-pressed=true]{background:#ffffff14;color:var(--fg)}.asks button[aria-pressed=true] b{color:var(--amber)}
+.asks i{position:absolute;left:18px;right:18px;bottom:7px;height:3px;border-radius:3px;background:#ffffff24;overflow:hidden;opacity:0}.asks i::after{content:"";position:absolute;inset:0;background:var(--amber);border-radius:3px;transform:scaleX(var(--p,0));transform-origin:0 50%}
+.asks button[aria-pressed=true] i{opacity:1}
+@media (max-width:1023px){.demo .wrap{grid-template-columns:minmax(0,1fr);gap:0}.demo .wrap>div:first-child{display:contents}.demo .head{order:1;margin-bottom:20px}.win{order:2;width:100%;max-width:820px}.asks{order:3;margin:14px 0 0;width:100%;max-width:820px;justify-self:center}}
+@media (max-width:640px){.win{aspect-ratio:4/3}.asks{margin-inline:-10px;width:auto}.asks button{padding:12px 14px 15px}.asks i{left:14px;right:14px}}
+@media (prefers-reduced-motion:reduce){.win video{transition:none}}
 
 /* ComfyUI against BlankyUI: the ComfyUI paper is torn off and rolled up, left to right. */
 #nodes .wrap{flex:none}#nodes .head{margin-bottom:24px}
@@ -213,25 +208,15 @@ button,.acts a,.get{transition:background .15s,color .15s,border-color .15s,tran
 @media (min-width:1024px) and (max-height:780px){.copy{padding-top:68px;padding-bottom:20px}.typed{min-height:1.6em}}
 @media (max-width:1023px){.hero{grid-template-columns:minmax(0,1fr)}.torn{height:min(92vw,42svh);min-height:0;overflow:hidden;-webkit-mask:linear-gradient(#000 90%,#0000);mask:linear-gradient(#000 90%,#0000)}.glow i{left:-20%;top:-10%;width:140%;height:60%}.copy{padding:16px var(--gut) 48px;max-width:none;display:flex;flex-direction:column}.copy>*{width:100%}.copy .acts{order:1;margin-top:0}.copy .fits{order:2}.copy .box{order:3;margin-top:32px}.copy .note{order:4}.copy .lede{margin-bottom:22px}header nav{display:none}header .get{margin-left:auto}h1{font-size:clamp(38px,10vw,72px)}
 .head,.split,.split.even,.two{grid-template-columns:minmax(0,1fr);gap:20px}.split .ph.fill,.two .ph{min-height:clamp(230px,56vw,440px)}
-.change .wrap{display:contents}.change .head,.change .says{width:min(100% - 2*var(--gut),1280px);margin-inline:auto}.change .head{order:1;margin-bottom:20px}.change .cmp{order:2;position:relative;inset:auto;aspect-ratio:3/2;width:min(100% - 2*var(--gut),1280px);margin-inline:auto;border-radius:14px}.change .cmp::after{content:none}.change .cmp img{object-position:50%}.change .says{order:3;margin-top:12px}.change .tag{top:14px}.change .head p{color:var(--soft)}.change{background:var(--bg)}
 .stage{width:min(100% - 2*var(--gut),1280px);border-radius:12px}.shot.missing::after{font-size:13px}
 .huge .ln{white-space:normal}.huge .ln+.ln{text-align:left}
 .wall{grid-template-columns:repeat(2,minmax(0,1fr))}.pic,.pic.whale,.pic.poster,.pic.leopard,.pic.cat,.pic.perfume,.pic.hiker{grid-column:auto;aspect-ratio:auto;display:flex;flex-direction:column;background:none;border-radius:14px}.pic .im{position:relative;aspect-ratio:16/9;border-radius:14px}.pic.poster .im{aspect-ratio:3/4}.pic.whale{grid-column:1/-1}.pic .cap{position:static;transform:none;background:none;padding:10px 2px 6px;color:var(--ssoft);font-size:14px}
 .faqs>div:first-child,.walk>div:first-child{display:contents!important}.faqs .maker{order:3;margin-top:24px}.walk .ph.fill{order:1;min-height:0;aspect-ratio:1;width:min(100%,620px);margin-inline:auto}.walk .steps{order:2;margin-top:0}.needs{grid-template-columns:minmax(0,1fr)}.answer .ph,.answer .pc{min-height:220px}.answer{min-height:0}.tm{align-self:center}.tm img{position:static;display:block;height:auto}
 .chat .ai{order:2}.says-he::after{left:56%;bottom:auto;top:calc(100% - 2px);width:30px;height:30px;clip-path:polygon(0 0,100% 0,60% 100%)}.ai{margin-top:0}
 .end{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.acts a,.acts .send{flex:1 1 100%;justify-content:center}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.thumbs button{aspect-ratio:auto;height:64px;background-position:50% 30%}.says,.facts,.answer{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:minmax(0,1fr)}.cards button{grid-column:span 6;height:92px;font-size:48px}.cards .other{grid-column:span 12}.stage .tag{display:none}.roll .grip{width:40px;height:40px;margin:-20px}.wm .slogan{border:0;padding:0;flex-basis:100%}.parade-note{margin-top:-24px}}
+@media (max-width:640px){.acts a,.acts .send{flex:1 1 100%;justify-content:center}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.thumbs button{aspect-ratio:auto;height:64px;background-position:50% 30%}.facts,.answer{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:minmax(0,1fr)}.cards button{grid-column:span 6;height:92px;font-size:48px}.cards .other{grid-column:span 12}.stage .tag{display:none}.roll .grip{width:40px;height:40px;margin:-20px}.wm .slogan{border:0;padding:0;flex-basis:100%}.parade-note{margin-top:-24px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.typed::after{animation:none}.copy>*{animation:none}.lane{animation:none}.parade{overflow-x:auto}.glow i{transition:none}}
 
-/* Showcase on big screens: short buttons along the bottom keep the person and dog in view; the exact words sit under the heading. */
-.says .short{display:none;font:600 16px/1.25 Figtree;color:var(--fg)}
-.change .said{display:none}
-@media (min-width:1024px) and (min-height:640px){
-.change .said{display:block;margin-top:14px;padding:12px 16px;border-left:3px solid var(--amber);border-radius:0 12px 12px 0;background:#0a0f24b8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 16px/1.45 Figtree;color:var(--fg)}
-.says{width:min(100%,860px);margin-inline:auto}
-.says button{padding:11px 16px;gap:4px;justify-content:center}
-.says .short{display:block}.says .words{display:none}
-}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .vid .soon{right:14px;line-height:1.4}
 
@@ -555,7 +540,6 @@ li:not(.front)[data-side=r] .playit{--bx:76%;--by:100%}li:not(.front)[data-side=
 li:not(.front) .playit,.playit.left,.playit.right{opacity:0;pointer-events:none!important}.watchit{bottom:-32px;grid-auto-flow:column;gap:8px;height:44px;padding:0 18px 0 13px;border-color:#fff;background:var(--amber);color:var(--ink);font-size:17px}.watchit::before{content:"";width:22px;height:22px;background:currentColor;clip-path:polygon(28% 16%,88% 50%,28% 84%)}.fan-list{margin-top:49px;width:auto;margin-inline:calc(-1*var(--gut));max-width:none;padding-inline:var(--gut)}}
 @media (min-width:1024px) and (max-width:1180px){header .allf .al{display:none}header .allf .sh{display:inline}header .allf{flex:none}header nav{gap:18px}}
 .watch{gap:10px}.watch svg{width:22px;height:22px;margin-left:-4px;fill:var(--amber)}
-.says .short{display:block!important}.says .words,.says .took,#said{display:none!important}
 .seam{position:absolute;left:0;right:0;top:0;z-index:2;height:0;border-top:3px dashed var(--seamc,#ffffff2e);pointer-events:none}
 .t-naples,.t-green,.t-cream,.t-amber{--seamc:#0512303d}
 @media (min-width:1024px){.copy>.acts{margin-bottom:28px}}
@@ -581,7 +565,7 @@ header .allf,header .menu{height:44px;padding:0 14px;border:1.5px solid #ffffff4
 </style>
 </head>
 <body>
-<header id="top"><a class="logo" href="#hero">Blanky<b>UI</b></a><button class="menu" id="menu" aria-expanded="false" aria-controls="secnav">Sections</button><nav aria-label="Sections" id="secnav"><i class="pill" aria-hidden="true"></i><a href="#film">Watch</a><a href="#change">Change it</a><a href="#help">Ask Blanky</a><a href="#nodes">ComfyUI</a><a href="#wall">Gallery</a><a href="#video">Video editor</a><a href="#runs">Will it run?</a><a href="#questions">Questions</a></nav><a class="allf" href="features.html"><span class="al">All features</span><span class="sh">Features</span></a><a class="get" href="#join">Download</a></header>
+<header id="top"><a class="logo" href="#hero">Blanky<b>UI</b></a><button class="menu" id="menu" aria-expanded="false" aria-controls="secnav">Sections</button><nav aria-label="Sections" id="secnav"><i class="pill" aria-hidden="true"></i><a href="#demo">The app</a><a href="#film">Watch</a><a href="#help">Ask Blanky</a><a href="#nodes">ComfyUI</a><a href="#wall">Gallery</a><a href="#video">Video editor</a><a href="#runs">Will it run?</a><a href="#questions">Questions</a></nav><a class="allf" href="features.html"><span class="al">All features</span><span class="sh">Features</span></a><a class="get" href="#join">Download</a></header>
 <main class="hero" id="hero">
   <div class="glow" id="glow" aria-hidden="true"><i></i><i></i></div>
   <div class="torn"><noscript><img src="media/mascot.svg" alt="Blanky" style="position:absolute;inset:15% 10%;width:80%;height:70%;object-fit:contain" /></noscript><svg id="art" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Blanky, BlankyUI's mascot. The paper is torn down his middle, and behind it he appears in other art styles."></svg></div>
@@ -598,6 +582,23 @@ header .allf,header .menu{height:44px;padding:0 14px;border:1.5px solid #ffffff4
     <p class="fits">Free, for Windows 10 or 11. You need a graphics card with 8 GB of its own memory, and 16 GB of computer memory. <a href="#runs">Will it run on my computer?</a></p>
   </div>
 </main>
+
+<!-- THE APP AT WORK. A film of BlankyUI's real screens, made with tools/site-demo in the video project (no sound; the mouse is in the film).
+     Each button is one request: data-at is the second of the film where it starts. VIEWS in the script says where the camera looks. -->
+<section class="sec demo snap" id="demo"><div class="wrap">
+  <div>
+    <div class="head"><h2>Type what you want.<br />Press one button.</h2><p>This is the real app. We cut the waiting short.</p></div>
+    <div class="asks" id="asks" role="group" aria-label="Parts of the demo">
+      <button data-at="0" aria-pressed="true"><b>Make a picture</b>“A shy older man in a cardigan, holding a cup of tea”<i></i></button>
+      <button data-at="8.37" aria-pressed="false"><b>Change it</b>“Put him on stage at a giant rock concert”<i></i></button>
+      <button data-at="18.22" aria-pressed="false"><b>Change one part</b>“A tall pink mohawk”<i></i></button>
+    </div>
+  </div>
+  <div class="win" id="win">
+    <video id="appfilm" src="media/app-demo.mp4" poster="media/app-demo.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="BlankyUI at work: someone types a sentence and gets a picture of an older man with a cup of tea, puts him on stage at a rock concert, then paints over his head and gives him a tall pink mohawk"></video>
+    <button id="appstop" data-on="true" aria-label="Pause the demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="go" d="M8 5l11 7-11 7z"/></svg></button>
+  </div>
+</div></section>
 
 <!-- THE VIDEOS. Every video on our YouTube channel goes here (not the Shorts: they are trailers for these).
      TO ADD ONE, once it is public on YouTube: save its cover as media/videos/<name>.webp (1600 x 900) and <name>-800.webp (800 x 450),
@@ -618,28 +619,6 @@ header .allf,header .menu{height:44px;padding:0 14px;border:1.5px solid #ffffff4
   </div>
   <p class="allmade">(All made with <span class="bu">BlankyUI</span>) <a href="https://www.youtube.com/@BlankyUIApp">More on YouTube</a></p>
 </div></section>
-
-<!-- JUST SAY WHAT TO CHANGE. Everything for the showcase lives here:
-     the before picture is <img class="was">; each button is one change, with its picture (data-src, data-srcset), its
-     description for screen readers (data-alt), a short label (data-short) and, as its text, the exact words typed.
-     The button marked aria-pressed="true" is the one shown first, and its picture is also <img id="after">. -->
-<section class="sec change snap" id="change">
-  <div class="cmp" id="cmp" data-top="left">
-    <img id="after" loading="lazy" fetchpriority="low" src="media/show-2-1600.webp" srcset="media/show-2-1600.webp 1600w, media/show-2-2560.webp 2560w" sizes="100vw" alt="The same view a hundred years later: the towers covered in jungle with waterfalls, in golden light" />
-    <div class="was"><img loading="lazy" fetchpriority="low" src="media/show-before-1600.webp" srcset="media/show-before-1600.webp 1600w, media/show-before-2560.webp 2560w" sizes="100vw" alt="A city skyline across a river at blue hour, a person and a dog on the grassy bank looking at it" /></div>
-    <span class="shade"></span><span class="fiber"></span>
-    <span class="tag a">Before</span><span class="tag b">After</span><span class="bar"><svg viewBox="0 0 52 52" fill="none" stroke="#22140a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 18l-8 8 8 8M32 18l8 8-8 8"/></svg></span>
-    <input type="range" id="cut" min="0" max="100" step="5" value="50" aria-label="Drag between before and after" />
-  </div>
-  <div class="wrap">
-    <div class="head"><h2>Just say what to change.</h2><p>Pick a change. Drag to see before and after.</p><p class="said" id="said" aria-live="polite"></p></div>
-    <div class="says" id="says" role="group" aria-label="Three changes to try">
-      <button data-src="media/show-1-1600.webp" data-srcset="media/show-1-1600.webp 1600w, media/show-1-2560.webp 2560w" data-alt="The same view with a huge ringed planet rising behind the towers, glowing in the river" data-short="Add a giant planet" aria-pressed="false">Put a giant ringed planet rising behind the skyline, so big it fills half the sky. Its rings cut across the sky and it glows in the river.</button>
-      <button data-src="media/show-2-1600.webp" data-srcset="media/show-2-1600.webp 1600w, media/show-2-2560.webp 2560w" data-alt="The same view a hundred years later: the towers covered in jungle with waterfalls, in golden light" data-short="A hundred years later" aria-pressed="true">Make it a hundred years after the end of the world. Nature has taken the city back: jungle on every tower, waterfalls pouring out of them, golden morning light. Keep the river, the person and the dog exactly where they are.</button>
-      <button data-src="media/show-3-1600.webp" data-srcset="media/show-3-1600.webp 1600w, media/show-3-2560.webp 2560w" data-alt="The same view as a hand-painted anime scene under pink and orange summer clouds" data-short="Make it anime" aria-pressed="false">Turn it into a hand-painted anime film scene on a summer evening, with huge glowing clouds and a pink and orange sky.</button>
-    </div>
-  </div>
-</section>
 
 <section class="sec t-green snap rip-top" id="help"><div class="wrap">
   <div class="head"><h2>Stuck? Ask Blanky.</h2><p>Ask him anything. He answers, then shows you which button to press.</p></div>
@@ -975,62 +954,9 @@ document.querySelectorAll(".send").forEach((b) => (b.onclick = async () => {
 
 const press = (row, on) => [...row.children].forEach((x) => x.setAttribute("aria-pressed", x === on));
 
-// The torn edge of a compare box: a ragged line along --x, and the paper's pale fibers on the torn side.
-function tear(box) {
-  const was = box.querySelector(".was"), fib = box.querySelector(".fiber"), right = box.dataset.top === "right", pts = [];
-  let d = 0, w = 5;
-  for (let y = -1; y <= 101; y += 0.7) {
-    d = (d + (rnd() - 0.5) * 3.4) * 0.93; w = Math.min(10, Math.max(2.5, w + (rnd() - 0.5) * 2.2));
-    pts.push([Math.sin(y / 4.3) * 2.6 + d + (rnd() - 0.5) * 1.4, y, w]);
-  }
-  const at = ([x, y], dx = 0) => `calc(var(--x) + ${(x + dx).toFixed(1)}px) ${y.toFixed(1)}%`;
-  const line = pts.map((p) => at(p)).join(",");
-  was.style.clipPath = right ? `polygon(${line},100% 101%,100% -1%)` : `polygon(0 -1%,${line},0 101%)`;
-  fib.style.clipPath = `polygon(${line},${[...pts].reverse().map((p) => at(p, (right ? -1 : 1) * p[2])).join(",")})`;
-}
-// A drag-to-compare box; it sweeps in by itself the first time it's on screen.
-function compare(box, { from = 100, to = 42, low = 0, high = 100, ms = 1600, when = 0.55, wait = 0, swing = null, follow = false, say = (v) => `${Math.round(v)}% before` } = {}) {
-  const range = box.querySelector("input"), a = box.querySelector(".tag.a"), b = box.querySelector(".tag.b");
-  let at = 50, frame = 0;
-  tear(box);
-  const set = (v) => { at = Math.min(high, Math.max(low, v)); range.value = at; range.setAttribute("aria-valuetext", say(at)); box.style.setProperty("--x", at + "%"); if (a) a.style.opacity = at < 14 ? 0 : 1; if (b) b.style.opacity = at > 86 ? 0 : 1; };
-  const glide = (from, to, ms) => {
-    cancelAnimationFrame(frame);
-    if (still) return set(to);
-    const t0 = performance.now();
-    (function f() { const p = Math.min(1, (performance.now() - t0) / ms), e = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2; set(from + (to - from) * e); if (p < 1) frame = requestAnimationFrame(f); })();
-  };
-  const under = (e) => { const r = box.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 100; };
-  // With swing set, it keeps gliding back and forth by itself while on screen, so someone who only scrolls past still
-  // sees both sides. Touching it stops that for good.
-  let held = false, onScreen = false, swingTimer = 0;
-  const stopSwing = () => { held = true; clearInterval(swingTimer); };
-  let lastScroll = 0;
-  if (swing && !still) {
-    let side = 0;
-    swingTimer = setInterval(() => { if (held || !onScreen || document.hidden || performance.now() - lastScroll < 700) return; side = 1 - side; glide(at, swing[side], 1500); }, 2700);
-    new IntersectionObserver(([e]) => (onScreen = e.isIntersecting), { threshold: 0.4 }).observe(box);
-  }
-  // With follow set, the divider moves with the page: it starts on the before side as the box comes up, sits in the
-  // middle when the box fills the screen, and moves to the after side as it leaves. Scrolling back reverses it.
-  if (follow && !still) {
-    let raf = 0;
-    addEventListener("scroll", () => { if (held || raf) return; raf = requestAnimationFrame(() => {
-      raf = 0; const r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-      const p = (innerHeight - r.top) / (innerHeight + r.height); cancelAnimationFrame(frame); lastScroll = performance.now(); set(100 - p * 100);
-    }); }, { passive: true });
-  }
-  box.onpointerdown = (e) => { if (e.button) return; stopSwing(); box.setPointerCapture(e.pointerId); glide(at, under(e), 180); };
-  box.onpointermove = (e) => { if (box.hasPointerCapture(e.pointerId)) { cancelAnimationFrame(frame); set(under(e)); } };
-  range.oninput = () => { stopSwing(); cancelAnimationFrame(frame); set(+range.value); };
-  range.min = low; range.max = high; set(still ? to : from);
-  if (!follow || still) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); setTimeout(() => glide(from, to, ms), wait); } }, { threshold: when }).observe(box);
-  return glide;
-}
-const sweep = compare($("cmp"), { from: 100, to: 38, ms: 1900, swing: [14, 86], follow: true });
 // A stitched seam, like Blanky's blanket, at the top of every section after the opening (critique, Dec 19:
 // it replaced drifting contour lines and floating rings that did no job and competed with the demos).
-document.querySelectorAll(".sec").forEach((sec, si) => { if (si === 0 || sec.id === "change") return; const i = document.createElement("i"); i.className = "seam"; i.setAttribute("aria-hidden", "true"); sec.prepend(i); });
+document.querySelectorAll(".sec").forEach((sec, si) => { if (si === 0) return; const i = document.createElement("i"); i.className = "seam"; i.setAttribute("aria-hidden", "true"); sec.prepend(i); });
 // ComfyUI under BlankyUI: the window floats and leans toward the pointer. Moving over it melts holes in it like goo,
 // showing ComfyUI underneath; the goo closes up again by itself. Scrolling it into view, blobs swell and part over
 // the left half, then close as the window settles.
@@ -1174,31 +1100,33 @@ document.querySelectorAll(".sec").forEach((sec, si) => { if (si === 0 || sec.id 
   };
 })();
 
-// Just say what to change: each button shows its picture.
-const says = [...$("says").children];
-says.forEach((b, i) => {
-  const words = document.createElement("span"); words.className = "words"; words.append(...b.childNodes);
-  const short = document.createElement("span"); short.className = "short"; short.textContent = b.dataset.short || "";
-  b.append(short, words);
-  const say = () => { $("said").textContent = "\u201C" + words.textContent.trim() + "\u201D"; };
-  if (b.getAttribute("aria-pressed") === "true") say();
-  b.show = async () => {
-    press($("says"), b); say();
-    const im = new Image(); im.srcset = b.dataset.srcset; im.sizes = "100vw"; im.src = b.dataset.src;
-    await im.decode().catch(() => {}); if (b.getAttribute("aria-pressed") !== "true") return;
-    $("after").srcset = b.dataset.srcset; $("after").src = b.dataset.src; $("after").alt = b.dataset.alt; sweep(100, 30, 900);
+// The app at work: the film plays while it's on screen. The request that's playing lights up, with a line that fills as it goes.
+(() => {
+  const win = $("win"), v = $("appfilm"), stop = $("appstop"), asks = [...$("asks").children], at = asks.map((b) => +b.dataset.at), phone = matchMedia("(max-width: 640px)");
+  // Where the camera looks from each second on: [second, left, top, width] on a computer and [left, top, width] on a phone, in BlankyUI's own pixels (1360 x 765).
+  const VIEWS = [[0, [0, 0, 1360], [0, 50, 310]], [0.9, [0, 0, 1060], [0, 50, 310]], [4.1, [0, 0, 1360], [0, 533, 310]], [5.6, [0, 0, 1360], [500, 110, 660]], [7, [0, 0, 1360], [410, 45, 840]], [8.4, [0, 0, 1360], [470, 0, 620]], [9.5, [0, 0, 1360], [340, 0, 1020]], [10.9, [0, 0, 1060], [0, 50, 310]], [13.9, [0, 0, 1360], [0, 533, 310]], [15.4, [0, 0, 1360], [500, 110, 660]], [16.8, [0, 0, 1360], [410, 45, 840]], [18.17, [0, 0, 1360], [290, 0, 760]], [19.97, [500, 70, 700], [600, 50, 460]], [23.17, [0, 0, 1060], [0, 50, 310]], [25.57, [0, 0, 1360], [0, 533, 310]], [26.97, [0, 0, 1360], [500, 110, 660]], [28.37, [0, 0, 1360], [410, 45, 840]], [29.07, [440, 90, 800], [560, 100, 560]], [30.37, [0, 0, 1360], [0, 50, 310]]];
+  const M0 = 29; // the cover shows the last picture
+  let seen = false, off = still, cur = -1, view = null, raf = 0;
+  const aim = (t) => {
+    const k = VIEWS.findLast((w) => w[0] <= t) ?? VIEWS[0], [x, y, w] = phone.matches ? k[2] : k[1], key = [x, y, w].join(); if (key === view) return; view = key;
+    const z = 1360 / w; v.style.setProperty("--z", z); v.style.setProperty("--vx", (-x / 1360) * 100 * z + "%"); v.style.setProperty("--vy", (-y / 765) * 100 * z + "%");
   };
-  b.onclick = () => { saysChosen = true; $("said").setAttribute("aria-live", "polite"); b.show(); };
-});
-// On its own it moves through the three requests while on screen, until someone picks one.
-let saysChosen = false;
-if (!still) {
-  let seen = false;
-  $("said").setAttribute("aria-live", "off");
-  new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.5 }).observe($("cmp"));
-  setInterval(() => { if (saysChosen || !seen || document.hidden) return; const at = says.findIndex((b) => b.getAttribute("aria-pressed") === "true"); says[(at + 1) % says.length].show(); }, 5400);
-}
-
+  const show = () => {
+    const t = v.currentTime, i = Math.max(0, at.findLastIndex((a) => t >= a - 0.05)), end = at[i + 1] ?? v.duration;
+    if (i !== cur) { cur = i; press($("asks"), asks[i]); }
+    asks[i].style.setProperty("--p", Math.min(1, (t - at[i]) / (end - at[i] || 1))); aim(t);
+  };
+  const tick = () => { show(); raf = v.paused ? 0 : requestAnimationFrame(tick); };
+  const sync = () => { if (seen && !off && !document.hidden) v.play().catch(() => {}); else v.pause(); stop.dataset.on = !off; stop.setAttribute("aria-label", off ? "Play the demo" : "Pause the demo"); };
+  v.addEventListener("play", () => { if (!raf) raf = requestAnimationFrame(tick); });
+  const jump = (t) => { off = false; if (v.readyState) { v.currentTime = t; show(); } else v.addEventListener("loadedmetadata", () => { v.currentTime = t; show(); }, { once: true }); sync(); };
+  asks.forEach((b, i) => (b.onclick = () => jump(at[i] + 0.01)));
+  stop.onclick = () => { off = !off; sync(); };
+  aim(M0); if (still) press($("asks"), asks[2]); phone.addEventListener?.("change", () => { view = null; aim(v.readyState ? v.currentTime : M0); });
+  if (!still) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); v.preload = "auto"; } }, { rootMargin: "100% 0px" }).observe(win);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { threshold: 0.35 }).observe(win);
+  document.addEventListener("visibilitychange", sync);
+})();
 
 // The picture wall: a tap shows a picture's words (pointing at it does the same on a computer).
 $("pics").onclick = (e) => { const b = e.target.closest(".pic"); if (!b) return; const on = b.getAttribute("aria-pressed") !== "true"; [...$("pics").children].forEach((x) => x.setAttribute("aria-pressed", x === b && on)); };
@@ -1273,7 +1201,7 @@ if (!still && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     new ResizeObserver(() => { base = outline(el.offsetWidth, el.offsetHeight, RADIUS); draw(); }).observe(el);
     draw();
   };
-  document.querySelectorAll(".get, .acts .dl, .acts .beta, #peek, .cards button, .says button, #play, .mf-go").forEach((el) => jelly(el, el.closest(".says") ? 10 : 14));
+  document.querySelectorAll(".get, .acts .dl, .acts .beta, #peek, .cards button, #play, .mf-go").forEach((el) => jelly(el, 14));
 }
 
 // Will it run: each answer is short and big, with its own Blanky picture. On its own it steps through the four
@@ -1460,8 +1388,6 @@ if (!still) addEventListener("load", () => (window.requestIdleCallback || setTim
     // Headings simply sit there now (critique, Dec 19: every heading rising in word by word read as a template).
   });
   if (wide) {
-    // The full-screen pictures arrive as a card and grow to fill the screen.
-    gsap.fromTo("#cmp", { clipPath: "inset(8% 7% 8% 7% round 32px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: "#change", start: "top bottom", end: "top top", scrub: true } });
     gsap.fromTo("#float", { scale: 0.9, y: 60 }, { scale: 1, y: 0, ease: "none", scrollTrigger: { trigger: "#float", start: "top bottom", end: "center center", scrub: true } });
     // It all happens / on your computer: the two lines slide apart as you pass.
     const ln = document.querySelectorAll(".huge .ln");
