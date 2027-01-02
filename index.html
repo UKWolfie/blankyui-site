@@ -18,7 +18,6 @@
 <link rel="preload" as="image" href="media/clay.webp" fetchpriority="high" />
 <link rel="preload" as="font" href="media/fonts/fredoka-latin.woff2" type="font/woff2" crossorigin />
 <link rel="preload" as="font" href="media/fonts/figtree-latin.woff2" type="font/woff2" crossorigin />
-<link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <style>
 @font-face{font-family:Fredoka;src:url(media/fonts/fredoka-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:Figtree;src:url(media/fonts/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap}
@@ -670,6 +669,7 @@ header .allf,header .menu{height:44px;padding:0 14px;border:1.5px solid #ffffff4
       <h2 class="huge"><span class="ln">It all happens</span> <span class="ln">on your computer.</span></h2>
       <div class="facts">
         <div><b class="zero">0</b><div><h3>pictures uploaded</h3><p>Everything is made and saved on your own computer.</p></div></div>
+        <div><b class="zero">0</b><div><h3>tracking</h3><p>The app and this website collect nothing about you.</p></div></div>
         <div><b class="zero">0</b><div><h3><span class="bu">BlankyUI</span> accounts</h3><p>Some models need a free account with the company that made them.</p></div></div>
         <div><b class="zero">0</b><div><h3>credits per picture</h3><p>Make as many as you like. No daily limit.</p></div></div>
       </div>
@@ -733,6 +733,9 @@ header .allf,header .menu{height:44px;padding:0 14px;border:1.5px solid #ffffff4
     <details name="q" open><summary>Is it free?</summary><p>Yes. <span class="bu">BlankyUI</span> is free. No account, and no paying per picture.</p></details>
     <details name="q"><summary>Why does Windows warn me about it?</summary><p>Windows does not know this app yet, so it shows a warning. Use the download button on this page, then click More info and Run anyway.</p><p><button type="button" class="winlink" data-win>See what to click</button></p></details>
     <details name="q"><summary>Do my pictures leave my computer?</summary><p>No. They are made and saved on your computer. You only need the internet for downloads. If you connect your own AI assistant, it sees your chat with it and small previews of the pictures it makes.</p></details>
+    <!-- Checked Jan 2, 2027: no analytics, cookies or storage on any page; the app only goes online to download things and to look for a new version.
+         Keep it true: no outside scripts or fonts on this website. -->
+    <details name="q" id="privacy"><summary>Do you track me?</summary><p>No. The app and this website collect nothing. No tracking, no analytics, no cookies. We never see what you type or what you make. We only get what you send us, like a bug report.</p><p>Other companies have their own rules, like GitHub (this website and our download), Hugging Face (models), YouTube (our videos) and ComfyUI (its own page).</p></details>
     <details name="q"><summary>Do I need to know ComfyUI?</summary><p>No. <span class="bu">BlankyUI</span> sets it up and runs it for you. If you already use ComfyUI, you can bring your own workflows.</p></details>
     <details name="q" id="vote"><summary>Is there a Mac or Linux version?</summary><p>Not yet. Do you want one? Vote for it. Your votes help us decide. You need a free GitHub account.</p><p class="votes"><a href="https://github.com/UKWolfie/BlankyUI-app/issues/1" target="_blank" rel="noopener">Vote for Mac</a><a href="https://github.com/UKWolfie/BlankyUI-app/issues/2" target="_blank" rel="noopener">Vote for Linux</a></p></details>
     <details name="q"><summary>Does it work with any graphics card?</summary><p>Most graphics cards with 8 GB of their own memory should work, but we have not tested every kind. If yours does not work, <a href="mailto:bug@blankyui.com">tell us</a>.</p></details>
@@ -1386,9 +1389,6 @@ new IntersectionObserver(([e]) => $("top").classList.toggle("on", !e.isIntersect
 // Scroll motion, loaded after the page is up: headings rise word by word, pictures grow into the screen,
 // and things move at slightly different speeds. None of it runs with reduced motion, and the page works without it.
 if (!still) addEventListener("load", () => (window.requestIdleCallback || setTimeout)(async () => {
-  const load = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
-  try { await load("https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"); await load("https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"); } catch { return; }
-  gsap.registerPlugin(ScrollTrigger);
   const wide = matchMedia("(min-width: 1024px)").matches, below = (el) => el.getBoundingClientRect().top > innerHeight;
   // Headings: each word rises out of a slot.
   // A plain observer, not a scroll trigger, so a menu-link jump still shows them.
@@ -1408,14 +1408,19 @@ if (!still) addEventListener("load", () => (window.requestIdleCallback || setTim
     // Headings simply sit there now (critique, Dec 19: every heading rising in word by word read as a template).
   });
   if (wide) {
-    gsap.fromTo("#float", { scale: 0.9, y: 60 }, { scale: 1, y: 0, ease: "none", scrollTrigger: { trigger: "#float", start: "top bottom", end: "center center", scrub: true } });
-    // It all happens / on your computer: the two lines slide apart as you pass.
-    const ln = document.querySelectorAll(".huge .ln");
-    gsap.fromTo(ln[0], { xPercent: -6 }, { xPercent: 4, ease: "none", scrollTrigger: { trigger: "#yours", start: "top bottom", end: "bottom top", scrub: true } });
-    gsap.fromTo(ln[1], { xPercent: 6 }, { xPercent: -4, ease: "none", scrollTrigger: { trigger: "#yours", start: "top bottom", end: "bottom top", scrub: true } });
-    // The picture wall drifts: each picture inside its frame, and the columns at two speeds.
-    // The parade lanes drift a little further as you scroll past.
-    gsap.fromTo("#parade", { x: 60 }, { x: -60, ease: "none", scrollTrigger: { trigger: "#join", start: "top bottom", end: "bottom bottom", scrub: true } });
+// Each one: what moves, the section it follows, how far it travels (h = section, v = screen), and its look from 0 to 1.
+    const mix = (a, b, p) => a + (b - a) * p, fl = $("float"), ln = document.querySelectorAll(".huge .ln"); let fy = 0, fs = 1;
+    const MOVES = [
+      // Its own place without the movement, or it would chase itself.
+      [fl, () => fl.getBoundingClientRect().top - fy - fl.offsetHeight * (1 - fs) / 2, () => (innerHeight + fl.offsetHeight) / 2, (p) => { fy = mix(60, 0, p); fs = mix(.9, 1, p); return `translateY(${fy}px) scale(${fs})`; }],
+      // It all happens / on your computer: the two lines slide apart as you pass.
+      [ln[0], () => $("yours").getBoundingClientRect().top, () => innerHeight + $("yours").offsetHeight, (p) => `translateX(${mix(-6, 4, p)}%)`],
+      [ln[1], () => $("yours").getBoundingClientRect().top, () => innerHeight + $("yours").offsetHeight, (p) => `translateX(${mix(6, -4, p)}%)`],
+      // The parade lanes drift a little further as you scroll past.
+      [$("parade"), () => $("join").getBoundingClientRect().top, () => $("join").offsetHeight, (p) => `translateX(${mix(60, -60, p)}px)`],
+    ];
+    let waiting = 0; const move = () => { waiting = 0; for (const [el, top, far, look] of MOVES) el.style.transform = look(Math.min(1, Math.max(0, (innerHeight - top()) / far()))); };
+    const soon = () => { waiting ||= requestAnimationFrame(move); }; addEventListener("scroll", soon, { passive: true }); addEventListener("resize", soon); move();
   }
 }));
 
